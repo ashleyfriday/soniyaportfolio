@@ -1,0 +1,38 @@
+/* Main page: a question, and Soniya replies as a feeling.
+   Three columns: the asker's rail, the persona's rail (indented), then the words. */
+.v2 .comment { --ask: 32px; grid-template-columns: var(--ask) var(--rail) minmax(0, 1fr); row-gap: 0; padding: 22px 0; }
+
+/* The asker: grey and small, never a character */
+.asker { grid-column: 1; position: relative; }
+.asker-avatar { display: block; width: var(--ask); height: var(--ask); }
+.asker-avatar .bg { fill: var(--pill); }
+.asker-avatar .fg { fill: var(--muted); opacity: .6; }
+.v2 .ask { grid-column: 2 / -1; padding: calc((var(--ask) - 1.35em) / 2) 0 18px; font-size: 1.125rem; }
+.v2 .ask h3 { margin: 0; font-size: 1em; }
+
+/* Thread line: down from the asker, then curving into the reply */
+.asker::after { content: ""; position: absolute; top: calc(var(--ask) + 6px); bottom: 0; left: calc(var(--ask) / 2 - .5px); width: 1px; background: var(--line); }
+.v2 .avatar::before { content: ""; position: absolute; top: 0; left: calc((var(--ask) / 2 + var(--gap) + .5px) * -1); width: calc(var(--ask) / 2 + var(--gap) - 4px); height: calc(var(--rail) / 2); border: solid var(--line); border-width: 0 0 1px 1px; border-bottom-left-radius: 14px; }
+
+/* The reply: Soniya, as a feeling */
+.v2 .avatar { grid-column: 2; grid-row: auto; }
+.v2 .avatar::after { bottom: 0; }
+.v2 .fits:not(.open) .avatar::after { display: none; }
+.is-me { position: absolute; top: calc(var(--rail) - 16px); right: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--bg); box-sizing: content-box; background: var(--author-bg); color: #fff; font-size: .6875rem; font-weight: 700; }
+.say { grid-column: 3; min-width: 0; padding-top: 3px; }
+.v2 .say .byline { font-size: .9375rem; }
+.v2 .toggle { grid-column: 2; }
+.v2 .comment > .actions { grid-column: 3; }
+
+/* Pictures inside a reply, seen once it is opened */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 440px; margin-top: 16px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; }
+.shots figcaption { margin-top: 6px; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .v2 .comment { --ask: 28px; --gap: 8px; }
+  .v2 .ask { font-size: 1.0625rem; }
+  .shots { gap: 8px; }
+  .is-me { width: 16px; height: 16px; font-size: .625rem; top: calc(var(--rail) - 14px); }
+}
