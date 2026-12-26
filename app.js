@@ -149,13 +149,20 @@
     </article>`;
   };
   const list = $("#list");
-  list.innerHTML = data.comments.map(commentMarkup).join("");
 
   // An answer that already fits in the two-line preview needs no plus or "Read more"
   const checkFit = () => $$(".comment:not(.open)").forEach((c) => {
     const text = $(".answer-text", c);
     c.classList.toggle("fits", text.scrollHeight <= text.clientHeight + 4);
   });
+  // v2.js can supply its own comment layout through window.COMMENT_VIEW
+  const renderList = () => {
+    const view = window.COMMENT_VIEW || commentMarkup;
+    list.innerHTML = data.comments.map((c) => view(c, { voteMarkup, ICONS, data })).join("");
+    $$(".vote", list).forEach(paintVote);
+    checkFit();
+  };
+  renderList();
   new ResizeObserver(checkFit).observe(list);
   document.fonts.ready.then(checkFit);
 
