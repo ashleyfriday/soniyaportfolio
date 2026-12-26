@@ -202,3 +202,11 @@ h3 { margin-top: 2px; font-size: 1.125rem; line-height: 1.35; font-weight: 600; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Japanese ---------- */
+:lang(ja) body { font-family: "Reddit Sans", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.7; }
+:lang(ja) :is(h1, .thread > h2, h3) { letter-spacing: 0; line-height: 1.4; word-break: auto-phrase; }
+:lang(ja) :is(p, li) { line-break: strict; }
+:lang(ja) .answer-text { max-height: 3.4em; }
+:lang(ja) .open .answer-text { max-height: none; }
+:lang(ja) .more { height: 1.7em; line-height: 1.7; }

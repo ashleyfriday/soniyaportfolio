@@ -3,6 +3,19 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // Interface words. A translated page can replace them through window.UI_TEXT (see content.ja.js)
+  const TEXT = Object.assign({
+    voteOn: "Vote on {x}", upvote: "Upvote", downvote: "Downvote", comments: " comments",
+    share: "Share", copied: "Link copied", copyFail: "Couldn’t copy",
+    copyFailLong: "Couldn’t copy the link. Copy it from the address bar instead.",
+    more: "Read more", less: "Read less", fullAnswer: "Full answer from {x}",
+    gallery: "Project images", galleryScroll: "Project images, scroll sideways",
+    prev: "Previous image", next: "Next image", counter: "{n} of {total}",
+    play: "Play animation", pause: "Pause animation",
+    thisPost: "this case study", answerOf: "{x}’s answer"
+  }, window.UI_TEXT);
+  const T = (key, vars = {}) => TEXT[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const feelingName = (key) => data.feelings?.[key] || window.CHARACTERS[key].name;
   const say = (text) => { $("#status").textContent = text; };
 
   /* ---------- Icons: one 20px grid, one stroke ---------- */
@@ -24,10 +37,10 @@
     try { return JSON.parse(localStorage.getItem("case-votes")) || {}; } catch { return {}; }
   })();
   const voteMarkup = (id, label) => `
-    <div class="vote" data-vote="${id}" role="group" aria-label="Vote on ${label}">
-      <button type="button" data-dir="1" aria-label="Upvote">${ICONS.up}</button>
+    <div class="vote" data-vote="${id}" role="group" aria-label="${T("voteOn", { x: label })}">
+      <button type="button" data-dir="1" aria-label="${T("upvote")}">${ICONS.up}</button>
       <span class="count"></span>
-      <button type="button" data-dir="-1" aria-label="Downvote">${ICONS.down}</button>
+      <button type="button" data-dir="-1" aria-label="${T("downvote")}">${ICONS.down}</button>
     </div>`;
   const paintVote = (el) => {
     const v = votes[el.dataset.vote] || 0;
@@ -60,14 +73,14 @@
     <span class="flair">${data.flair}</span>
     <p class="summary">${data.summary}</p>
 
-    <section class="gallery" aria-roledescription="carousel" aria-label="Project images">
+    <section class="gallery" aria-roledescription="carousel" aria-label="${T("gallery")}">
       <div class="frame">
-        <div class="track" tabindex="0" aria-label="Project images, scroll sideways">
+        <div class="track" tabindex="0" aria-label="${T("galleryScroll")}">
           ${data.images.map(slideMarkup).join("")}
         </div>
         <button type="button" class="arrow play" hidden></button>
-        <button type="button" class="arrow prev" aria-label="Previous image">${ICONS.prev}</button>
-        <button type="button" class="arrow next" aria-label="Next image">${ICONS.next}</button>
+        <button type="button" class="arrow prev" aria-label="${T("prev")}">${ICONS.prev}</button>
+        <button type="button" class="arrow next" aria-label="${T("next")}">${ICONS.next}</button>
       </div>
       <p class="caption"><span id="caption"></span><span id="counter"></span></p>
     </section>
@@ -76,9 +89,9 @@
     <div class="body">${data.body.map(block).join("")}</div>
 
     <div class="actions">
-      ${voteMarkup("post", "this case study")}
-      <a class="pill" href="#comments">${ICONS.comment}<span>${data.comments.length}<span class="sr-only"> comments</span></span></a>
-      <button type="button" class="pill" data-share="post">${ICONS.share}<span>Share</span></button>
+      ${voteMarkup("post", T("thisPost"))}
+      <a class="pill" href="#comments">${ICONS.comment}<span>${data.comments.length}<span class="sr-only">${T("comments")}</span></span></a>
+      <button type="button" class="pill" data-share="post">${ICONS.share}<span>${T("share")}</span></button>
     </div>`;
 
   /* ---------- Gallery ---------- */
@@ -87,7 +100,7 @@
   const paintSlide = () => {
     slide = Math.round(track.scrollLeft / track.clientWidth) || 0;
     $("#caption").textContent = data.images[slide].caption;
-    $("#counter").textContent = `${slide + 1} of ${data.images.length}`;
+    $("#counter").textContent = T("counter", { n: slide + 1, total: data.images.length });
     $(".arrow.prev").disabled = slide === 0;
     $(".arrow.next").disabled = slide === data.images.length - 1;
   };
@@ -112,7 +125,7 @@
       if (wanted && visible) video.play().catch((e) => { if (e.name === "NotAllowedError") { wanted = false; sync(); } });
       else video.pause();
       btn.innerHTML = wanted ? ICONS.pause : ICONS.play;
-      btn.setAttribute("aria-label", wanted ? "Pause animation" : "Play animation");
+      btn.setAttribute("aria-label", T(wanted ? "pause" : "play"));
       btn.hidden = !data.images[slide].video;
     };
     btn.onclick = () => { wanted = !wanted; sync(); };
@@ -123,7 +136,7 @@
 
   /* ---------- Comments ---------- */
   const commentMarkup = (c) => {
-    const who = window.CHARACTERS[c.feeling].name;
+    const who = feelingName(c.feeling);
     return `
     <article class="comment" id="${c.feeling}" data-tone="${c.tone}" tabindex="-1" aria-labelledby="q-${c.feeling}">
       <div class="avatar">${window.drawCharacter(c.feeling)}</div>
@@ -131,10 +144,10 @@
         <p class="byline"><strong>${who}</strong><span class="meta">${c.when}</span></p>
         <h3 id="q-${c.feeling}">${c.question}</h3>
       </div>
-      <button type="button" class="toggle" data-toggle aria-expanded="false" aria-controls="a-${c.feeling}" aria-label="Full answer to ${who}">${ICONS.toggle}</button>
+      <button type="button" class="toggle" data-toggle aria-expanded="false" aria-controls="a-${c.feeling}" aria-label="${T("fullAnswer", { x: who })}">${ICONS.toggle}</button>
       <div class="actions">
         ${voteMarkup(c.feeling, `${who}’s question`)}
-        <button type="button" class="pill" data-share="${c.feeling}">${ICONS.share}<span>Share</span></button>
+        <button type="button" class="pill" data-share="${c.feeling}">${ICONS.share}<span>${T("share")}</span></button>
       </div>
       <div class="reply">
         ${authorAvatar}
@@ -142,7 +155,7 @@
           <p class="byline"><strong>${data.author}</strong><span class="op">OP</span></p>
           <div class="answer" id="a-${c.feeling}">
             <div class="answer-text">${c.answer.map((p) => `<p>${p}</p>`).join(" ")}</div>
-            <button type="button" class="more" data-toggle aria-expanded="false" aria-controls="a-${c.feeling}"><span class="dots" aria-hidden="true">… </span><span class="more-label">Read more</span></button>
+            <button type="button" class="more" data-toggle aria-expanded="false" aria-controls="a-${c.feeling}"><span class="dots" aria-hidden="true">… </span><span class="more-label">${T("more")}</span></button>
           </div>
         </div>
       </div>
@@ -158,7 +171,7 @@
   // v2.js can supply its own comment layout through window.COMMENT_VIEW
   const renderList = () => {
     const view = window.COMMENT_VIEW || commentMarkup;
-    list.innerHTML = data.comments.map((c) => view(c, { voteMarkup, ICONS, data })).join("");
+    list.innerHTML = data.comments.map((c) => view(c, { voteMarkup, ICONS, data, T })).join("");
     $$(".vote", list).forEach(paintVote);
     checkFit();
   };
@@ -169,7 +182,7 @@
   $("#cast").style.setProperty("--cast", data.comments.length);
   $("#cast").style.setProperty("--cast-half", data.comments.length > 5 ? Math.ceil(data.comments.length / 2) : data.comments.length);
   $("#cast").innerHTML = data.comments.map((c) => `
-    <a href="#${c.feeling}" data-jump="${c.feeling}">${window.drawCharacter(c.feeling)}<span>${window.CHARACTERS[c.feeling].name}</span></a>`).join("");
+    <a href="#${c.feeling}" data-jump="${c.feeling}">${window.drawCharacter(c.feeling)}<span>${feelingName(c.feeling)}</span></a>`).join("");
 
   const react = (comment) => {
     const ch = $(".avatar .character", comment);
@@ -185,7 +198,7 @@
     comment.classList.toggle("open", open);
     const after = text.offsetHeight;
     $$("[data-toggle]", comment).forEach((b) => b.setAttribute("aria-expanded", String(open)));
-    $(".more-label", comment).textContent = open ? "Read less" : "Read more";
+    $(".more-label", comment).textContent = T(open ? "less" : "more");
     if (animate && !calm.matches) {
       text.animate([{ height: `${before}px` }, { height: `${after}px` }],
         { duration: 320, easing: "cubic-bezier(.16,1,.3,1)" });
@@ -207,13 +220,13 @@
     const label = $("span", button);
     try {
       await navigator.clipboard.writeText(url);
-      label.textContent = "Link copied";
-      say("Link copied");
+      label.textContent = T("copied");
+      say(T("copied"));
     } catch {
-      label.textContent = "Couldn’t copy";
-      say("Couldn’t copy the link. Copy it from the address bar instead.");
+      label.textContent = T("copyFail");
+      say(T("copyFailLong"));
     }
-    setTimeout(() => { label.textContent = "Share"; }, 1800);
+    setTimeout(() => { label.textContent = T("share"); }, 1800);
   };
 
   document.addEventListener("click", (e) => {
