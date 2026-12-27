@@ -29,7 +29,7 @@ window.CASE_STUDY = {
     { src: "images/club-mahindra/03.jpg", alt: "Three phone screens: large numbers with small line drawings inside them, a Gourmet Dining benefit on green cloth, and a collage of member photos with a quote", caption: "On the phone: the club in numbers, its benefits and its members" },
     { video: "images/club-mahindra/design-system.mp4", src: "images/club-mahindra/design-system.jpg", alt: "Animation of the design system: close-ups of the heading typeface, the colours, and the buttons and fields, then a zoom out to the full board with a dish cutout, a line drawing and a photo card", caption: "The design system: type, colours, controls and imagery" },
     { src: "images/club-mahindra/05.jpg", alt: "Four season cards named Blue, White, Red and Purple, each with dates, a photo and a round price sticker", caption: "Four seasons, each with its own colour and price sticker" },
-    { src: "images/club-mahindra/06.jpg", alt: "Three offers shaped like tickets for a cruise, an iPhone and a Samsung phone, above a green strip with a short form to join", caption: "Offers cut like tickets, then a short form to join" },
+    { video: "images/club-mahindra/desktop-to-mobile.mp4", src: "images/club-mahindra/desktop-to-mobile.jpg", alt: "Animation of the Hear from our members section rearranging itself: a wide desktop row of photos and a quote folds into a small pile on a phone, then opens out again", caption: "One section, rearranging from desktop to phone" },
     { src: "images/club-mahindra/07.jpg", alt: "A yellow membership form over a photo of children on a trampoline, shown on a desktop and a phone", caption: "The longer form, in one card on both sizes" }
   ],
 
