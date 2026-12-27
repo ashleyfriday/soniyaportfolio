@@ -33,8 +33,9 @@
   };
 
   /* ---------- Votes: start at 1, like any new post; remembered on this device ---------- */
+  const VOTES_KEY = data.id ? `case-votes-${data.id}` : "case-votes";
   const votes = (() => {
-    try { return JSON.parse(localStorage.getItem("case-votes")) || {}; } catch { return {}; }
+    try { return JSON.parse(localStorage.getItem(VOTES_KEY)) || {}; } catch { return {}; }
   })();
   const voteMarkup = (id, label) => `
     <div class="vote" data-vote="${id}" role="group" aria-label="${T("voteOn", { x: label })}">
@@ -239,7 +240,7 @@
       const el = t.closest(".vote");
       const dir = +t.dataset.dir;
       votes[el.dataset.vote] = votes[el.dataset.vote] === dir ? 0 : dir;
-      try { localStorage.setItem("case-votes", JSON.stringify(votes)); } catch {}
+      try { localStorage.setItem(VOTES_KEY, JSON.stringify(votes)); } catch {}
       paintVote(el);
     } else if (t.matches("[data-share]")) {
       share(t);

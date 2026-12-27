@@ -10,18 +10,24 @@
     stuck: "Huh?",
     doubt: "Hmm",
     joy: "Woohoo!",
-    regret: "Phew"
+    regret: "Phew",
+    curious: "Ooh?",
+    panic: "Eek!",
+    angry: "Ugh",
+    brave: "Here goes",
+    proud: "Yess!"
   };
   // Set here, not in content.js, so version 1 keeps its own labels
   window.CASE_STUDY.feelings = FEELINGS;
 
   // Pictures inside a reply.
   // For the before and after: add { label: "Before, 2D", src: "images/…", alt: "…" } first, and rename the other to "After, 3D"
-  const REPLY_IMAGES = {
+  // A project page can bring its own through replyImages in its content file
+  const REPLY_IMAGES = window.CASE_STUDY.replyImages || (window.CASE_STUDY.id ? {} : {
     doubt: [
       { label: "The 3D version", src: "images/reply-3d-after.jpg?v=2", alt: "MOBiUS story screen with a 3D character jumping among coins, shown on an iPhone" }
     ]
-  };
+  });
   const pictures = (id) => !REPLY_IMAGES[id] ? "" : `
           <div class="shots">${REPLY_IMAGES[id].map((im) => `
             <figure><img src="${im.src}" alt="${im.alt}" width="720" height="900" loading="lazy"><figcaption>${im.label}</figcaption></figure>`).join("")}

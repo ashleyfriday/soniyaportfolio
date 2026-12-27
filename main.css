@@ -36,3 +36,7 @@
   .shots { gap: 8px; }
   .is-me { width: 16px; height: 16px; font-size: .625rem; top: calc(var(--rail) - 14px); }
 }
+
+/* Way back to the list of case studies */
+.back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin: -8px 0 12px -6px; padding-right: 10px; border-radius: 99px; color: var(--muted); font-size: .875rem; font-weight: 600; }
+.back:hover { color: var(--text); }

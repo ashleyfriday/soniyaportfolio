@@ -3,50 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How we designed a loan that works like a subscription, in five days</title>
-  <meta name="description" content="A UX case study on MOBiUS by DMI Finance: a two-day sprint, an end-to-end design and a Friday deadline.">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="How we designed a loan that works like a subscription, in five days">
-  <meta property="og:description" content="A UX case study on MOBiUS by DMI Finance: a two-day sprint, an end-to-end design and a Friday deadline.">
+  <title>Soniya, case studies</title>
+  <meta name="description" content="UX case studies by Soniya, and how each project felt.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soniya, case studies">
+  <meta property="og:description" content="UX case studies by Soniya, and how each project felt.">
   <meta property="og:url" content="https://ashleyfriday.github.io/soniyaportfolio/">
   <meta property="og:image" content="https://ashleyfriday.github.io/soniyaportfolio/images/01-mobius-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="https://ashleyfriday.github.io/soniyaportfolio/">
-  <link rel="alternate" hreflang="ja" href="https://ashleyfriday.github.io/soniyaportfolio/ja">
   <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="main.css?v=8">
+  <link rel="stylesheet" href="list.css?v=2">
 </head>
-<body class="v2">
-  <main class="page">
-    <article class="post" id="post"></article>
-
-    <section class="thread" id="comments" aria-labelledby="comments-title">
-      <h2 id="comments-title">Every feeling this project put me through</h2>
-      <nav class="cast" id="cast" aria-label="Jump to a feeling"></nav>
-
-      <div class="sort">
-        <label for="sort">Sort by</label>
-        <select id="sort">
-          <option value="order">Project order</option>
-          <option value="high">Highs first</option>
-          <option value="low">Lows first</option>
-        </select>
+<body>
+  <main class="page list-page">
+    <header class="list-head">
+      <span class="author-avatar" aria-hidden="true">S</span>
+      <div>
+        <h1>Soniya’s case studies</h1>
+        <p>What I designed, and how each project felt.</p>
       </div>
-
-      <div id="list"></div>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Type of work">
+      <button role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
+      <button role="tab" id="tab-pocs" aria-controls="panel-pocs" aria-selected="false" tabindex="-1">POCs</button>
+    </div>
+    <section id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+      <ul class="cards"></ul>
+    </section>
+    <section id="panel-pocs" role="tabpanel" aria-labelledby="tab-pocs" hidden>
+      <p class="tab-note">Proofs of concept: ideas designed to show a client what could be.</p>
+      <ul class="cards"></ul>
     </section>
   </main>
+  <noscript><p class="page">This page needs JavaScript to show the case studies.</p></noscript>
 
-  <p class="sr-only" id="status" role="status"></p>
-  <noscript><p class="page">This page needs JavaScript to show the case study.</p></noscript>
-
-  <script src="content.js?v=3"></script>
   <script src="characters.js?v=3"></script>
-  <script src="main.js?v=8"></script>
-  <script src="app.js?v=3"></script>
+  <!-- Each content file sets window.CASE_STUDY. This collects them, so titles and covers are written only once. -->
+  <script>
+    window.STUDIES = [];
+    Object.defineProperty(window, "CASE_STUDY", { set: (study) => window.STUDIES.push(study) });
+  </script>
+  <!-- The order here is the order on the page. Files with kind: "poc" show under the POCs tab. -->
+  <script src="content.js?v=3"></script>
+  <script src="content/lxme.js"></script>
+  <script src="content/csb-bank.js"></script>
+  <script src="content/easy-pay.js"></script>
+  <script src="content/dmi-portal.js"></script>
+  <script src="content/empower-card.js"></script>
+  <script src="content/reliance-careers.js"></script>
+  <script src="content/club-mahindra.js"></script>
+  <script src="content/tata-capital.js"></script>
+  <script src="content/yes-securities.js"></script>
+  <script src="content/poonawalla.js"></script>
+  <script src="content/suryoday.js"></script>
+  <script src="content/pramerica.js"></script>
+  <script src="list.js?v=3"></script>
 </body>
 </html>

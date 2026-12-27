@@ -1,0 +1,115 @@
+/*
+  EVERYTHING YOU NEED TO EDIT FOR THIS CASE STUDY LIVES IN THIS FILE.
+
+  The post is based only on the Poonawalla Fincorp screens in Figma.
+  Anything in [square brackets] still needs an answer from you.
+
+  feeling  must match a character in characters.js
+  tone     "high" or "low"; used by the "Sort by" menu
+  answer   one string per paragraph; the first two lines show as the preview
+*/
+
+window.CASE_STUDY = {
+  id: "poonawalla",
+  kind: "poc",
+  community: "r/casestudies",
+  author: "u/soniya",
+  authorInitial: "S",
+  posted: "Poonawalla Fincorp",
+  flair: "POC",
+
+  title: "How we put a five-minute clock at the front of a loan website",
+  summary:
+    "This POC shows a homepage and a personal loan page for Poonawalla Fincorp, on desktop and phone. Coins, a flip clock and big sliders help explain how fast a loan could be and what it might cost each month.",
+
+  images: [
+    { src: "images/poonawalla/01.jpg", alt: "Poonawalla Fincorp homepage with the heading Get instant funds in less than 5 mins, beside stacks of green coins and a flip clock reading 05:00", caption: "The homepage: a promise of five minutes, and a clock to match" },
+    { src: "images/poonawalla/02.jpg", alt: "Two drawings of a hand holding a phone: one shows a Personal Loan card with Apply Now, the other a code to scan to download the app", caption: "The same drawn hand holds up a loan, then the app" },
+    { src: "images/poonawalla/03.jpg", alt: "Lilac calculator card with tabs for six loan types, three thick sliders for amount, duration and interest, and a drawn phone showing a pie chart and the monthly EMI", caption: "Three sliders, and one monthly figure" },
+    { src: "images/poonawalla/04.jpg", alt: "Personal loan page on desktop and phone, with a monthly EMI figure and sliders inside a drawn phone at the top", caption: "The personal loan page opens with a calculator" },
+    { src: "images/poonawalla/05.jpg", alt: "Three cards under the heading Backing your dreams, whatever they may be: a coconut for a solo trip, a ring for a wedding and a paint roller for a home makeover", caption: "Reasons to borrow: a trip, a wedding, a fresh coat of paint" },
+    { src: "images/poonawalla/06.jpg", alt: "Four numbered steps for a personal loan with the last one open, next to a drawn phone saying the amount has reached your account", caption: "Four steps, ending with the money arriving" },
+    { src: "images/poonawalla/07.jpg", alt: "Three phones: the homepage with coins and clock, a pre-approved offer in a navy speech bubble, and the last step of the loan explainer", caption: "The same ideas, stacked for a phone" }
+  ],
+
+  facts: [
+    ["My role", "[Your role]"],
+    ["Timeline", "[How long]"],
+    ["Worked with", "[Who]"],
+    ["Platform", "Website, desktop and mobile"]
+  ],
+
+  body: [
+    {
+      heading: "The idea",
+      text: [
+        "The POC takes two pages of a loan website, the homepage and the personal loan page, and builds both around speed. The first thing you read is “Get instant funds in less than 5 mins”.",
+        "[Who asked for this POC, and what did they want to see? Was it for a pitch, and were you given the five-minute message or did you choose it?]"
+      ]
+    },
+    {
+      heading: "The design",
+      text: [
+        "Most of the pictures are simple, flat drawings. Rupee coins and outlined phones turn up on both pages, so the two feel related. Soft blue, lilac and green cards separate one section from the next, and the main buttons stay dark throughout.",
+        "The calculators use thick, dark sliders with the value written inside. The answer sits in a drawn phone, with the monthly EMI as the largest number.",
+        "On a phone, the cards stack or turn into sets you swipe through, and the long footer folds into short menus."
+      ]
+    },
+    {
+      heading: "What the POC covers",
+      list: [
+        "A homepage that introduces six types of loan",
+        "Loan calculators, with a tab for each type",
+        "A credit score check and pre-approved offers",
+        "A personal loan page with its own calculator, four-step explainer and common questions",
+        "Ways to apply on WhatsApp or ask for a call back",
+        "Phone versions of both pages"
+      ]
+    },
+    {
+      heading: "What happened",
+      text: [
+        "[Did the client go ahead after seeing this POC? Say what they thought of it, and whether any part of it was used.]"
+      ]
+    }
+  ],
+
+  // Each answer is a prompt for Soniya. Replace the whole bracket with your own words.
+  comments: [
+    {
+      feeling: "curious", when: "", tone: "high",
+      question: "Why a flip clock and a pile of coins? What else did you try for that first screen?",
+      answer: [
+        "[Tell the story of the homepage picture. Say where the clock idea came from, what other ideas you sketched, and why this one won. Mention who drew it if it wasn’t you.]"
+      ]
+    },
+    {
+      feeling: "doubt", when: "", tone: "low",
+      question: "“Your fairytale wedding”, then Apply Now. Did it worry you to make borrowing look this cheerful?",
+      answer: [
+        "[Say how you felt about the wedding, solo trip and home makeover cards. Explain how you weighed a friendly tone against being clear about the cost of a loan, and what you would add or change today.]"
+      ]
+    },
+    {
+      feeling: "stuck", when: "", tone: "low",
+      question: "One slider has to go from ₹5 lakh to ₹5 crore. How would someone pick an exact amount with a thumb?",
+      answer: [
+        "[Explain how the sliders were meant to work: whether you can also type a number, how big each step is, and what the arrows on the handle do. Say if you tested it on a phone, and what you would fix if you didn’t.]"
+      ]
+    },
+    {
+      feeling: "empathy", when: "", tone: "high",
+      question: "Who did you picture filling this in: a doctor, a small business owner, someone on a salary?",
+      answer: [
+        "[The homepage names salaried people, small businesses, doctors, chartered accountants and more. Say who you designed for first, what you knew about them and how you knew it. If you worked from assumptions, say which ones.]"
+      ]
+    },
+    {
+      feeling: "brave", when: "", tone: "high",
+      question: "Tumbling coins, cartoon hands and a coconut, for a lender. How did you make the case for that?",
+      answer: [
+        "[Describe how you explained this playful style to your team or the client. Say what the first reaction was, what you had to tone down, and which playful detail you were determined to keep.]"
+      ]
+    }
+  ]
+};
