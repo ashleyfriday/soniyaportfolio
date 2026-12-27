@@ -22,12 +22,12 @@ window.CASE_STUDY = {
     "Club Mahindra sells holiday memberships, and most of that selling happened in person. We had seven days to show them a homepage that could do the same job online, and it won us the project.",
 
   images: [
-    // The first two slides are animations. "src" is the still shown before each one plays.
+    // Slides with "video" are animations. "src" is the still shown before each one plays.
     { video: "images/club-mahindra/desktop.mp4", src: "images/club-mahindra/desktop.jpg", alt: "Animation of the desktop homepage scrolling from top to bottom: numbers count up, photo cards fan out, dishes roll in and price stickers pop onto the season cards", caption: "The whole homepage, moving on desktop" },
     { video: "images/club-mahindra/mobile.mp4", src: "images/club-mahindra/mobile.jpg", alt: "Animation of the same homepage on a phone, scrolled and swiped with a finger: cards slide past, photos drop into a pile and the membership form rises up", caption: "The same homepage, moving on a phone" },
     { src: "images/club-mahindra/02.jpg", alt: "A fan of tilted, torn-edged photo cards for rock climbing, pottery, fishing, ziplining and a junior cooking class, with filters above", caption: "Things to do, fanned out like holiday photos" },
     { src: "images/club-mahindra/03.jpg", alt: "Three phone screens: large numbers with small line drawings inside them, a Gourmet Dining benefit on green cloth, and a collage of member photos with a quote", caption: "On the phone: the club in numbers, its benefits and its members" },
-    { src: "images/club-mahindra/04.jpg", alt: "Three resort cards with torn edges under the heading Discover the undiscovered on your next trip, with line-drawn birds flying above", caption: "Resorts, with a bird crossing into the photo" },
+    { video: "images/club-mahindra/design-system.mp4", src: "images/club-mahindra/design-system.jpg", alt: "Animation of the design system: close-ups of the heading typeface, the colours, and the buttons and fields, then a zoom out to the full board with a dish cutout, a line drawing and a photo card", caption: "The design system: type, colours, controls and imagery" },
     { src: "images/club-mahindra/05.jpg", alt: "Four season cards named Blue, White, Red and Purple, each with dates, a photo and a round price sticker", caption: "Four seasons, each with its own colour and price sticker" },
     { src: "images/club-mahindra/06.jpg", alt: "Three offers shaped like tickets for a cruise, an iPhone and a Samsung phone, above a green strip with a short form to join", caption: "Offers cut like tickets, then a short form to join" },
     { src: "images/club-mahindra/07.jpg", alt: "A yellow membership form over a photo of children on a trampoline, shown on a desktop and a phone", caption: "The longer form, in one card on both sizes" }
