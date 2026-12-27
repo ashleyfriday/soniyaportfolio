@@ -22,8 +22,9 @@ window.CASE_STUDY = {
     "Club Mahindra sells holiday memberships, and most of that selling happened in person. We had seven days to show them a homepage that could do the same job online, and it won us the project.",
 
   images: [
-    // The first slide is the animation. "src" is the still shown before it plays.
-    { video: "images/club-mahindra/01.mp4", src: "images/club-mahindra/01.jpg", alt: "Animation of the homepage scrolling on a desktop and a phone together: numbers count up, photo cards fan out, dishes roll in and price stickers pop onto the season cards", caption: "The whole homepage, moving on desktop and phone" },
+    // The first two slides are animations. "src" is the still shown before each one plays.
+    { video: "images/club-mahindra/desktop.mp4", src: "images/club-mahindra/desktop.jpg", alt: "Animation of the desktop homepage scrolling from top to bottom: numbers count up, photo cards fan out, dishes roll in and price stickers pop onto the season cards", caption: "The whole homepage, moving on desktop" },
+    { video: "images/club-mahindra/mobile.mp4", src: "images/club-mahindra/mobile.jpg", alt: "Animation of the same homepage on a phone, scrolled and swiped with a finger: cards slide past, photos drop into a pile and the membership form rises up", caption: "The same homepage, moving on a phone" },
     { src: "images/club-mahindra/02.jpg", alt: "A fan of tilted, torn-edged photo cards for rock climbing, pottery, fishing, ziplining and a junior cooking class, with filters above", caption: "Things to do, fanned out like holiday photos" },
     { src: "images/club-mahindra/03.jpg", alt: "Three phone screens: large numbers with small line drawings inside them, a Gourmet Dining benefit on green cloth, and a collage of member photos with a quote", caption: "On the phone: the club in numbers, its benefits and its members" },
     { src: "images/club-mahindra/04.jpg", alt: "Three resort cards with torn edges under the heading Discover the undiscovered on your next trip, with line-drawn birds flying above", caption: "Resorts, with a bird crossing into the photo" },

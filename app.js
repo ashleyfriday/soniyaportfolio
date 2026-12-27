@@ -115,22 +115,27 @@
   });
   paintSlide();
 
-  /* ---------- Animated slide: plays while on screen, unless paused or reduced motion is on ---------- */
-  const video = $(".track video");
-  if (video) {
+  /* ---------- Animated slides: each plays while on screen, unless paused or reduced motion is on ---------- */
+  const videos = [...document.querySelectorAll(".track video")];
+  if (videos.length) {
     const btn = $(".arrow.play");
-    video.muted = true;
+    const onScreen = new Set();
     let wanted = !calm.matches;
-    let visible = false;
     const sync = () => {
-      if (wanted && visible) video.play().catch((e) => { if (e.name === "NotAllowedError") { wanted = false; sync(); } });
-      else video.pause();
+      videos.forEach((video) => {
+        if (wanted && onScreen.has(video)) video.play().catch((e) => { if (e.name === "NotAllowedError") { wanted = false; sync(); } });
+        else video.pause();
+      });
       btn.innerHTML = wanted ? ICONS.pause : ICONS.play;
       btn.setAttribute("aria-label", T(wanted ? "pause" : "play"));
       btn.hidden = !data.images[slide].video;
     };
     btn.onclick = () => { wanted = !wanted; sync(); };
-    new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; sync(); }, { threshold: 0.4 }).observe(video);
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+      sync();
+    }, { threshold: 0.4 });
+    videos.forEach((video) => { video.muted = true; seen.observe(video); });
     track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
     sync();
   }
