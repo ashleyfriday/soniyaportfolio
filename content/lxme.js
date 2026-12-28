@@ -22,7 +22,16 @@ window.CASE_STUDY = {
     "LXME is a mobile app where women can save, invest, borrow and learn about money in one place. The design asks what you are saving for before it asks you to invest, then keeps that goal in view with a coin that walks towards the finish.",
 
   images: [
-    { src: "images/lxme/01.jpg", alt: "Three phones: the LXME home screen, the opening screen with a hand reaching for coins, and a pink LXME Dream Card", caption: "One place for a woman’s money" },
+    { src: "images/lxme/hero.jpg", alt: "Three phones on pink: the LXME home screen, an opening screen with a hand and coins, and a child education plan", caption: "Home, the opening screen and a plan" },
+    { src: "images/lxme/design-system.jpg", alt: "A grid of panels with the Nunito Sans typeface, eight colours, an illustrated woman, line icons, buttons and the pink Dream Card", caption: "The design system: type, colours, illustration and controls" },
+    { src: "images/lxme/onboarding.jpg", alt: "Four panels of illustrated women introducing investments, learning, instant loans and a women-only community", caption: "Four introductions, each with its own character" },
+    { src: "images/lxme/goal-coin.jpg", alt: "A smiling coin with its arms up above a full green progress bar for Shravan’s College Fund", caption: "The coin that walks you to your goal" },
+    { src: "images/lxme/loan.jpg", alt: "Loan sliders at ₹80,000 and 48 months beside a Congratulations screen with the approved amount", caption: "Set the amount, then see the approval" },
+    { src: "images/lxme/plans.jpg", alt: "Ten cards with round illustrations, including a money tree, a clay bank, gold bars and a rocket", caption: "Ten plans, ten illustrations" },
+    { src: "images/lxme/charts.jpg", alt: "Five panels: a bar chart comparing returns, a half ring of fund types, a portfolio bar, a growth bar and a cost of living comparison", caption: "Returns, funds and future value" },
+    { src: "images/lxme/dream-card.jpg", alt: "The pink LXME Dream Card tilted on dark plum with coins and notes around it", caption: "The LXME Dream Card" },
+    { src: "images/lxme/savings-goals.jpg", alt: "A large Travel goal card with Retirement, Child Education, Tax Savings and Custom Target around it", caption: "Pick what you’re saving for" },
+    { src: "images/lxme/screens.jpg", alt: "Tilted columns of LXME app screens on purple", caption: "The app, screen by screen" },
     { src: "images/lxme/02.jpg", alt: "Three illustrated introduction screens about investing, learning before you invest, and a women-only community", caption: "A first hello: invest, learn, and talk about money" },
     { src: "images/lxme/03.jpg", alt: "Sign-up screens asking what you want to do and what you are saving for, then a message saying Fantastic, you’re in", caption: "Sign-up ends with your goals, and you can skip it" },
     { src: "images/lxme/04.jpg", alt: "The home screen for a new user, the same screen for someone with investments, and a tip from the Money Buddy helper", caption: "A home screen that changes with the person" },

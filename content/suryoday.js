@@ -23,7 +23,13 @@ window.CASE_STUDY = {
     "This is a homepage idea for Suryoday Small Finance Bank, whose logo calls it “A bank of smiles”. It uses bright orange, very large words and hand-drawn lines around smiling people to make banking feel friendly.",
 
   images: [
-    { src: "images/suryoday/01.jpg", alt: "The top of the Suryoday homepage: a smiling woman on bright orange, next to the words Where banking begins with a smile", caption: "The homepage opens with a smile" },
+    { src: "images/suryoday/hero.jpg", alt: "A smiling woman in glasses on bright orange beside the words Where banking begins with a smile", caption: "It starts with a smile" },
+    { src: "images/suryoday/design-system.jpg", alt: "A grid of panels with the Work Sans typeface, eight colours, a circled portrait, line drawings, buttons and a round award badge", caption: "The design system: type, colours, drawings and controls" },
+    { src: "images/suryoday/savings.jpg", alt: "A man and a boy with a green piggy bank inside a hand-drawn circle, next to a large orange 7.0% and a list of benefits", caption: "The interest rate, as large as it gets" },
+    { src: "images/suryoday/anytime-anywhere.jpg", alt: "The words anytime anywhere in huge orange letters around a woman using her phone, above a security banner with an award badge", caption: "Letters big enough to stand in" },
+    { src: "images/suryoday/community.jpg", alt: "Three white cards on orange showing a shopkeeper, a rickshaw driver and a school teacher in hand-drawn frames", caption: "The people who help their neighbours bank" },
+    { src: "images/suryoday/mobile-app.jpg", alt: "A hand holding a phone with the Suryoday logo in front of an orange circle on deep blue, with app store buttons and a QR code", caption: "The app, in hand" },
+    { src: "images/suryoday/questions.jpg", alt: "A page headed Answers to common questions, with four topic tabs, one open answer and three closed questions", caption: "Common questions, one answer at a time" },
     { src: "images/suryoday/02.jpg", alt: "The savings account section: a man and a boy with a green piggy bank inside a hand-drawn circle, next to a large orange interest rate and a list of benefits", caption: "Tabs for four products, with the savings rate made huge" },
     { src: "images/suryoday/03.jpg", alt: "The words anytime anywhere in huge orange letters behind a woman using her phone, with a security message and an award badge below", caption: "Net banking, the app and security in one view" },
     { src: "images/suryoday/04.jpg", alt: "The community banking section: photos of a shopkeeper, a rickshaw driver and a school teacher in hand-drawn frames, each with the help they offer", caption: "Banking help from people in the community" },

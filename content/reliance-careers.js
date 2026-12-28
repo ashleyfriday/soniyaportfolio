@@ -17,7 +17,16 @@ window.CASE_STUDY = {
     "The first thing you can do on this Reliance careers homepage is look for a job. Scroll down and it shows you what working there could be like, from training and cities to benefits and how to apply.",
 
   images: [
-    { src: "images/reliance-careers/01.jpg", alt: "Reliance careers homepage with the headline Your impact is tangible above a large job search bar", caption: "The homepage opens with a job search" },
+    { src: "images/reliance-careers/hero.jpg", alt: "The Reliance careers homepage with Manage typed in the search bar and five matching roles below", caption: "Matching roles appear as you type" },
+    { src: "images/reliance-careers/design-system.jpg", alt: "A grid of panels with the JioType typeface, a navy and gold palette, line icons, buttons, fields and a photo card", caption: "The design system: type, colours, icons and controls" },
+    { src: "images/reliance-careers/menus.jpg", alt: "Three navigation menus open side by side over the homepage photo", caption: "Three menus: programmes, life at Reliance and help" },
+    { src: "images/reliance-careers/timeline.jpg", alt: "A career timeline from Joined as an Intern to Promoted to Lead, with the 2017 leadership programme open in the middle", caption: "One career, from intern to lead" },
+    { src: "images/reliance-careers/city-cards.jpg", alt: "A Jamnagar card in front, with tilted Kolkata and Nagpur cards on either side and a city search below", caption: "Finding an office by city" },
+    { src: "images/reliance-careers/benefits.jpg", alt: "Four tall photo panels for education, medical, parental and lifestyle benefits", caption: "Four benefits, four photos" },
+    { src: "images/reliance-careers/jobs-created.jpg", alt: "The number 2,32,822+ jobs created over a photo of employees in work uniforms", caption: "One large number over the people behind it" },
+    { src: "images/reliance-careers/sustainability.jpg", alt: "Five round photos, with Rural transformation largest in the centre", caption: "Social work, one theme at a time" },
+    { src: "images/reliance-careers/resource-center.jpg", alt: "An accordion with How to apply open, showing five numbered steps", caption: "How to apply, in five steps" },
+    { src: "images/reliance-careers/screens.jpg", alt: "A tilted wall of careers site screens in three columns", caption: "The homepage and its states" },
     { src: "images/reliance-careers/02.jpg", alt: "Job search with Manage typed in and five matching roles listed with their location", caption: "Matching roles appear as you type" },
     { src: "images/reliance-careers/03.jpg", alt: "Grow with Reliance menu open, listing six programmes including a summer internship and Step Up", caption: "Growth programmes, one click from the menu" },
     { src: "images/reliance-careers/04.jpg", alt: "Programs designed for growth section with a career timeline from intern to lead", caption: "Programmes told through one career, intern to lead" },

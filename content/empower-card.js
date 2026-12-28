@@ -17,7 +17,16 @@ window.CASE_STUDY = {
     "The Empower Credit Card is from DMI Finance and RBL Bank, and applying for one means PAN, address, work, consent and a video KYC call. These screens show an eligible limit partway through, let people book the call for later, and bring them back to where they left off.",
 
   images: [
-    { src: "images/empower-card/01.jpg", alt: "Landing page with a black Empower Credit Card on a purple background and the headline Unlock Opportunities, Swipe with Confidence", caption: "The landing page, with the card up front" },
+    { src: "images/empower-card/hero.jpg", alt: "A black Empower credit card on a purple stage beside the headline Unlock Opportunities, Swipe with Confidence", caption: "The card comes first" },
+    { src: "images/empower-card/design-system.jpg", alt: "A grid of panels with the Inter typeface, eight colours, a waving 3D character, six 3D icons, form controls and the black card", caption: "The design system: type, colours, 3D imagery and controls" },
+    { src: "images/empower-card/benefits.jpg", alt: "Six dark cards on purple covering welcome, entertainment, milestone, reward points, fuel and other benefits", caption: "Six benefits, one card each" },
+    { src: "images/empower-card/fee-and-steps.jpg", alt: "A ₹499 fee banner above a list of four steps, with a 3D character presenting the card", caption: "The fee and the four steps, before you apply" },
+    { src: "images/empower-card/form-error.jpg", alt: "The first application step with mobile number, PAN and PIN code beside the black card", caption: "The first step of the form" },
+    { src: "images/empower-card/credit-limit.jpg", alt: "A congratulations screen with confetti, a ₹1,00,000 credit limit marked subject to further approval, and a 3D character holding the card", caption: "The credit limit, halfway through" },
+    { src: "images/empower-card/video-kyc.jpg", alt: "A 3D character waving at a phone beside a panel with three dates and a time slot", caption: "Picking a time for the video KYC call" },
+    { src: "images/empower-card/otp.jpg", alt: "A dialog reading Let’s continue where you left off, with six filled one-time password boxes", caption: "One code to pick up where you left off" },
+    { src: "images/empower-card/status.jpg", alt: "Eight 3D illustrations for approved, on hold, loading, not eligible, connection lost, error, timed out and expired link", caption: "A picture for every outcome" },
+    { src: "images/empower-card/screens.jpg", alt: "A tilted wall of application screens in purple and black", caption: "The whole application, screen by screen" },
     { src: "images/empower-card/02.jpg", alt: "Six benefit cards covering welcome, entertainment, milestone, reward points, fuel surcharge and other benefits", caption: "Six groups of benefits, one card each" },
     { src: "images/empower-card/03.jpg", alt: "Fee banner showing ₹499 above a list of four application steps and an Apply Now button", caption: "The fee and the four steps, before you apply" },
     { src: "images/empower-card/04.jpg", alt: "First application step with mobile number, PAN and PIN code, and an error under the PAN field", caption: "Three details to start, with errors beside the field" },

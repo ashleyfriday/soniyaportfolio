@@ -23,7 +23,13 @@ window.CASE_STUDY = {
     "A dashboard idea for Tata Capital’s business finance customers, shown as one desktop screen. It puts the credit limit, the payments due and every corporate account in one place, with a button beside most things that need doing.",
 
   images: [
-    { src: "images/tata-capital/01.jpg", alt: "The full Tata Capital dashboard on navy, with white, yellow and blue cards, a corporate accounts table and a floating menu at the bottom", caption: "The whole dashboard on one screen" },
+    { src: "images/tata-capital/hero.jpg", alt: "The Tata Capital business dashboard on navy with limit, payment, account and promo cards and a bottom menu", caption: "The whole dashboard" },
+    { src: "images/tata-capital/design-system.jpg", alt: "A grid of panels with the Archivo typeface, eight colours, a photo of papers and glasses, nine icons, buttons and a yellow trend card", caption: "The design system: type, colours, icons and controls" },
+    { src: "images/tata-capital/limit-gauge.jpg", alt: "A large blue gauge over a pale 67%, with available limit, total limit and corporate accounts below", caption: "How much credit is left" },
+    { src: "images/tata-capital/payment-cards.jpg", alt: "Four cards on navy: upcoming payments, trend report, mobile app and overdue payments", caption: "What’s due, what’s late and what’s next" },
+    { src: "images/tata-capital/corporate-accounts.jpg", alt: "A corporate accounts table on blue with the JCB India row open, showing limits, payment history and actions", caption: "One account opens inside the list" },
+    { src: "images/tata-capital/payment-history.jpg", alt: "Green, red and grey dots along a timeline with a pop-up showing ₹17,29,248 due and a Pay now button", caption: "Payment history as a line of dots" },
+    { src: "images/tata-capital/bottom-menu.jpg", alt: "Five tall icon tiles, with Dashboard large on yellow, above a floating menu", caption: "The five sections of the bottom menu" },
     { src: "images/tata-capital/02.jpg", alt: "Limit Overview card with a blue gauge over a large pale 67%, and the available limit, total limit and corporate accounts below", caption: "The credit limit, drawn as a gauge" },
     { src: "images/tata-capital/03.jpg", alt: "Upcoming Payments and Overdue Payments cards beside a yellow Trend Report card about missed payments", caption: "What’s due, what’s late, and a look back" },
     { src: "images/tata-capital/04.jpg", alt: "Corporate Accounts table with four companies listed and the JCB India row open to show its limit, payments and actions", caption: "One account opens without leaving the list" },
