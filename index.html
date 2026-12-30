@@ -11,35 +11,213 @@
   <meta property="og:url" content="https://ashleyfriday.github.io/soniyaportfolio/">
   <meta property="og:image" content="https://ashleyfriday.github.io/soniyaportfolio/images/01-mobius-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="list.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Noto+Sans+Symbols+2&display=swap">
+  <script src="theme.js?v=1"></script>
+  <link rel="stylesheet" href="theme.css?v=2">
+  <link rel="stylesheet" href="desktop.css?v=10">
+  <link rel="stylesheet" href="widgets.css?v=5">
+  <!-- Fetched early so the first case study opens quickly -->
+  <link rel="prefetch" href="styles.css?v=3">
+  <link rel="prefetch" href="main.css?v=11">
+  <link rel="prefetch" href="case.css?v=4">
+  <link rel="prefetch" href="case.js?v=7">
+  <link rel="prefetch" href="main.js?v=10">
+  <link rel="prefetch" href="app.js?v=10">
 </head>
 <body>
-  <main class="page list-page">
-    <header class="list-head">
-      <span class="author-avatar" aria-hidden="true">S</span>
-      <div>
-        <h1>Soniya’s case studies</h1>
-        <p>What I designed, and how each project felt.</p>
-      </div>
-    </header>
-    <div class="tabs" role="tablist" aria-label="Type of work">
-      <button role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
-      <button role="tab" id="tab-pocs" aria-controls="panel-pocs" aria-selected="false" tabindex="-1">POCs</button>
+  <main class="desktop">
+    <h1 class="sr-only">Soniya’s case studies</h1>
+
+    <!-- Icons and widgets on the desktop itself, from the Figma frame 247:7265 -->
+    <ul class="icons" aria-label="Desktop">
+      <li class="icon-about"><button type="button" data-open="about"><span class="icon-art"><img src="images/desktop/about-large.svg" alt=""></span>About me</button></li>
+      <li class="icon-email"><button type="button" data-open="email"><span class="icon-art"><img src="images/desktop/email-large.svg" alt=""></span>Email</button></li>
+      <li class="icon-projects"><button type="button" data-open="projects"><span class="icon-art"><img src="images/desktop/projects-large.svg" alt=""></span>Projects</button></li>
+      <li class="icon-notes"><button type="button" data-open="notes"><span class="icon-art"><img src="images/desktop/notes-large.svg" alt=""></span>Notes</button></li>
+      <li class="icon-extras"><button type="button" data-open="extras"><span class="icon-art"><img src="images/desktop/extras-large.svg" alt=""></span>Extras</button></li>
+      <li class="icon-resume"><button type="button" data-open="resume"><span class="icon-art"><img src="images/desktop/resume-large.svg" alt=""></span>Resume</button></li>
+    </ul>
+    <!-- Filled in by widgets.js -->
+    <div class="widgets">
+      <section class="widget widget-calendar" data-widget="calendar" aria-label="Calendar"></section>
+      <section class="widget widget-weather" data-widget="weather" aria-label="Weather"></section>
+      <p class="widget widget-note">i probably give cat energy, but i am loyal to bruno..</p>
+      <section class="widget widget-bruno" data-widget="bruno" aria-label="Photo viewer"></section>
+      <section class="widget widget-blank" data-widget="blank" aria-label="Sticky note"></section>
+      <section class="widget widget-puzzle" data-widget="puzzle" aria-label="Sliding puzzle"></section>
+      <section class="widget widget-player" data-widget="player" aria-label="Music player"></section>
     </div>
-    <section id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
-      <ul class="cards"></ul>
+
+    <section class="window" id="about-window" data-app="about" data-label="About me" aria-labelledby="about-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise About me"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise About me" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close About me"></button>
+      </div>
+      <div class="bar"></div>
+      <div class="pane">
+        <div class="scroll" tabindex="0" role="group" aria-labelledby="about-title">
+          <h2 class="win-title" id="about-title"><span aria-hidden="true">˖ ⋆ ⊹ </span>about me<span aria-hidden="true"> ⊹ ࣪ ⋆˙</span></h2>
+          <!-- Placeholder from the Figma frame: replace with Soniya's own introduction -->
+          <p class="intro">When DMI Finance came to the table, all they had were thoughts. Most loan apps were racing to offer ₹1 lakh or ₹2 lakh up front. DMI wanted to explore a loan for people who don’t need that much on day one: Gen Z and younger millennials, early in their working lives.</p>
+          <div class="pair">
+            <div class="portrait"><img src="images/desktop/portrait.png" alt="Portrait with a green cap pulled down over the face, one hand on the brim" width="1180" height="834" loading="lazy"></div>
+            <pre class="stars" aria-hidden="true">⠀⠀⠀⣿⣦⡀⠀⠀⠀⠀⢀⡄⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣿⡿⠻⢶⣤⣶⣾⣿⠁⠀⢽⣆⡀⢀⣴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⣀⣽⠉⠀⠀⠀⣠⣿⠃⠀⠀⢀⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠴⣾⣿⣀⣀⠀⠀⠈⠉⢻⣦⡀⠚⠻⠿⣿⣿⠿⠛⠂⠀⠀⢀⣧⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠉⢻⣇⠀⣾⣿⣿⣿⣿⣤⠀⠀⣿⠁⠀⠀⠀⢀⣴⣿⣿⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠸⣿⣷⠏⠀⢀⠀⠀⠿⣶⣤⣤⣤⣄⣀⣴⣿⣿⢿⣿⡆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠟⠁⠀⢀⣾⠀⠀⠀⠩⣿⣿⠿⠿⠿⡿⠋⠀⠘⣿⣿⡆⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢳⣶⣶⣿⣿⣅⠀⠀⠀⠙⣿⣆⠀⠀⠀⠀⠀⠀⠛⠿⣿⣮⣤⣀⠀⠀
+⠀⠀⠀⠀⠀⠀⣹⣿⣿⣿⣿⠿⠋⠁⠀⣹⣿⠳⠀⠀⠀⠀⠀⠀⢀⣤⣽⣿⣿⠟⠋
+⠀⠀⠀⠀⠀⣴⠿⠛⠻⢿⣿⠀⠀⠀⣰⣿⠏⠀⠀⠀⠀⠀⠀⣾⣿⠟⠋⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠋⠀⠀⣰⣿⣿⣿⣿⣿⣿⣷⣄⢀⣿⣿⡁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠛⠉⠁⠀⠀⠀⠀⠙⢿⣿⣿⠇⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀</pre>
+          </div>
+          <h3 class="win-sub">Interests<span aria-hidden="true"> ˙⋆˚</span></h3>
+        </div>
+        <div class="strip">
+          <button type="button" data-open="resume"><span class="app-icon"><img src="images/desktop/resume.svg" alt=""></span>my resume</button>
+          <button type="button" data-open="projects"><span class="app-icon"><img src="images/desktop/resume.svg" alt=""></span>projects</button>
+        </div>
+      </div>
     </section>
-    <section id="panel-pocs" role="tabpanel" aria-labelledby="tab-pocs" hidden>
-      <p class="tab-note">Proofs of concept: ideas designed to show a client what could be.</p>
-      <ul class="cards"></ul>
+    <section class="window" id="projects-window" data-app="projects" data-label="Projects" aria-labelledby="projects-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise Projects"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise Projects" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close Projects"></button>
+      </div>
+      <div class="bar">
+        <div class="kinds" role="group" aria-label="Kind of work">
+          <button type="button" data-kind="all">All</button>
+          <button type="button" data-kind="projects">Projects</button>
+          <button type="button" data-kind="pocs">POCs</button>
+        </div>
+        <a class="back" href="./#projects" hidden><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg>All case studies</a>
+      </div>
+      <div class="pane">
+        <header class="feed-head">
+          <h2 id="projects-title"><span class="app-icon"><img src="images/desktop/projects-green.svg" alt=""></span>projects</h2>
+          <input type="search" id="feed-search" placeholder="Search" aria-label="Search the projects" autocomplete="off">
+          <button type="button" data-open="resume"><span class="app-icon"><img src="images/desktop/resume.svg" alt=""></span>Resume</button>
+        </header>
+        <!-- Filled in by feed.js -->
+        <div class="scroll feed-layout" tabindex="0" role="group" aria-labelledby="projects-title">
+          <nav class="filters" aria-label="Filter the projects"></nav>
+          <div class="feed-main">
+            <ul class="feed"></ul>
+            <p class="feed-empty" hidden>Nothing matches yet. <button type="button" data-reset>Show all work</button></p>
+          </div>
+          <aside class="picked" aria-labelledby="picked-title">
+            <h3 id="picked-title">Interesting comments</h3>
+            <ul></ul>
+          </aside>
+        </div>
+        <p class="sr-only" id="feed-status" role="status"></p>
+      </div>
+    </section>
+    <section class="window" id="notes-window" data-app="notes" data-label="Notes" aria-labelledby="notes-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise Notes"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise Notes" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close Notes"></button>
+      </div>
+      <div class="bar"></div>
+      <div class="pane">
+        <div class="scroll" tabindex="0" role="group" aria-labelledby="notes-title">
+          <h2 class="win-title" id="notes-title"><span aria-hidden="true">˖ ⋆ ⊹ </span>notes<span aria-hidden="true"> ⊹ ࣪ ⋆˙</span></h2>
+          <p class="empty">Nothing here yet.</p>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="extras-window" data-app="extras" data-label="Extras" aria-labelledby="extras-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise Extras"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise Extras" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close Extras"></button>
+      </div>
+      <div class="bar"></div>
+      <div class="pane">
+        <div class="scroll" tabindex="0" role="group" aria-labelledby="extras-title">
+          <h2 class="win-title" id="extras-title"><span aria-hidden="true">˖ ⋆ ⊹ </span>extras<span aria-hidden="true"> ⊹ ࣪ ⋆˙</span></h2>
+          <p class="empty">Nothing here yet.</p>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="email-window" data-app="email" data-label="Email" aria-labelledby="email-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise Email"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise Email" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close Email"></button>
+      </div>
+      <div class="bar"></div>
+      <div class="pane">
+        <div class="scroll" tabindex="0" role="group" aria-labelledby="email-title">
+          <h2 class="win-title" id="email-title"><span aria-hidden="true">˖ ⋆ ⊹ </span>email<span aria-hidden="true"> ⊹ ࣪ ⋆˙</span></h2>
+          <p class="empty">Nothing here yet.</p>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="resume-window" data-app="resume" data-label="Resume" aria-labelledby="resume-title" tabindex="-1" hidden>
+      <div class="titlebar">
+        <button type="button" data-do="minimise" aria-label="Minimise Resume"></button>
+        <button type="button" data-do="maximise" aria-label="Maximise Resume" aria-pressed="false"></button>
+        <button type="button" data-do="close" class="is-close" aria-label="Close Resume"></button>
+      </div>
+      <div class="bar"></div>
+      <div class="pane">
+        <div class="scroll" tabindex="0" role="group" aria-labelledby="resume-title">
+          <h2 class="win-title" id="resume-title"><span aria-hidden="true">˖ ⋆ ⊹ </span>resume<span aria-hidden="true"> ⊹ ࣪ ⋆˙</span></h2>
+          <p class="empty">Nothing here yet.</p>
+        </div>
+      </div>
     </section>
   </main>
-  <noscript><p class="page">This page needs JavaScript to show the case studies.</p></noscript>
+
+  <nav class="start-menu" id="start-menu" aria-label="Start menu" hidden>
+    <div class="who">
+      <span class="who-tile" aria-hidden="true"></span>
+      <p><strong>soniya</strong><span>Guest</span></p>
+    </div>
+    <div class="menu-body">
+      <ul>
+        <li><button type="button" data-open="about"><span class="app-icon"><img src="images/desktop/about.svg" alt=""></span>About me</button></li>
+        <li><button type="button" data-open="projects"><span class="app-icon"><img src="images/desktop/projects.svg" alt=""></span>Projects</button></li>
+        <li><button type="button" data-open="notes"><span class="app-icon"><img src="images/desktop/notes.svg" alt=""></span>Notes</button></li>
+        <li><button type="button" data-open="extras"><span class="app-icon"><img src="images/desktop/extras.svg" alt=""></span>Extras</button></li>
+        <li><button type="button" data-open="email"><span class="app-icon"><img src="images/desktop/email.svg" alt=""></span>Email</button></li>
+        <li><button type="button" data-open="resume"><span class="app-icon"><img src="images/desktop/resume.svg" alt=""></span>Resume</button></li>
+      </ul>
+      <div class="menu-foot"><div class="orbs" role="group" aria-label="Colour"></div></div>
+    </div>
+  </nav>
+
+  <footer class="taskbar">
+    <img class="taskbar-edge" src="images/desktop/taskbar-edge.svg" alt="">
+    <button type="button" class="start" id="start" aria-expanded="false" aria-controls="start-menu"><span class="start-dot" aria-hidden="true"></span>start</button>
+    <img class="divider" src="images/desktop/divider.svg" alt="">
+    <ul class="tasks" id="tasks" aria-label="Open windows"></ul>
+    <div class="tray">
+      <div class="orbs" role="group" aria-label="Colour"></div>
+      <div class="lang">
+        <button type="button" class="chip" id="lang" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English">en<img src="images/desktop/caret.svg" alt=""></button>
+        <ul class="lang-menu" id="lang-menu" hidden>
+          <li><button type="button" aria-current="true">English</button></li>
+          <li><button type="button" lang="ja" disabled>日本語</button></li>
+        </ul>
+      </div>
+      <p class="chip clock"><img src="images/desktop/dot.svg" alt=""><time id="clock">--:--</time><img class="clock-divider" src="images/desktop/divider-clock.svg" alt=""><span>Goa</span></p>
+    </div>
+  </footer>
+  <div class="scanlines" aria-hidden="true"></div>
+  <noscript><p class="no-js">This page needs JavaScript to show the case studies.</p></noscript>
 
   <script src="characters.js?v=3"></script>
   <!-- Each content file sets window.CASE_STUDY. This collects them, so titles and covers are written only once. -->
@@ -47,20 +225,24 @@
     window.STUDIES = [];
     Object.defineProperty(window, "CASE_STUDY", { set: (study) => window.STUDIES.push(study) });
   </script>
-  <!-- The order here is the order on the page. Files with kind: "poc" show under the POCs tab. -->
-  <script src="content.js?v=3"></script>
-  <script src="content/lxme.js?v=3"></script>
-  <script src="content/csb-bank.js?v=3"></script>
-  <script src="content/easy-pay.js?v=2"></script>
-  <script src="content/dmi-portal.js?v=3"></script>
-  <script src="content/empower-card.js?v=3"></script>
-  <script src="content/reliance-careers.js?v=3"></script>
+  <!-- The order here is the order on the page. Files with kind: "poc" come last and show under POCs. -->
+  <script src="content.js?v=5"></script>
+  <script src="content/lxme.js?v=7"></script>
+  <script src="content/csb-bank.js?v=7"></script>
+  <script src="content/easy-pay.js?v=4"></script>
+  <script src="content/dmi-portal.js?v=6"></script>
+  <script src="content/empower-card.js?v=6"></script>
+  <script src="content/reliance-careers.js?v=5"></script>
   <script src="content/club-mahindra.js?v=5"></script>
   <script src="content/tata-capital.js?v=3"></script>
   <script src="content/yes-securities.js?v=3"></script>
   <script src="content/poonawalla.js?v=3"></script>
   <script src="content/suryoday.js?v=3"></script>
   <script src="content/pramerica.js?v=3"></script>
-  <script src="list.js?v=3"></script>
+  <script src="feed.js?v=4"></script>
+  <script src="desktop.js?v=7"></script>
+  <script src="viewer.js?v=3"></script>
+  <script src="widgets.js?v=2"></script>
+  <script src="arrange.js?v=2"></script>
 </body>
 </html>
