@@ -1,6 +1,6 @@
 /*
   Everything you need to edit for this case study lives in this file.
-  It is based only on what the Figma screens show.
+  Based on the Figma screens and Soniya's own account of the project.
   Anything in [square brackets] still needs an answer from you.
 */
 
@@ -39,7 +39,7 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "[Your role]"],
+    ["My role", "UI, with some UX changes"],
     ["Timeline", "[How long]"],
     ["Worked with", "[Who]"],
     ["Platform", "Desktop website"]
@@ -49,8 +49,8 @@ window.CASE_STUDY = {
     {
       heading: "The brief",
       text: [
-        "This is a careers homepage for Reliance Industries. It seems to be for people at different stages: the menu lists a summer internship and a graduate engineer programme, and the job search suggests manager roles.",
-        "[What did Reliance ask for, and what was wrong with the careers site they had before?]"
+        "Reliance wanted one careers site for the whole group. It had to work as a job board, and also show what working there could mean: the scale, the culture, the ways to grow and the learning programmes.",
+        "It needed to feel aspirational without getting in the way of finding a job. We designed what people see before they log in. Reliance’s own team was to handle everything after."
       ]
     },
     {
@@ -59,60 +59,46 @@ window.CASE_STUDY = {
         "The search bar sits in the middle of the first screen. Type part of a job title and matching roles drop down with their location, plus a button to view all jobs.",
         "Below that, each section covers one part of working there. A gold label on the left edge names the section you’re in, and a row of dots shows how many there are. The page ends with help on writing a resume, applying and preparing for an interview."
       ]
-    },
-    {
-      heading: "What the design covers",
-      list: [
-        "Job search, with suggestions as you type",
-        "Menus for growth programmes, life at Reliance, and help and support",
-        "A career timeline that shows where each programme fits in",
-        "City cards, with a separate search for locations",
-        "Sections for benefits, values, social work and news",
-        "Separate logins for users and vendors, and a resource centre for applicants"
-      ]
-    },
-    {
-      heading: "What happened",
-      text: [
-        "[What happened after you handed this over? Say whether it was built or went live, what changed along the way, and any feedback or results you can share.]"
-      ]
     }
   ],
 
+  // Answers in [square brackets] are prompts for Soniya. Replace the whole bracket with your own words.
   comments: [
     {
       feeling: "curious", when: "", tone: "high",
       question: "Why does the page open with a job search instead of the company story?",
       answer: [
-        "[Who decided the search bar should come first, and why? Mention any other first screens you tried, and what you knew about why people visit the site.]"
+        "Because the site had two jobs, and one could easily bury the other. There was a big story to tell about the group, but someone looking for work shouldn’t have to scroll through it first. So the search comes first, and the story follows."
       ]
     },
     {
       feeling: "stuck", when: "", tone: "low",
-      question: "This is a long homepage. How did you decide what stayed and in what order?",
+      question: "This is a long homepage. How do people know where they are?",
       answer: [
-        "[Which sections did Reliance insist on, and which did you argue for or against? Explain how you settled the order, from programmes to the resource centre, and where the side labels came from.]"
+        "That’s what the sidebar is for. It follows you down the page and names the section you’re in, so you can tell where you are in a long scroll."
       ]
     },
     {
       feeling: "brave", when: "", tone: "high",
       question: "Why show the growth programmes as one person’s career timeline?",
       answer: [
-        "[Where did the idea of going from intern to lead on a timeline come from? Say what the simpler option was, such as a list or cards, and how you got the client to agree.]"
+        "Because growth is easier to believe when you can follow a person. The idea was that the timeline could use the profiles of real Reliance employees.",
+        "That’s also why we wanted Reliance’s own photos and videos. A story like this needs real people in it to be credible."
       ]
     },
     {
-      feeling: "empathy", when: "", tone: "high",
-      question: "What did you do for someone who is nervous about applying?",
+      feeling: "regret", when: "", tone: "low",
+      question: "What is missing from the version we see here?",
       answer: [
-        "[Why did you include the five application steps, resume advice and interview tips? Share what you knew about applicants’ worries, and whether this content came from you or from Reliance.]"
+        "The real visuals. The design was made to carry actual photography and video from Reliance, and we never got them. What I can show is the structure and the look, but not the finished site."
       ]
     },
     {
       feeling: "doubt", when: "", tone: "low",
-      question: "Is the page trying to do too much, and what would you change now?",
+      question: "What happened in the end?",
       answer: [
-        "[Pick one section you would cut, shorten or move today and say why. If you never got to test the page with job seekers, say so, and explain what you would check first.]"
+        "People liked how clean and flexible the design was. But we never received the real photos and videos we needed to finish it, and the project didn’t go on to launch.",
+        "So the pictures you see here are not the final ones. The layout is what we designed, waiting for Reliance’s own material."
       ]
     }
   ]

@@ -1,7 +1,7 @@
 /*
   EVERYTHING YOU NEED TO EDIT FOR THIS CASE STUDY LIVES IN THIS FILE.
 
-  The post is based only on the LXME screens in Figma.
+  Based on the Figma screens and Soniya's own account of the project.
   Anything in [square brackets] still needs an answer from you.
 
   feeling  must match a character in characters.js
@@ -43,7 +43,7 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "[Your role]"],
+    ["My role", "UI, with UX support"],
     ["Timeline", "[How long]"],
     ["Worked with", "[Who]"],
     ["Platform", "Mobile app"]
@@ -53,8 +53,8 @@ window.CASE_STUDY = {
     {
       heading: "The brief",
       text: [
-        "LXME calls itself India’s first financial platform for women. The app covers a lot: a savings account, mutual fund plans, gold, personal loans, a prepaid card, live sessions and a women-only community.",
-        "[What did LXME ask for? Was this a new app or a redesign, and what did they want to change for the women using it?]"
+        "LXME already had an app, and this was a redesign. It had to bring learning about money, a community and financial products together: a savings account, mutual fund plans, gold, personal loans and a prepaid card.",
+        "The direction shifted as we went. LXME wanted to reach women, including in India’s smaller cities and towns, without the app feeling closed to everyone else or pink from top to bottom."
       ]
     },
     {
@@ -63,61 +63,46 @@ window.CASE_STUDY = {
         "The last step of sign-up asks what you want to do with your money and what you are saving for. Those goals come back inside the app as cards with a name, a picture and a target, such as a trip or a college fund.",
         "The home screen changes with the person. Someone new is invited to open a savings account. Someone who already invests sees their portfolio first. A helper called Money Buddy sits in the corner with tips and ways to get in touch."
       ]
-    },
-    {
-      heading: "What the design covers",
-      list: [
-        "Sign-up, login and PIN reset, with a choice of languages",
-        "A home screen for new and existing users",
-        "Savings goals, from the first idea to the finish",
-        "Calculators for education, retirement, travel, tax and more",
-        "Opening an investment account, choosing a plan and paying for it",
-        "A personal loan, with a screen for every check that can fail"
-      ]
-    },
-    {
-      heading: "What happened",
-      text: [
-        "[What happened after the handover? Was it built or launched, which navigation option was chosen, and is there anything you can share about how it went?]"
-      ]
     }
   ],
 
-  // Each answer is a prompt for Soniya. Replace the whole bracket with your own words.
+  // Answers in [square brackets] are prompts for Soniya. Replace the whole bracket with your own words.
   comments: [
-    {
-      feeling: "empathy", when: "", tone: "high",
-      question: "What did you learn about how women in India feel about investing?",
-      answer: [
-        "[Did you speak to any women, or did LXME share what they knew? Write one or two things you learned, and point to a screen they changed, such as the women-only community or “You don’t have to be rich to invest”. If you had no research, say what you relied on.]"
-      ]
-    },
     {
       feeling: "doubt", when: "", tone: "low",
       question: "It’s an app for women, and it’s very pink. Did you ever question that?",
       answer: [
-        "[Was the pink already LXME’s brand colour, or your choice? Say how you felt about it, what you did to keep the app from feeling like a cliché, and what you would change today.]"
+        "We did, and so did LXME. The logo is pink, so we couldn’t ignore it. We kept the link through a gradient that goes from blue to pink, and brought in other colours around it.",
+        "The illustrations helped too. The women in them wear different kinds of clothes and feel drawn by hand. We wanted them to be relatable."
       ]
     },
     {
-      feeling: "joy", when: "", tone: "high",
-      question: "Who came up with the coin that walks to your goal?",
+      feeling: "curious", when: "", tone: "high",
+      question: "Should a money app be clear or playful?",
       answer: [
-        "[Tell the story of the coin. Your file also has a version with a money jar that fills up. Which came first, why did you try both, and which one did you prefer?]"
+        "We debated this a lot. We explored pictures of things growing and filling up, rewards, scratch cards, nudges, profiles and community features. Some of them came in late. This is an app about money, so being fun couldn’t come at the cost of being clear."
+      ]
+    },
+    {
+      feeling: "brave", when: "", tone: "high",
+      question: "Was there anything you said no to?",
+      answer: [
+        "Yes. When someone wants to stop a SIP, their monthly investment, the app should let them. Ideas came up like hiding the option to delete it, or using copy that makes you feel guilty for leaving.",
+        "As a team, we pushed back on those. To us they were dark patterns, and this is people’s own money."
       ]
     },
     {
       feeling: "panic", when: "", tone: "low",
-      question: "There are hundreds of screens here. How did you keep track of them all?",
+      question: "What was hardest about keeping the work on track?",
       answer: [
-        "[Describe what it was like to design every state: failed checks, expired KYC, pending payments, abandoned applications. How did you organise the file, who helped, and what nearly slipped through?]"
+        "Questions we thought were settled in the wireframes came back once the visual design was done. By then a small change touches many screens. My role was mostly UI, but this is where I helped with the UX as well."
       ]
     },
     {
-      feeling: "stuck", when: "", tone: "low",
-      question: "Three options for where Scan & pay goes. Why was that so hard to settle?",
+      feeling: "regret", when: "", tone: "low",
+      question: "What happened in the end?",
       answer: [
-        "[Explain why payments needed a new home in December 2024. What was good and bad about each option, which one did you recommend, and which one did LXME pick?]"
+        "It launched. The brief kept moving, and I think that limited how far the final design could go. It still stretched me, both as a designer and in working things out with a client."
       ]
     }
   ]

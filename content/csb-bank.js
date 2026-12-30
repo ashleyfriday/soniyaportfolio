@@ -1,6 +1,6 @@
 /*
   Case study: CSB Bank mobile app.
-  Written only from what the Figma screens show.
+  Based on the Figma screens and Soniya's own account of the project.
   Anything in [square brackets] still needs an answer from Soniya.
 */
 
@@ -38,7 +38,7 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "[Your role]"],
+    ["My role", "Initial UI and creative direction"],
     ["Timeline", "[How long]"],
     ["Worked with", "[Who]"],
     ["Platform", "Mobile app"]
@@ -48,8 +48,8 @@ window.CASE_STUDY = {
     {
       heading: "The brief",
       text: [
-        "This is a mobile banking app for CSB Bank customers. It brings savings accounts, loans, deposits, debit cards, investments, UPI and bill payments into one place.",
-        "[What did CSB Bank ask for? Was this a redesign or a new app, and what was wrong before?]"
+        "This is a mobile banking app for CSB Bank customers, built largely from scratch. It brings savings accounts, loans, deposits, debit cards, investments, UPI and bill payments into one place.",
+        "The bank wanted to keep its monogram, and wanted an interface that was simple and would last."
       ]
     },
     {
@@ -58,60 +58,31 @@ window.CASE_STUDY = {
         "The home screen starts with a card for your account and a balance you can hide. Below it are four tabs: Favourites, Accounts, Payments and Deposits. Favourites holds seven shortcuts and a link to change them. The other three show seven shortcuts each, then View All.",
         "Explore products is the long list. It has 75 shortcuts in six groups that open and close, with a search bar at the top. A few shortcuts, such as Manage Debit Cards, sit in more than one group."
       ]
-    },
-    {
-      heading: "What the design covers",
-      list: [
-        "A home screen with account, loan and offer cards, and a switch between savings accounts",
-        "Favourites that people can search for, add and remove",
-        "Search with recent searches, top searches and featured products",
-        "Scan and pay, a personal QR code, and a way to choose which account details to share",
-        "A profile with masked personal details and a KYC status",
-        "Notifications, settings and a help page"
-      ]
-    },
-    {
-      heading: "What happened",
-      text: [
-        "[What happened after these screens were finished? Say whether the app was built or released, and share any feedback or results you are allowed to talk about.]"
-      ]
     }
   ],
 
+  // Answers in [square brackets] are prompts for Soniya. Replace the whole bracket with your own words.
   comments: [
     {
-      feeling: "curious", when: "", tone: "high",
-      question: "How did you decide which seven shortcuts go in Favourites by default?",
+      feeling: "brave", when: "", tone: "high",
+      question: "How did you find the direction for the app?",
       answer: [
-        "[How were UPI, Open FD/RD, Recent Transactions, Manage Debit Cards, Investments, Apply Now and Cardless Cash chosen? Say who decided, what you based it on, and whether the bank wanted any of them there.]"
-      ]
-    },
-    {
-      feeling: "panic", when: "", tone: "low",
-      question: "What went through your mind when you saw the full list of 75 shortcuts?",
-      answer: [
-        "[Describe the moment you got the full list of services. Where did it come from, how did you sort it into six groups, and which items were hardest to place?]"
-      ]
-    },
-    {
-      feeling: "doubt", when: "", tone: "low",
-      question: "Tabs, favourites, two searches and Explore products. Is that too many ways to find one thing?",
-      answer: [
-        "[Explain what each route is for and who would use it. Say whether you considered removing one, and if you tested any of this with people, what you saw.]"
-      ]
-    },
-    {
-      feeling: "empathy", when: "", tone: "high",
-      question: "Why can people hide their balance and choose which account details to share?",
-      answer: [
-        "[Explain the thinking behind the hidden balance, the masked profile details and the share checklist. Was there a real situation or person you had in mind, or was it a bank requirement?]"
+        "I set the first UI and the creative direction. We showed several options, some more experimental and some built on illustration. The bank chose the simpler route, with photos of real people.",
+        "We adjusted the blue and orange but stayed close to the bank’s own colours. I didn’t design every screen that came later. Someone else took on the UPI screens after my first round."
       ]
     },
     {
       feeling: "proud", when: "", tone: "high",
-      question: "Which part of this app would you show first in an interview?",
+      question: "The brand is so blue. How did you keep the app from feeling that way?",
       answer: [
-        "[Pick one screen or detail, such as the curved tabs, the icon set or Manage Favourites. Say what you did on it yourself, and what it looked like before you got it right.]"
+        "With the icons. We drew a custom set in two tones, and the touch of orange breaks up the blue across the whole app. The colours still belong to the bank, but the screens don’t feel heavy."
+      ]
+    },
+    {
+      feeling: "joy", when: "", tone: "high",
+      question: "What happened in the end?",
+      answer: [
+        "It was a fairly smooth project. The client was clear on their timelines and expectations. The communications with the dev team were well handled and the app was launched for beta testing."
       ]
     }
   ]

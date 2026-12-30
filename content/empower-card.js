@@ -1,6 +1,6 @@
 /*
   Words and pictures for the Empower Credit Card case study.
-  Everything stated as fact comes from the Figma screens.
+  Based on the Figma screens and Soniya's own account of the project.
   Anything in [square brackets] still needs an answer from Soniya.
 */
 
@@ -39,7 +39,7 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "[Your role]"],
+    ["My role", "Landing page and application design"],
     ["Timeline", "[How long]"],
     ["Worked with", "[Who]"],
     ["Platform", "Desktop website"]
@@ -49,8 +49,8 @@ window.CASE_STUDY = {
     {
       heading: "The brief",
       text: [
-        "The Empower Credit Card carries two names, DMI Finance and RBL Bank. The work covers a landing page that explains the card and an online application that ends with a decision.",
-        "The form accepts salaried and self-employed people, students, retired people and home makers. [Who was the card mainly for, and what did DMI Finance and RBL Bank ask you to solve?]"
+        "The Empower Credit Card carries two names, DMI Finance and RBL Bank. The work had two parts: a campaign landing page that explains the card, and the full journey from applying to being approved or declined.",
+        "It was my first landing page for DMI, and my first dark web design for them."
       ]
     },
     {
@@ -70,49 +70,37 @@ window.CASE_STUDY = {
         "A way back into an unfinished application with an OTP",
         "Screens for an invalid PAN, an area that isn’t served, a lost connection and a declined application"
       ]
-    },
-    {
-      heading: "What happened",
-      text: [
-        "[What happened after you handed over the designs? Say whether the card application was built or released, and share any result or feedback you are allowed to mention.]"
-      ]
     }
   ],
 
+  // Answers in [square brackets] are prompts for Soniya. Replace the whole bracket with your own words.
   comments: [
     {
-      feeling: "curious", when: "", tone: "high",
-      question: "Why show the credit limit before asking for employer details and KYC?",
+      feeling: "proud", when: "", tone: "high",
+      question: "Where did most of the design effort go?",
       answer: [
-        "[Whose idea was it to show the eligible limit at this point? Say what the order was before, if it changed, what RBL Bank needed first to work out a limit, and what you hoped people would feel when they saw it.]"
-      ]
-    },
-    {
-      feeling: "empathy", when: "", tone: "high",
-      question: "What made you offer a way to book the video KYC for later?",
-      answer: [
-        "[Who did you picture not being ready for a video call? Say how you learned that, why instant KYC is still marked as recommended, and how the dates and half-hour slots were decided.]"
+        "The application follows card and loan patterns people already know. Most of the work was in the details around them. We had long discussions about how to show progress, how to lay out each screen, which images to use and how playful the language should be."
       ]
     },
     {
       feeling: "stuck", when: "", tone: "low",
-      question: "How did you handle the moment people leave for RBL Bank’s platform?",
+      question: "What took the most time?",
       answer: [
-        "[What was hard about sending people from DMI Finance to RBL Bank in the middle of an application? Say what you could and couldn’t control, and how you arrived at the Hold on screen and its warning not to open other apps.]"
+        "The words. The content was revised again and again, and each new version had to fit a layout that was already set. I kept going back to make the copy and the design work together."
       ]
     },
     {
-      feeling: "doubt", when: "", tone: "low",
-      question: "You celebrate the limit with confetti, but the card can still be declined. Did that worry you?",
+      feeling: "brave", when: "", tone: "high",
+      question: "What was new for you here?",
       answer: [
-        "[Did you or the client question the confetti on a limit that is only subject to further approval? Say what you discussed, how you worded the declined screens, and what you would change now.]"
+        "Two things at once. It was the first landing page I designed for DMI, and the first time I explored a dark look for them on the web."
       ]
     },
     {
-      feeling: "proud", when: "", tone: "high",
-      question: "Which part of this long application are you happiest with?",
+      feeling: "regret", when: "", tone: "low",
+      question: "What happened in the end?",
       answer: [
-        "[Pick one screen or detail, such as the card moving along the progress bar, the 3D characters or the way back into an unfinished application. Say what it looked like at first, what you changed and why it matters to you.]"
+        "It never launched. Because of an RBI guideline, the partnership couldn’t go through, so the landing page and the application journey never went live."
       ]
     }
   ]

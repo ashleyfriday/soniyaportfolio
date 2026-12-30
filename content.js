@@ -16,9 +16,9 @@ window.CASE_STUDY = {
   posted: "DMI Finance",
   flair: "UX case study",
 
-  title: "How we designed a loan that works like a subscription, in five days",
+  title: "How we designed a loan that works like a subscription",
   summary:
-    "DMI Finance had an idea for a loan that pays out in parts over time, and no product yet. I ran a two-day sprint to work out what it was, then designed it end to end in time for their management presentation that Friday.",
+    "DMI Finance had an idea for a loan that pays out in parts over time, and no product yet. We worked out what it was together in a workshop, then designed three screens to explain it and the application that follows.",
 
   // The first slide is the animation. "src" is the still shown before it plays.
   images: [
@@ -31,9 +31,9 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "Sprint lead, UX and UI"],
-    ["Timeline", "Monday to Friday"],
-    ["Worked with", "DMI team, developers"],
+    ["My role", "UX and UI, agency side"],
+    ["Year", "2023"],
+    ["Worked with", "DMI’s product designers"],
     ["Platform", "Mobile app"]
   ],
 
@@ -42,28 +42,22 @@ window.CASE_STUDY = {
       heading: "The brief",
       text: [
         "When DMI Finance came to the table, all they had were thoughts. Most loan apps were racing to offer ₹1 lakh or ₹2 lakh up front. DMI wanted to explore a loan for people who don’t need that much on day one: Gen Z and younger millennials, early in their working lives.",
-        "The goal wasn’t to launch. It was to test a hypothesis, and to give the CEO and management something real to react to."
+        "The use case was hard to grasp at first, even for us. Why would someone take a loan that arrives in parts, and repay it every month? We held a workshop and went back and forth with DMI on that question."
       ]
     },
     {
       heading: "The product",
       text: [
-        "MOBiUS mixes the idea of an EMI with a loan app. You sign up, choose how often you want to be paid, and the money arrives in parts. In the final screens that’s ₹25,000 every 6 months or ₹50,000 every 12 months, for five years, repaid monthly."
+        "MOBiUS mixes the idea of an EMI with a loan app. You sign up, choose how often you want to be paid, and the money arrives in parts. The amounts, the timing and the frequency all changed while we worked. In the final screens it’s ₹25,000 every 6 months or ₹50,000 every 12 months, for five years, repaid monthly."
       ]
     },
     {
-      heading: "What I did, Monday to Friday",
+      heading: "What I did",
       list: [
-        "Ran a two-day sprint with the client to pin down the concept",
-        "Designed the UX and the UI, end to end",
-        "Presented the designs to the DMI team, whose product leads took them to management on Friday",
-        "Worked with the developers on how to build it, and stayed in constant touch with the DMI team"
-      ]
-    },
-    {
-      heading: "What happened",
-      text: [
-        "Management gave it the nod and the app went into development. It was later shelved when the company’s priorities changed, so there are no launch numbers to share."
+        "Took part in the workshop and the discussions that pinned down the concept",
+        "Worked on both the UX and the UI from the agency side, alongside DMI’s product designers",
+        "Designed the explainer screens and the application journey that follows",
+        "Helped move DMI’s flat, dark look towards 3D illustrations, fuller colour and gradients"
       ]
     }
   ],
@@ -79,34 +73,49 @@ window.CASE_STUDY = {
       ]
     },
     {
-      feeling: "stuck", when: "The sprint", tone: "low",
+      feeling: "stuck", when: "The workshop", tone: "low",
       question: "What was the biggest hurdle, and how did you get past it?",
       answer: [
-        "In the beginning, it was very confusing what the client wanted. We knew there was an EMI idea inside a loan, but not what the product was or how anyone would explain it.",
-        "Talking it through with them in the sprint is what cleared it up. It showed us that the app had two jobs. It had to explain a product nobody had seen before, and it had to let people sign up for it in the same journey."
+        "In the beginning, it was very confusing what the client wanted. We knew there was an EMI idea inside a loan, but not what the product was or how anyone would explain it. The loan amounts and repayment details kept moving too.",
+        "Talking it through with them in the workshop is what helped. It showed us that the app had two jobs. It had to explain a product nobody had seen before, and it had to let people sign up for it in the same journey."
+      ]
+    },
+    {
+      feeling: "curious", when: "The explainer", tone: "high",
+      question: "Why are there three screens before the form?",
+      answer: [
+        "The application itself is fairly standard. The product wasn’t, so we put three explainer screens in front of it. They introduce the loan the first time you open it, and people who come back don’t have to sit through them again.",
+        "We also meant them as a template, so DMI could introduce future loans the same way."
       ]
     },
     {
       feeling: "doubt", when: "2D to 3D", tone: "low",
       question: "Why did you drop the 2D version and go 3D?",
       answer: [
-        "In phase one we explored 2D images. We moved to 3D because that was the trend, and DMI needed to look like an up-and-coming fintech that was modern, fresh and made for younger borrowers.",
-        "The product was already different from everyone else’s. The visuals had another job: to make it feel like it belonged next to apps like CRED and Fi Money."
+        "In phase one we explored 2D images. DMI’s app was flatter and darker then, and they wanted it to feel friendlier. We moved there gradually, with 3D illustrations, fuller colour, gradients and a little glassmorphism.",
+        "CRED came up again and again as a reference. The product was already different from everyone else’s. The visuals had to make it feel modern, fresh and made for younger borrowers."
       ]
     },
     {
-      feeling: "joy", when: "Friday", tone: "high",
+      feeling: "joy", when: "The feedback", tone: "high",
       question: "What was the happiest moment?",
       answer: [
-        "Finishing by Friday, and hearing that management were very impressed with the visuals, the animations and the product thinking. I had done the whole thing end to end, by myself, for a brand like DMI.",
-        "It gave me confidence. Whatever the deadline is, if the client communication and the collaboration are good, you can move fast and still do quality work."
+        "Hearing that management were very impressed with the visuals, the animations and the product thinking. We had started with an idea that was hard to explain even to ourselves.",
+        "It gave me confidence. If the client communication and the collaboration are good, you can take on an unclear brief and still do quality work."
+      ]
+    },
+    {
+      feeling: "brave", when: "The outcome", tone: "high",
+      question: "What happened after you handed it over?",
+      answer: [
+        "The feedback was positive. As I remember it, management approved the idea and it may have reached beta testing. It was later shelved when the company’s priorities changed, so there are no launch numbers to share."
       ]
     },
     {
       feeling: "regret", when: "Looking back", tone: "high",
       question: "How did you feel when it was shelved?",
       answer: [
-        "Now that I think about it, it wasn’t a bad thing. We were there to give management a view on the idea, and we did that. Plans change, priorities change, and that’s totally fine. I had a lot of fun building this."
+        "Now that I think about it, it wasn’t a bad thing. I still had questions about whether the product would work in the long run. We were there to give management a view on the idea, and we did that. Plans change, priorities change, and that’s totally fine. I had a lot of fun building this."
       ]
     }
   ]

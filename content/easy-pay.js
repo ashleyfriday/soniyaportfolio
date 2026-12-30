@@ -1,7 +1,7 @@
 /*
   EVERYTHING YOU NEED TO EDIT FOR THIS CASE STUDY LIVES IN THIS FILE.
 
-  The post is based only on the Easy Pay screens in Figma.
+  Based on the Figma screens and Soniya's own account of the project.
   Anything in [square brackets] still needs an answer from you.
 
   feeling  must match a character in characters.js
@@ -14,12 +14,12 @@ window.CASE_STUDY = {
   community: "r/casestudies",
   author: "u/soniya",
   authorInitial: "S",
-  posted: "Easy Pay",
+  posted: "EasyPay Merchant",
   flair: "UX case study",
 
   title: "How we put a shop’s ledger, wallet and gold locker in one app",
   summary:
-    "Easy Pay is a mobile app that brings a shopkeeper’s payments, customer credit, loans, savings in gold and commission together. The design borrows things a shop already knows, like a spiral notebook, a wallet and a safe, to keep all that money easy to read.",
+    "EasyPay Merchant is a mobile app that brings a shopkeeper’s payments, customer credit, loans, savings in gold and commission together. The design borrows things a shop already knows, like a spiral notebook, a wallet and a safe, to keep all that money easy to read.",
 
   images: [
     // Slides with "video" are animations. "src" is the still shown before each one plays.
@@ -46,9 +46,9 @@ window.CASE_STUDY = {
   ],
 
   facts: [
-    ["My role", "[Your role]"],
+    ["My role", "UI, from colour research to build checks"],
     ["Timeline", "[How long]"],
-    ["Worked with", "[Who]"],
+    ["Worked with", "Developers, QA, an illustrator"],
     ["Platform", "Mobile app"]
   ],
 
@@ -56,71 +56,68 @@ window.CASE_STUDY = {
     {
       heading: "The brief",
       text: [
-        "Easy Pay looks made for people who run small shops. The home screen belongs to a store called Prakash Khirana Stores, and it opens on the shop’s balance and the last payments it received.",
-        "[Who asked for this app, and what did they want it to do for shopkeepers? Was it a new product or a redesign?]"
+        "EasyPay Merchant is for local shopkeepers in India’s smaller cities and towns. They use it to run their own business and to offer services to their customers. The list is long: accounts, cards, payments, digital gold, loans, a Khata, a wallet and more.",
+        "The client first wanted every service visible without scrolling. They also wanted to stand apart from the colours Indian fintech apps usually use, and looked to products like Robinhood and Revolut."
       ]
     },
     {
       heading: "The product",
       text: [
         "The home screen has two sides. Business is the shop’s own money: balance, loans, ledger and savings. Services is what the shop can do for its customers, such as cash withdrawals, money transfers and bill payments. A banner there offers commission for each service completed.",
-        "Some of the money sits inside familiar objects. My Khata, the ledger of who owes what, looks like a spiral notebook. The Limit Balance is a wallet you tap to open. Gold is kept in a locker with a door."
+        "Some of the money sits inside familiar objects. My Khata, the ledger of who owes what, looks like a spiral notebook. The Limit Balance is a wallet you tap to open. Gold is kept in a tejori, a locker with a door."
       ]
     },
     {
-      heading: "What the design covers",
+      heading: "What I did",
       list: [
-        "An introduction to the current account, gold, loans and payments",
-        "A home screen split into Business and Services",
-        "Money transfers, and card machine steps for withdrawals and balance checks",
-        "A Khata for customers and suppliers, with credit limits and reminders",
-        "Business loans, a credit line and a credit score",
-        "Buying, selling and saving in digital gold, including when a payment plan fails"
+        "Researched the colours fintech apps use, to find one that could stand apart",
+        "Carried most of the UI from start to finish, with another person helping on illustrations",
+        "Used isometric illustration to give the app its own look",
+        "Kept the charts direct, so nobody has to learn how to read them",
+        "Worked with developers on flows and on how screens adapt to different sizes",
+        "Checked the builds after development and sent back fixes for hierarchy and icons"
       ]
     },
     {
       heading: "What happened",
       text: [
-        "[What happened after you handed the designs over? Was it built, tested or launched, and is there anything you can share about how it went?]"
+        "The designs were delivered and we checked them in the builds, but the app didn’t launch.",
+        "What I took from it is that simplifying has limits. An app that does this much will always take some learning."
       ]
     }
   ],
 
-  // Each answer is a prompt for Soniya. Replace the whole bracket with your own words.
+  // Answers in [square brackets] are prompts for Soniya. Replace the whole bracket with your own words.
   comments: [
     {
       feeling: "curious", when: "", tone: "high",
       question: "Why does the ledger look like a notebook, and the gold sit in a locker?",
       answer: [
-        "[Where did the idea of using real objects come from? Say which came first, the notebook, the wallet or the locker, what you tried before it, and how you decided where to stop.]"
+        "So people recognise each part at a glance. A shopkeeper already knows a wallet, a Khata diary and a tejori. With this many services, a familiar object helps you remember where things are.",
+        "We kept the references subtle. It’s still an app about money, and it shouldn’t stop feeling serious."
       ]
     },
     {
       feeling: "panic", when: "", tone: "low",
       question: "Payments, loans, gold, a ledger, bills. How did you stop the home screen from falling apart?",
       answer: [
-        "[Tell the story of the home screen. How did you decide what goes under Business and what goes under Services, what sits at the top, and what did you want to cut or move but couldn’t?]"
+        "The client wanted all the services above the fold. But if everything is at the top, nothing is easy to find. The real work was helping people discover the full list without showing it all at once."
       ]
     },
     {
-      feeling: "empathy", when: "", tone: "high",
-      question: "What did you learn about how shopkeepers give credit to their customers?",
+      feeling: "brave", when: "", tone: "high",
+      question: "Robinhood and Revolut, for a shop in a small town?",
       answer: [
-        "[Did you speak to or watch any shopkeepers? Write what you learned about how they track credit, and how it shaped the credit limit warning and the SMS and WhatsApp reminders. If you had no access to them, say what you relied on.]"
-      ]
-    },
-    {
-      feeling: "doubt", when: "", tone: "low",
-      question: "There’s a loan offer in the middle of sending money. Did you agree with that?",
-      answer: [
-        "[Explain why the pre-approved loan card sits above the balance on the Transfer Money screen. Who asked for it, what did you think of it, and would you put it there today?]"
+        "That was the tension. The client wanted to look different from the Indian fintech apps people know, and liked those international products. The people using it would be merchants in tier-2 and tier-3 cities.",
+        "I started with research into the colours fintech apps use. The illustrations gave us the distinct look, and the everyday objects kept it familiar."
       ]
     },
     {
       feeling: "proud", when: "", tone: "high",
-      question: "Which screen would you show first in an interview, and why?",
+      question: "What part of your work here doesn’t show in the screens?",
       answer: [
-        "[Pick one screen, such as the wallet, the Khata or the gold locker. Describe the problem it solved, the choice you made, and what you like about how it turned out.]"
+        "The checking after development. There were a lot of screens and edge cases on short timelines, and QA was running while we were still designing.",
+        "I went through the builds and sent corrections, again and again, when the hierarchy or the icons had slipped. That is design work too."
       ]
     }
   ]
