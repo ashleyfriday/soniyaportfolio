@@ -10,7 +10,7 @@
     { src: "images/desktop/wallpaper.png", name: "garden" }
   ];
   // The player's tunes and sound effects. To add your own: drop an mp3 you have the rights to in audio/ and add a line,
-  // or give a YouTube video's id as yt. Those play from YouTube, on a small screen beside the player
+  // or give a YouTube video's id as yt. Those play from YouTube, on a small screen under the player
   const TUNES = [
     // https://music.youtube.com/playlist?list=PLSxmPqN-8Lxk
     { title: "MUGATU", by: "TOM'S STORY", yt: "twrm1YvqjVc" },
@@ -269,7 +269,7 @@
       <div class="keys">${[["play", "Play"], ["pause", "Pause"], ["stop", "Stop"], ["prev", "Previous track"], ["next", "Next track"]].map(([id, label]) =>
         `<button type="button" data-act="${id}" aria-label="${label}" title="${label}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${sign[id]}"/></svg></button>`).join("")}</div>
       <input type="range" min="0" max="1000" value="0" aria-label="Position in the track">
-      <div class="tv" hidden><div></div></div>`;
+      <div class="tv" hidden><div></div><img alt="" draggable="false"></div>`;
     const bars = $$(".bars i", el), slider = $("input", el), audio = new Audio(), click = new Audio("audio/click.mp3");
     audio.preload = "none";
     click.volume = 0.5;
@@ -286,7 +286,7 @@
       at = (n + TUNES.length) % TUNES.length;
       audio.pause();
       if (TUNES[at].src) audio.src = TUNES[at].src;
-      if (!TUNES[at].yt || state !== "play") { tv.hidden = true; if (tube) tube.stopVideo(); }
+      if (!TUNES[at].yt || state !== "play") { tv.hidden = true; place(); if (tube) tube.stopVideo(); }
       slider.value = 0;
       paint();
     };
@@ -308,17 +308,50 @@
     };
     const playing = () => { state = "play"; paint(); if (!ticking) { ticking = true; requestAnimationFrame(loop); } };
 
-    // The screen opens on whichever side has room, and stays above the taskbar
+    // The screen docks under the player, or above it when the player has been dragged too low.
+    // The photo viewer steps out of its way, and goes back when the screen closes
+    const photo = $(".widget-bruno", document), GAP_PX = 14;
+    let docked = "";
+    const shift = (x, y) => {
+      const [px, py] = photo._shift || [0, 0];
+      if (px === x && py === y) return;
+      photo._shift = [x, y];
+      photo.classList.add("is-shifting");
+      photo.style.translate = x || y ? `${x}px ${y}px` : "";
+      setTimeout(() => photo.classList.remove("is-shifting"), 300);
+    };
     const place = () => requestAnimationFrame(() => {
-      if (tv.hidden) return;
-      const r = el.getBoundingClientRect();
-      tv.classList.toggle("is-right", r.left < tv.offsetWidth + 12);
-      tv.style.top = `${Math.min(0, $(".taskbar", document).getBoundingClientRect().top - r.top - tv.offsetHeight - 6)}px`;
+      if (tv.hidden || matchMedia("(max-width: 720px)").matches) { docked = ""; return shift(0, 0); }
+      const floor = $(".taskbar", document).getBoundingClientRect().top, r = el.getBoundingClientRect();
+      tv.classList.toggle("is-above", r.bottom + tv.offsetHeight > floor);
+      tv.classList.toggle("is-left", r.right < tv.offsetWidth);
+      // Only when the player has moved or the viewer is in its usual place, so it stays wherever a visitor drags it
+      const spot = [r.left, r.top, innerWidth, innerHeight].map(Math.round).join(), [ax, ay] = photo._at || [0, 0];
+      if (spot === docked && (ax || ay)) return;
+      docked = spot;
+      const t = tv.getBoundingClientRect(), home = photo.offsetParent.getBoundingClientRect();
+      const left = home.left + photo.offsetLeft + ax, top = home.top + photo.offsetTop + ay;
+      const right = left + photo.offsetWidth, bottom = top + photo.offsetHeight;
+      if (right <= t.left || left >= t.right || bottom <= t.top || top >= t.bottom) return shift(0, 0);
+      const down = Math.round(t.bottom + GAP_PX - top), aside = Math.round(t.left - GAP_PX - right);
+      if (bottom + down <= floor - 6) shift(0, down);
+      else shift(left + aside >= 0 ? aside : Math.round(t.right + GAP_PX - left), 0);
     });
     ["pointerup", "keyup", "click", "resize"].forEach((type) => addEventListener(type, place));
 
+    // YouTube shows its own title and pause sign for the first 4 seconds. The track's cover art hides them until they are gone
+    let tuning;
+    const cover = (playing) => {
+      clearTimeout(tuning);
+      const art = $("img", tv), src = `https://i.ytimg.com/vi/${TUNES[at].yt}/mqdefault.jpg`;
+      if (art.src !== src) art.src = src;
+      art.hidden = false;
+      if (playing) tuning = setTimeout(() => { art.hidden = true; }, 4800);
+    };
+
     const onTube = ({ data }) => {
       if (!TUNES[at].yt) return;
+      cover(data === 1);
       if (data === 1) { missed = 0; if (tv.hidden) tube.pauseVideo(); else playing(); }
       if (data === 2 && state === "play") { state = "pause"; paint(); }
       if (data === 0) { state = "play"; skip(1); }
@@ -331,14 +364,16 @@
       tubeId = TUNES[at].yt || TUNES.find((t) => t.yt).yt;
       const made = new YT.Player(tv.firstElementChild, {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: tubeId,
-        playerVars: { playsinline: 1, rel: 0 },
+        // Only the player's own buttons work it: no controls or keys here, and clicks pass through (.tv in widgets.css)
+        playerVars: { playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
         // A video that has been taken down or blocked is passed over, unless they all are
-        events: { onReady: () => { tube = made; done(); }, onStateChange: onTube, onError: () => { if (!TUNES[at].yt || state !== "play") return; if (++missed < TUNES.length) skip(1); else { missed = 0; press.stop(); } } }
+        events: { onReady: () => { tube = made; made.getIframe().tabIndex = -1; done(); }, onStateChange: onTube, onError: () => { if (!TUNES[at].yt || state !== "play") return; if (++missed < TUNES.length) skip(1); else { missed = 0; press.stop(); } } }
       });
     })));
     const playTube = () => {
       const opening = tv.hidden;
       tv.hidden = false;
+      cover();
       place();
       // On a phone it opens below the player, often out of sight, and YouTube pauses what can't be seen
       if (opening && matchMedia("(max-width: 720px)").matches) tv.scrollIntoView({ block: "nearest" });
@@ -369,7 +404,7 @@
     const press = {
       play,
       pause: () => { if (state === "play") { audio.pause(); if (tube && TUNES[at].yt) tube.pauseVideo(); state = "pause"; paint(); } else if (state === "pause") play(); },
-      stop: () => { audio.pause(); tv.hidden = true; if (tube) tube.stopVideo(); if (audio.readyState) audio.currentTime = 0; slider.value = 0; state = "stop"; paint(); },
+      stop: () => { audio.pause(); tv.hidden = true; place(); if (tube) tube.stopVideo(); if (audio.readyState) audio.currentTime = 0; slider.value = 0; state = "stop"; paint(); },
       prev: () => skip(-1),
       next: () => skip(1)
     };

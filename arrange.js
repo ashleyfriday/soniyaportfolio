@@ -15,6 +15,15 @@
 
   // Saved as a share of the screen, so an arrangement still makes sense in another window size
   const put = (el, x, y) => { el.style.transform = x || y ? `translate(${x}px, ${y}px)` : ""; el._at = [x, y]; };
+  // The player moves the photo viewer aside for its screen (widgets.js). Picking it up makes that its own place
+  const settle = (el, keep) => {
+    const [x, y] = el._shift || [0, 0];
+    if (!x && !y) return;
+    el._shift = [0, 0];
+    el.classList.remove("is-shifting");
+    el.style.translate = "";
+    if (keep) put(el, el._at[0] + x, el._at[1] + y);
+  };
   const area = (el) => {
     const d = desktop.getBoundingClientRect(), bar = document.querySelector(".taskbar").getBoundingClientRect().top;
     if (!(small.matches && shelf.contains(el))) return { left: 0, top: 0, right: innerWidth, bottom: bar };
@@ -48,6 +57,7 @@
   const arrange = () => {
     places = read();
     items.forEach((el) => {
+      settle(el, false);
       put(el, 0, 0);
       const p = places[nameOf(el)];
       if (p) put(el, ...clamp(el, p[0] * innerWidth, p[1] * innerHeight));
@@ -78,6 +88,8 @@
   const lift = () => {
     const { el, id } = drag;
     drag.lifted = true;
+    settle(el, true);
+    drag.from = [...el._at];
     if (el.contains(document.activeElement)) document.activeElement.blur();
     getSelection().removeAllRanges();
     try { el.setPointerCapture(id); } catch {}
@@ -106,6 +118,7 @@
     e.preventDefault();
     e.stopPropagation();
     front(el);
+    settle(el, true);
     put(el, ...clamp(el, el._at[0] + by[0], el._at[1] + by[1]));
     save(el);
   }, true);
