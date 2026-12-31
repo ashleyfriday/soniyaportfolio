@@ -55,7 +55,6 @@ ul { padding: 0; list-style: none; }
 .icon-about { --x: -213; --y: -133; --w: 51.56; }
 .icon-email { --x: 18; --y: -205; --w: 68.52; }
 .icon-projects { --x: 191; --y: -45; --w: 88.56; }
-.icon-projects button { flex-direction: column-reverse; padding: 4px 4px 0; }
 .icon-notes { --x: 208; --y: 179; --w: 61.56; }
 .icon-extras { --x: -66; --y: 289; --w: 66.29; }
 .icon-resume { --x: -300; --y: 62; --w: 51.5; }
@@ -370,7 +369,6 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 0; padding: 20px 8px 0; --u: .72px; }
   .icons li { position: static; translate: none; display: grid; justify-items: center; }
   .icons button { font-size: 14px; }
-  .icons .icon-projects button { flex-direction: column; padding: 0 4px 4px; }
   .widgets { --k: min(1px, (100vw - 40px) / 360); position: absolute; inset: 232px 0 0; display: flex; flex-direction: column; align-items: center; gap: 18px; overflow-y: auto; padding: 8px 20px 24px; pointer-events: none; }
   .widgets > * { pointer-events: auto; }
   .widget { position: relative; flex: none; inset: auto; }
