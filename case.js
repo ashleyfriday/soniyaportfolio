@@ -84,7 +84,7 @@
     parts.forEach((el) => el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; })));
     desktop.prepend(...parts);
     document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=11" }));
-    ["widgets.js?v=11", "arrange.js?v=4"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
+    ["widgets.js?v=11", "arrange.js?v=4", "icons.js?v=2"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
   }).catch(() => {});
 
   // Two pop-ups: the start menu and the language list

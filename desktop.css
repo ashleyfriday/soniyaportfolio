@@ -51,7 +51,9 @@ ul { padding: 0; list-style: none; }
 .icons button:hover { background: var(--c-bacba440); }
 .icon-name { padding: 1px 7px 2px; border-radius: 4px; background: var(--paper); }
 .icon-art { display: grid; place-items: center; width: calc(var(--u) * 100); height: calc(var(--u) * 100); }
-.icon-art img { width: calc(var(--u) * var(--w)); height: auto; }
+.icon-art :is(img, svg) { display: block; overflow: visible; width: calc(var(--u) * var(--w)); height: auto; }
+/* Parts turn around their own middle (icons.js) */
+.icon-art svg * { transform-box: fill-box; transform-origin: center; }
 .icon-about { --x: -213; --y: -133; --w: 51.56; }
 .icon-email { --x: 18; --y: -205; --w: 68.52; }
 .icon-projects { --x: 191; --y: -45; --w: 88.56; }
@@ -130,7 +132,7 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 .orb-large { width: 27.41px; height: 27.41px; margin-left: 2.24px; }
 .orb-large::before { width: 35.41px; height: 35.41px; background-image: url(images/desktop/orb-large.svg); }
 /* Pictures drawn in green follow the colour too */
-:is(.app-icon, .icon-art, .clock) img, .divider, .win-name img { filter: var(--tint); }
+:is(.app-icon, .icon-art, .clock) img, .icon-art svg, .divider, .win-name img { filter: var(--tint); }
 .menu-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
 .menu-foot .orbs { display: none; gap: 14px; }
 .lang { position: relative; margin-right: -13px; }
