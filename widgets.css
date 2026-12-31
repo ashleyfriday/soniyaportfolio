@@ -70,11 +70,13 @@
 .is-done .puzzle-done, .is-peek .puzzle-done { opacity: 1; }
 
 /* Player */
-.widget-player { padding: calc(var(--k) * 11) calc(var(--k) * 13) 0; background: linear-gradient(#d9d9de, #a9a9b2); box-shadow: inset 0 0 0 1px #3a37b0, inset 0 0 0 calc(var(--k) * 4) #c8c8d0, inset 0 0 0 calc(var(--k) * 5) #85858f; }
-.lcd { display: flex; justify-content: space-between; height: calc(var(--k) * 45); padding: calc(var(--k) * 8) calc(var(--k) * 9); background: #0a0c0a; box-shadow: inset 1px 1px 0 #000, 1px 1px 0 #fff; color: #35e045; }
+.widget-player { overflow: visible; padding: calc(var(--k) * 11) calc(var(--k) * 13) 0; background: linear-gradient(#d9d9de, #a9a9b2); box-shadow: inset 0 0 0 1px #3a37b0, inset 0 0 0 calc(var(--k) * 4) #c8c8d0, inset 0 0 0 calc(var(--k) * 5) #85858f; }
+.lcd { display: flex; justify-content: space-between; gap: calc(var(--k) * 8); height: calc(var(--k) * 45); padding: calc(var(--k) * 8) calc(var(--k) * 9); background: #0a0c0a; box-shadow: inset 1px 1px 0 #000, 1px 1px 0 #fff; color: #35e045; }
 .lcd b, .lcd p span { display: block; font: 400 calc(var(--k) * 13)/1.15 "Atkinson Hyperlegible Mono", ui-monospace, monospace; white-space: nowrap; }
 .lcd p span { margin-top: calc(var(--k) * 2); font-size: calc(var(--k) * 10); }
-.bars { display: flex; align-items: flex-end; gap: calc(var(--k) * 3); }
+.lcd p { min-width: 0; }
+.lcd b, .lcd p span { overflow: hidden; text-overflow: ellipsis; }
+.bars { flex: none; display: flex; align-items: flex-end; gap: calc(var(--k) * 3); }
 .bars i { width: calc(var(--k) * 9); height: 12%; background: #2f35ff; }
 .keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--k) * 2); height: calc(var(--k) * 24); margin-top: calc(var(--k) * 8); }
 .keys button { background: linear-gradient(#f4f4f6, #c4c4cc); box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #77777f, 0 0 0 .5px #55555c; color: #222; }
@@ -84,10 +86,17 @@
 .widget-player input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: calc(var(--k) * 18); margin: calc(var(--k) * 4) 0 0; background: linear-gradient(#111, #111) center / 100% calc(var(--k) * 8) no-repeat; cursor: pointer; }
 .widget-player input::-webkit-slider-thumb { -webkit-appearance: none; width: calc(var(--k) * 12); height: calc(var(--k) * 14); border: 1px solid #fff; background: #2f35ff; }
 .widget-player input::-moz-range-thumb { width: 10px; height: 12px; border: 1px solid #fff; border-radius: 0; background: #2f35ff; }
+/* The screen for YouTube tracks. YouTube asks for at least 200 x 200 of visible video, so this doesn't shrink with --k */
+.tv { position: absolute; top: 0; right: calc(100% + 6px); width: 252px; height: 212px; padding: 6px; background: linear-gradient(#d9d9de, #a9a9b2); box-shadow: inset 0 0 0 1px #3a37b0, inset 0 0 0 5px #c8c8d0; }
+.tv.is-right { right: auto; left: calc(100% + 6px); }
+.tv > * { display: block; width: 100%; height: 100%; border: 0; background: #000; }
 
 @media (max-width: 720px) {
   /* 16px keeps phones from zooming in when a field is tapped */
   .widget-blank textarea { font-size: 16px; }
+  /* In the phone's column the screen opens inside the player */
+  .widget-player:has(.tv:not([hidden])) { height: auto; padding-bottom: calc(var(--k) * 8); }
+  .tv { position: static; width: auto; height: 200px; margin: calc(var(--k) * 6) calc(var(--k) * -6) 0; padding: 0; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .photo, .puzzle-board button, .puzzle-done { transition: none; } }
 

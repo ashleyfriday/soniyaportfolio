@@ -9,14 +9,25 @@
     { src: "images/desktop/portrait.png", name: "me" },
     { src: "images/desktop/wallpaper.png", name: "garden" }
   ];
-  // The player's tunes and sound effects. To add your own: drop an mp3 you have the rights to in audio/ and add a line
+  // The player's tunes and sound effects. To add your own: drop an mp3 you have the rights to in audio/ and add a line,
+  // or give a YouTube video's id as yt. Those play from YouTube, on a small screen beside the player
   const TUNES = [
-    { title: "SLOW AFTERNOON", by: "LO-FI LOOP", src: "audio/warm.mp3" },
-    { title: "RAIN ON TIN", by: "SOUND EFFECT", src: "audio/rain.mp3" },
-    { title: "INSERT COIN", by: "8-BIT LOOP", src: "audio/arcade.mp3" },
-    { title: "NIGHT CRICKETS", by: "SOUND EFFECT", src: "audio/crickets.mp3" },
-    { title: "HOPSCOTCH", by: "PIZZICATO LOOP", src: "audio/playful.mp3" },
-    { title: "SEA WAVES", by: "SOUND EFFECT", src: "audio/sea.mp3" }
+    // https://music.youtube.com/playlist?list=PLSxmPqN-8Lxk
+    { title: "MUGATU", by: "TOM'S STORY", yt: "twrm1YvqjVc" },
+    { title: "SLOW DANCE", by: "8M", yt: "dI8e0WRkSOs" },
+    { title: "BOYO", by: "TOE", yt: "ml8ch54OijY" },
+    { title: "KAGEROU RAILWAY", by: "HYAKKEI", yt: "PIIKFDlD9pI" },
+    { title: "SHIZUKU", by: "8M", yt: "Kj2xxvk3Nm0" },
+    { title: "ECHOLOCATION", by: "LITE", yt: "zdVCgmBQi4M" },
+    { title: "IF YOU CAN'T VIBE WITH THE PETER CRISS JAZZ, YOU MUST BE DEAD", by: "VIA LUNA", yt: "bitzDdMm7yM" },
+    { title: "RAYTRACING", by: "MONOBODY", yt: "jkXsiUYouvw" },
+    { title: "WALTZ FOR LILLY", by: "3ND", yt: "LnYXT7ZW9dQ" },
+    { title: "A CHORUS OF RUST", by: "GHOST PARK", yt: "Oa4MXEhnZfQ" },
+    { title: "DOWN A WINDING ROAD", by: "A PICTURE OF HER", yt: "HZRmPmDIc6c" },
+    { title: "NO ONE CARES", by: "VIA LUNA", yt: "47K3HEbTKi8" },
+    { title: "YORK, NEBRASKA", by: "CUCKOO", yt: "PnXRSSH0FoY" },
+    { title: "YAAAAGO", by: "TOTORRO", yt: "xzzC4GbDf24" },
+    { title: "POLO", by: "8M", yt: "HuGPD-rN8Z0" }
   ];
   const PUZZLE_PICTURE = { src: "images/desktop/portrait.png", ratio: 1180 / 834 };
 
@@ -257,28 +268,94 @@
       <div class="lcd"><p aria-live="polite"><b></b><span></span></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
       <div class="keys">${[["play", "Play"], ["pause", "Pause"], ["stop", "Stop"], ["prev", "Previous track"], ["next", "Next track"]].map(([id, label]) =>
         `<button type="button" data-act="${id}" aria-label="${label}" title="${label}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${sign[id]}"/></svg></button>`).join("")}</div>
-      <input type="range" min="0" max="1000" value="0" aria-label="Position in the track">`;
+      <input type="range" min="0" max="1000" value="0" aria-label="Position in the track">
+      <div class="tv" hidden><div></div></div>`;
     const bars = $$(".bars i", el), slider = $("input", el), audio = new Audio(), click = new Audio("audio/click.mp3");
     audio.preload = "none";
     click.volume = 0.5;
-    let ctx, meter, levels, at = 0, state = "stop", sliding = false;
+    const tv = $(".tv", el), still = matchMedia("(prefers-reduced-motion: reduce)");
+    let ctx, meter, levels, at = 0, state = "stop", sliding = false, ticking = false, missed = 0;
+    let tube, tubeReady, tubeId; // the YouTube player, the promise of it, and the video it holds
     const paint = () => {
-      $(".lcd b", el).textContent = TUNES[at].title;
+      $(".lcd b", el).textContent = $(".lcd b", el).title = TUNES[at].title;
       $(".lcd span", el).textContent = TUNES[at].by;
       $$("[data-act]", el).forEach((b) => b.classList.toggle("is-on", b.dataset.act === state));
       if (state !== "play") bars.forEach((b) => { b.style.height = "12%"; });
     };
-    const load = (n) => { at = (n + TUNES.length) % TUNES.length; audio.src = TUNES[at].src; slider.value = 0; paint(); };
-    const loop = () => {
-      if (state !== "play") return;
-      if (meter) {
+    const load = (n) => {
+      at = (n + TUNES.length) % TUNES.length;
+      audio.pause();
+      if (TUNES[at].src) audio.src = TUNES[at].src;
+      if (!TUNES[at].yt || state !== "play") { tv.hidden = true; if (tube) tube.stopVideo(); }
+      slider.value = 0;
+      paint();
+    };
+    const time = () => (!TUNES[at].yt ? [audio.currentTime, audio.duration]
+      : tube && tubeId === TUNES[at].yt ? [tube.getCurrentTime(), tube.getDuration()] : [0, 0]);
+    const loop = (now) => {
+      ticking = state === "play";
+      if (!ticking) return;
+      if (TUNES[at].yt) {
+        // YouTube's sound can't be measured, so the bars just keep moving while it plays
+        if (tube && tube.getPlayerState() === 1 && !still.matches) bars.forEach((b, i) => { b.style.height = `${50 + 22 * Math.sin(now / 130 + i * 2) + 16 * Math.sin(now / 83 + i * 5)}%`; });
+      } else if (meter) {
         meter.getByteFrequencyData(levels);
         bars.forEach((b, i) => { b.style.height = `${12 + Math.min(88, levels[[1, 4, 10, 22][i]] / 2.6)}%`; });
       }
-      if (!sliding && audio.duration) slider.value = audio.currentTime / audio.duration * 1000;
+      const [spent, whole] = time();
+      if (!sliding && whole) slider.value = spent / whole * 1000;
       requestAnimationFrame(loop);
     };
+    const playing = () => { state = "play"; paint(); if (!ticking) { ticking = true; requestAnimationFrame(loop); } };
+
+    // The screen opens on whichever side has room, and stays above the taskbar
+    const place = () => requestAnimationFrame(() => {
+      if (tv.hidden) return;
+      const r = el.getBoundingClientRect();
+      tv.classList.toggle("is-right", r.left < tv.offsetWidth + 12);
+      tv.style.top = `${Math.min(0, $(".taskbar", document).getBoundingClientRect().top - r.top - tv.offsetHeight - 6)}px`;
+    });
+    ["pointerup", "keyup", "click", "resize"].forEach((type) => addEventListener(type, place));
+
+    const onTube = ({ data }) => {
+      if (!TUNES[at].yt) return;
+      if (data === 1) { missed = 0; if (tv.hidden) tube.pauseVideo(); else playing(); }
+      if (data === 2 && state === "play") { state = "pause"; paint(); }
+      if (data === 0) { state = "play"; skip(1); }
+    };
+    // Nothing is fetched from YouTube until one of its tracks is played
+    const getTube = () => tubeReady || (tubeReady = new Promise((done, fail) => {
+      window.onYouTubeIframeAPIReady = done;
+      document.head.append(Object.assign(document.createElement("script"), { src: "https://www.youtube.com/iframe_api", onerror: fail }));
+    }).then(() => new Promise((done) => {
+      tubeId = TUNES[at].yt || TUNES.find((t) => t.yt).yt;
+      const made = new YT.Player(tv.firstElementChild, {
+        host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: tubeId,
+        playerVars: { playsinline: 1, rel: 0 },
+        // A video that has been taken down or blocked is passed over, unless they all are
+        events: { onReady: () => { tube = made; done(); }, onStateChange: onTube, onError: () => { if (!TUNES[at].yt || state !== "play") return; if (++missed < TUNES.length) skip(1); else { missed = 0; press.stop(); } } }
+      });
+    })));
+    const playTube = () => {
+      const opening = tv.hidden;
+      tv.hidden = false;
+      place();
+      // On a phone it opens below the player, often out of sight, and YouTube pauses what can't be seen
+      if (opening && matchMedia("(max-width: 720px)").matches) tv.scrollIntoView({ block: "nearest" });
+      getTube().then(() => {
+        const id = TUNES[at].yt;
+        if (state !== "play" || !id) return;
+        if (tubeId === id) tube.playVideo(); else tube.loadVideoById(tubeId = id);
+      }, () => {
+        tubeReady = null;
+        if (!TUNES[at].yt) return;
+        press.stop();
+        $(".lcd span", el).textContent = "CAN'T REACH YOUTUBE";
+      });
+    };
     const play = () => {
+      playing();
+      if (TUNES[at].yt) return playTube();
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         meter = ctx.createAnalyser();
@@ -287,16 +364,12 @@
         ctx.createMediaElementSource(audio).connect(meter).connect(ctx.destination);
       }
       ctx.resume();
-      const already = state === "play";
-      state = "play";
-      paint();
       audio.play().catch((e) => { if (e.name !== "AbortError") { state = "stop"; paint(); } });
-      if (!already) loop();
     };
     const press = {
       play,
-      pause: () => { if (state === "play") { audio.pause(); state = "pause"; paint(); } else if (state === "pause") play(); },
-      stop: () => { audio.pause(); if (audio.readyState) audio.currentTime = 0; slider.value = 0; state = "stop"; paint(); },
+      pause: () => { if (state === "play") { audio.pause(); if (tube && TUNES[at].yt) tube.pauseVideo(); state = "pause"; paint(); } else if (state === "pause") play(); },
+      stop: () => { audio.pause(); tv.hidden = true; if (tube) tube.stopVideo(); if (audio.readyState) audio.currentTime = 0; slider.value = 0; state = "stop"; paint(); },
       prev: () => skip(-1),
       next: () => skip(1)
     };
@@ -310,7 +383,11 @@
     });
     audio.addEventListener("ended", () => skip(1));
     slider.addEventListener("input", () => { sliding = true; });
-    slider.addEventListener("change", () => { sliding = false; if (audio.duration) audio.currentTime = slider.value / 1000 * audio.duration; else slider.value = 0; });
+    slider.addEventListener("change", () => {
+      sliding = false;
+      const whole = time()[1], to = slider.value / 1000 * whole;
+      if (!whole) slider.value = 0; else if (TUNES[at].yt) tube.seekTo(to, true); else audio.currentTime = to;
+    });
     load(0);
   };
 
