@@ -21,8 +21,8 @@
 .case .author-avatar { border: 1px solid var(--edge); border-radius: 5px; background: linear-gradient(180deg, var(--c-7d9f56), var(--c-51792f)); box-shadow: inset -1px -1px 0 var(--c-385524), inset 1px 1px 0 var(--c-ecf6c2); color: var(--cream); text-shadow: var(--etched); }
 .case .flair { border: 1px dashed var(--c-557152); border-radius: 4px; background: var(--strip); color: var(--ink); }
 .case .track { border-radius: 0; }
-.case .arrow { border-radius: 5px; background: var(--c-426e54); box-shadow: var(--raised), var(--drop); color: var(--cream); }
-.case .arrow:hover { background: var(--c-4b7a5e); }
+.case .arrow { border-radius: 5px; background: var(--glass); box-shadow: var(--raised), var(--drop); color: var(--cream); }
+.case .arrow:hover { filter: brightness(1.1); }
 .case .sort select { border-radius: 5px; }
 .case .cast a { border-radius: 6px; }
 .case .shots img { border-radius: 0; }

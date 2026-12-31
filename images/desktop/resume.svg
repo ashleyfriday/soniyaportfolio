@@ -1,28 +1,28 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15.45" height="24.0916" viewBox="0 0 15.45 24.0916" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Group 18">
 <g id="Vector 8">
-<g filter="url(#filter0_ii_0_6)">
-<path d="M0.225 18.9453L4.36977 23.5092V19.8006V3.56996L0.225 0.261146V18.9453Z" fill="#B8C681"/>
-<path d="M14.3039 2.3664L0.225 0.261146L4.36977 3.56996V19.8006L14.3039 21.9058L15.225 22.1221V14.8664L14.3039 14.2085V2.3664Z" fill="#82A05F"/>
+<g filter="url(#filter0_ii_0_70)">
+<path d="M0.225 18.9453L4.36977 23.5092V19.8006V3.56996L0.225 0.261146V18.9453Z" fill="#819FC6"/>
+<path d="M14.3039 2.3664L0.225 0.261146L4.36977 3.56996V19.8006L14.3039 21.9058L15.225 22.1221V14.8664L14.3039 14.2085V2.3664Z" fill="#5F7BA0"/>
 </g>
-<path d="M4.36977 19.8006L14.3039 21.9058L15.225 22.1221V14.8664L14.3039 14.2085V2.3664L0.225 0.261146V18.9453L4.36977 23.5092V19.8006ZM0.225 0.261146L4.36977 3.56996V19.8006" stroke="#293D26" stroke-width="0.45"/>
+<path d="M4.36977 19.8006L14.3039 21.9058L15.225 22.1221V14.8664L14.3039 14.2085V2.3664L0.225 0.261146V18.9453L4.36977 23.5092V19.8006ZM0.225 0.261146L4.36977 3.56996V19.8006" stroke="#26303D" stroke-width="0.45"/>
 </g>
-<path id="Vector 10" d="M14.07 14.931V14.3317L14.9945 14.9855V15.5078L14.07 14.931Z" fill="#ECF6C2"/>
+<path id="Vector 10" d="M14.07 14.931V14.3317L14.9945 14.9855V15.5078L14.07 14.931Z" fill="#C2D9F6"/>
 </g>
 <defs>
-<filter id="filter0_ii_0_6" x="0" y="0" width="15.45" height="24.0916" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_ii_0_70" x="0" y="0" width="15.45" height="24.0916" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="0.937631" dy="0.937631"/>
 <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.92549 0 0 0 0 0.964706 0 0 0 0 0.760784 0 0 0 1 0"/>
-<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.760784 0 0 0 0 0.84915 0 0 0 0 0.964706 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_70"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dy="-0.937631"/>
 <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.381079 0 0 0 0 0.443679 0 0 0 0 0.308045 0 0 0 1 0"/>
-<feBlend mode="normal" in2="effect1_innerShadow_0_6" result="effect2_innerShadow_0_6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.308045 0 0 0 0 0.36682 0 0 0 0 0.443679 0 0 0 1 0"/>
+<feBlend mode="normal" in2="effect1_innerShadow_0_70" result="effect2_innerShadow_0_70"/>
 </filter>
 </defs>
 </svg>

@@ -53,7 +53,7 @@
     };
     el.innerHTML = `
       <div class="cal-page">
-        <div class="cal-head"><button type="button" data-step="-1" aria-label="Previous month">◀</button><button type="button" class="cal-title" data-step="0" title="Back to today" aria-live="polite"></button><button type="button" data-step="1" aria-label="Next month">▶</button></div>
+        <div class="cal-head"><button type="button" data-step="-1" aria-label="Previous month"><img src="images/desktop/arrow.svg" alt=""></button><button type="button" class="cal-title" data-step="0" title="Back to today" aria-live="polite"></button><button type="button" data-step="1" aria-label="Next month"><img src="images/desktop/arrow.svg" alt=""></button></div>
         <table><thead><tr><td></td>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<th scope="col">${d}</th>`).join("")}</tr></thead><tbody></tbody></table>
         <p class="cal-now"></p>
       </div>`;
@@ -109,7 +109,7 @@
   };
   build.weather = async (el) => {
     const SUN = '<circle cx="16" cy="16" r="8" fill="#ffd21f" stroke="#f5a800"/>';
-    const CLOUD = '<path d="M9 25a5 5 0 0 1 0-10 7.500 7.500 0 0 1 14-1.500A5.800 5.800 0 0 1 23.500 25z" fill="#fff" stroke="#a9c9e4"/>';
+    const CLOUD = '<path d="M9 25a5 5 0 0 1 0-10 7.500 7.500 0 0 1 14-1.500A5.800 5.800 0 0 1 23.500 25z" fill="#fff" stroke="#8baad2"/>';
     const lines = (d, c) => `<path d="${d}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`;
     const kind = (code) =>
       code === 0 ? ["Clear", SUN] : code <= 2 ? ["Partly cloudy", `<g transform="translate(5 -5)">${SUN}</g>${CLOUD}`] : code === 3 ? ["Cloudy", CLOUD]
@@ -129,7 +129,7 @@
           keep("weather", { ...w, lat: place.lat, lon: place.lon });
         }
         const deg = (n) => `${Math.round(n)}°`, d = w.daily, code = w.current.weather_code;
-        el.innerHTML = `<div class="sky${code > 2 ? " is-grey" : ""}">
+        el.innerHTML = `<div class="sky">
           <div class="sky-now"><strong>${deg(w.current.temperature_2m)}</strong><span>${kind(code)[0]}</span><span>${deg(d.temperature_2m_max[0])} - ${deg(d.temperature_2m_min[0])}</span><button type="button" class="sky-place" title="Use my exact location">${safe(place.name)}</button></div>
           <ul>${d.time.map((t, i) => `<li><span>${i ? new Date(`${t}T12:00`).toLocaleString("en-GB", { weekday: "short" }) : "Today"}</span><b>${deg(d.temperature_2m_max[i])}<br>${deg(d.temperature_2m_min[i])}</b>${icon(d.weather_code[i])}</li>`).join("")}</ul>${credit}</div>`;
       } catch {
@@ -186,6 +186,188 @@
     // Fetched once the page has settled, and readied when the note is picked, so the first key already has its sound
     addEventListener("load", () => setTimeout(fetchKeys, 1500));
     ["pointerup", "keydown", "focus"].forEach((type) => t.addEventListener(type, wake));
+  };
+
+  /* ---------- Foggy glass: a finger wipes a drawing into it. The drawing stays on the visitor's own device ---------- */
+  build.doodle = (el) => {
+    const FINGER = 0.034, DRIP = 0.011, MOST = 6000; // widths as a share of the glass, and how many points are remembered
+    el.innerHTML = `
+<div class="doodle">
+        <div class="doodle-head"><span>Doodle away</span><button type="button" class="doodle-size"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg></button><button type="button" class="doodle-again" aria-label="Fog the glass up again" title="Fog the glass up again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.500-3.600M12 1.500v3.200H8.800"/></svg></button></div>
+        <div class="doodle-glass"><canvas role="img" aria-label="Foggy glass. Press and drag to draw on it"></canvas></div>
+      </div>`;
+    const canvas = $("canvas", el), pen = canvas.getContext("2d"), again = $(".doodle-again", el), size = $(".doodle-size", el);
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // Each line is { w: width, p: [x, y, x, y…] }, measured in widths of the glass so it fits any size
+    let lines = [], line = null, finger = null, round = 0;
+    // The bunny already on the glass, until a visitor draws or fogs it up. Rounds are [middle x, middle y, half width, half height, lean, from, to] in turns
+    const ring = (w, x, y, rx, ry, lean = 0, from = 0, to = 1) => ({ w, p: Array.from({ length: 41 }, (_, i) => {
+      const a = (from + (to - from) * i / 40) * 2 * Math.PI, dx = rx * Math.cos(a), dy = ry * Math.sin(a);
+      return [+(x + dx * Math.cos(lean) - dy * Math.sin(lean)).toFixed(4), +(y + dx * Math.sin(lean) + dy * Math.cos(lean)).toFixed(4)];
+    }).flat() });
+    const bunny = () => [
+      ring(0.016, 0.5, 0.37, 0.096, 0.082),
+      ring(0.016, 0.452, 0.205, 0.027, 0.088, -0.14, 0.3, 1.2), ring(0.016, 0.548, 0.205, 0.027, 0.088, 0.14, 0.3, 1.2),
+      { w: 0.02, p: [0.463, 0.355, 0.463, 0.362] }, { w: 0.02, p: [0.537, 0.355, 0.537, 0.362] },
+      { w: 0.016, p: [0.496, 0.385, 0.504, 0.385] },
+      ring(0.01, 0.487, 0.398, 0.013, 0.012, 0, 0, 0.5), ring(0.01, 0.513, 0.398, 0.013, 0.012, 0, 0, 0.5),
+      { w: 0.008, p: [0.425, 0.385, 0.365, 0.376] }, { w: 0.008, p: [0.425, 0.4, 0.367, 0.41] },
+      { w: 0.008, p: [0.575, 0.385, 0.635, 0.376] }, { w: 0.008, p: [0.575, 0.4, 0.633, 0.41] }
+    ];
+    try { lines = JSON.parse(store.get("doodle")); } catch { lines = bunny(); }
+    const save = () => {
+      let count = lines.reduce((n, l) => n + l.p.length / 2, 0);
+      while (count > MOST && lines.length > 1) count -= lines.shift().p.length / 2;
+      store.set("doodle", JSON.stringify(lines));
+    };
+    const label = () => { again.disabled = !lines.length; };
+
+    const fog = () => {
+      const { width: w, height: h } = canvas;
+      pen.globalCompositeOperation = "source-over";
+      pen.clearRect(0, 0, w, h);
+      const mist = pen.createLinearGradient(0, 0, 0, h);
+      mist.addColorStop(0, "#eef3f9d9");
+      mist.addColorStop(1, "#d3deebcc");
+      pen.fillStyle = mist;
+      pen.fillRect(0, 0, w, h);
+      // Tiny droplets, the same ones every time
+      let seed = 7;
+      const any = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 2600; i++) {
+        pen.fillStyle = i % 3 ? "#ffffff59" : "#5f7ba033";
+        const size = w * (0.0012 + any() * 0.0026);
+        pen.fillRect(any() * w, any() * h, size, size);
+      }
+    };
+    // Wipes from point i - 1 to point i: a soft edge, then the clear middle
+    const wipe = ({ w, p }, i) => {
+      const size = canvas.width, x = p[i * 2] * size, y = p[i * 2 + 1] * size;
+      pen.globalCompositeOperation = "destination-out";
+      pen.lineCap = pen.lineJoin = "round";
+      for (const [wide, much] of [[1.35, 0.3], [1, 0.95]]) {
+        pen.strokeStyle = `rgb(0 0 0 / ${much})`;
+        pen.lineWidth = w * wide * size;
+        pen.beginPath();
+        pen.moveTo(i ? p[i * 2 - 2] * size : x, i ? p[i * 2 - 1] * size : y);
+        pen.lineTo(x + (i ? 0 : 0.01), y);
+        pen.stroke();
+      }
+    };
+    const paint = () => { fog(); lines.forEach((l) => { for (let i = 0; i < l.p.length / 2; i++) wipe(l, i); }); };
+    const fit = () => {
+      const sharp = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * sharp), h = Math.round(canvas.clientHeight * sharp);
+      if (!w || !h || (w === canvas.width && h === canvas.height)) return;
+      canvas.width = w;
+      canvas.height = h;
+      paint();
+    };
+
+    const add = (e) => {
+      const r = canvas.getBoundingClientRect(), p = line.p, n = p.length;
+      const x = +((e.clientX - r.left) / r.width).toFixed(4), y = +((e.clientY - r.top) / r.width).toFixed(4);
+      if (n && Math.hypot(x - p[n - 2], y - p[n - 1]) < 0.004) return;
+      p.push(x, y);
+      wipe(line, n / 2);
+    };
+    // Now and then the wiped water gathers at the lowest point and runs down the glass
+    const drip = (from) => {
+      const p = from.p, tall = canvas.height / canvas.width;
+      if (p.length < 16 || Math.random() < 0.35) return;
+      let low = 0;
+      for (let i = 0; i < p.length; i += 2) if (p[i + 1] > p[low + 1]) low = i;
+      let x = p[low], y = p[low + 1];
+      const end = Math.min(tall, y + 0.06 + Math.random() * 0.16), run = { w: DRIP, p: [x, y] };
+      while (y < end) { y += 0.005; x += (Math.random() - 0.5) * 0.0022; run.p.push(+x.toFixed(4), +y.toFixed(4)); }
+      lines.push(run);
+      const mine = round, steps = run.p.length / 2;
+      let i = 0;
+      const fall = () => {
+        if (mine !== round) return;
+        wipe(run, i++);
+        if (i < steps) setTimeout(() => requestAnimationFrame(fall), 25 + 45 * i / steps);
+      };
+      if (still.matches) while (i < steps) wipe(run, i++); else fall();
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button || !e.isPrimary) return;
+      e.preventDefault();
+      finger = e.pointerId;
+      try { canvas.setPointerCapture(finger); } catch {}
+      // On the bigger glass a finger covers less of it, so finer drawings are possible
+      line = { w: canvas.clientWidth > 500 ? FINGER * 0.6 : FINGER, p: [] };
+      lines.push(line);
+      label();
+      add(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!line || e.pointerId !== finger) return;
+      const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (all.length ? all : [e]).forEach(add);
+    });
+    const lift = (e) => {
+      if (!line || e.pointerId !== finger) return;
+      const done = line;
+      line = null;
+      drip(done);
+      save();
+    };
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => canvas.addEventListener(type, lift));
+    again.addEventListener("click", () => { round++; lines = []; line = null; save(); label(); fog(); });
+
+    /* Opened up, the very same glass moves into the middle of the screen, and back again when it is made small. So the drawing always comes along */
+    const all = $(".doodle", el), stage = document.createElement("dialog");
+    stage.className = "doodle-stage";
+    stage.setAttribute("aria-label", "Doodle away");
+    document.body.append(stage);
+    let moving = false;
+    const show = (big) => {
+      const words = big ? "Make the glass small again" : "Open the glass up bigger";
+      size.setAttribute("aria-label", words);
+      size.title = words;
+      $("path", size).setAttribute("d", big ? "M13.500 2.500 9.500 6.500M9.500 3v3.500H13M2.500 13.500l4-4M3 9.500h3.500V13" : "M9.500 6.500l4-4M10 2.500h3.500V6M6.500 9.500l-4 4M2.500 10v3.500H6");
+    };
+    // Grows out of the widget, and shrinks back into it
+    const glide = (back) => {
+      if (still.matches) return Promise.resolve();
+      const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
+      const small = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, full = { transform: "none" };
+      const ms = 240;
+      stage.animate(back ? [full, small] : [small, full], { duration: ms, easing: "cubic-bezier(.2, .8, .2, 1)", fill: back ? "forwards" : "none" });
+      return new Promise((done) => setTimeout(done, ms));
+    };
+    const enlarge = () => {
+      stage.append(all);
+      stage.showModal();
+      show(true);
+      fit();
+      size.focus({ preventScroll: true });
+      glide(false);
+    };
+    const shrink = async () => {
+      if (moving) return;
+      moving = true;
+      stage.classList.add("is-leaving");
+      await glide(true);
+      el.append(all);
+      stage.close();
+      stage.classList.remove("is-leaving");
+      stage.getAnimations().forEach((a) => a.cancel());
+      show(false);
+      fit();
+      size.focus({ preventScroll: true });
+      moving = false;
+    };
+    size.addEventListener("click", () => (stage.open ? shrink() : enlarge()));
+    stage.addEventListener("cancel", (e) => { e.preventDefault(); shrink(); });
+    // A press outside the glass makes it small too
+    stage.addEventListener("pointerdown", (e) => { if (e.target === stage) shrink(); });
+
+    show(false);
+    label();
+    new ResizeObserver(fit).observe(canvas);
+    fit();
   };
 
   /* ---------- Photo viewer ---------- */

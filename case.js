@@ -32,6 +32,7 @@
   desktop.innerHTML = `
     <div class="window">
       <div class="titlebar">
+        <p class="win-name">${img("projects")}${label}</p>
         <button type="button" data-go="./" aria-label="Minimise, back to the desktop"></button>
         <button type="button" data-max aria-label="Maximise" aria-pressed="false"></button>
         <button type="button" data-go="${list}" class="is-close" aria-label="Close, back to all projects"></button>
@@ -40,6 +41,7 @@
       <div class="pane"><div class="scroll" tabindex="-1"></div></div>
     </div>`;
   page.before(desktop);
+  document.head.append(Object.assign(document.createElement("script"), { src: "aquarium.js?v=3" }));
   const $ = (s, el = document) => el.querySelector(s);
   $(".bar", desktop).append(back || Object.assign(document.createElement("a"), { className: "back", href: list, textContent: "← Projects", lang: "en" }));
   $(".scroll", desktop).append(page);
@@ -53,7 +55,6 @@
     </div>
   </nav>
   <footer class="taskbar" lang="en">
-    <img class="taskbar-edge" src="images/desktop/taskbar-edge.svg" alt="">
     <button type="button" class="start" id="start" aria-expanded="false" aria-controls="start-menu"><span class="start-dot" aria-hidden="true"></span>start</button>
     <img class="divider" src="images/desktop/divider.svg" alt="">
     <ul class="tasks" aria-label="Open windows">
@@ -70,8 +71,7 @@
       </div>
       <p class="chip clock">${img("dot")}<time id="clock">--:--</time><img class="clock-divider" src="images/desktop/divider-clock.svg" alt=""><span>Goa</span></p>
     </div>
-  </footer>
-  <div class="scanlines" aria-hidden="true"></div>`);
+  </footer>`);
 
   const win = $(".window"), maxButton = $("[data-max]");
   maxButton.addEventListener("click", () => maxButton.setAttribute("aria-pressed", win.classList.toggle("is-max")));
@@ -83,8 +83,8 @@
     const parts = [".icons", ".widgets"].map((s) => home.querySelector(s)).filter(Boolean);
     parts.forEach((el) => el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; })));
     desktop.prepend(...parts);
-    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=5" }));
-    ["widgets.js?v=2", "arrange.js?v=2"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=11" }));
+    ["widgets.js?v=11", "arrange.js?v=4"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
   }).catch(() => {});
 
   // Two pop-ups: the start menu and the language list

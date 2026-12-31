@@ -79,8 +79,8 @@
   items.forEach((el) => {
     el._at = [0, 0];
     el.addEventListener("pointerdown", (e) => {
-      // Sliders and text being edited already use a press and drag of their own
-      if (e.button || !e.isPrimary || e.target.closest("input") || e.target === document.activeElement && e.target.matches("textarea")) return;
+      // Sliders, the foggy glass and text being edited already use a press and drag of their own
+      if (e.button || !e.isPrimary || e.target.closest("input, canvas") || e.target === document.activeElement && e.target.matches("textarea")) return;
       drop(false);
       drag = { el, id: e.pointerId, x: e.clientX, y: e.clientY, from: [...el._at], lifted: false };
     });

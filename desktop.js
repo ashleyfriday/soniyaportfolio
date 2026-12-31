@@ -60,10 +60,11 @@
     w.hidden = false;
     if (isNew) {
       addTask(w);
-      // The first window sits where it does in the design; the next ones step down from it
-      const step = (opened++ % 5) * 28;
+      // The first window sits where it does in the design; the next ones step down from it. Projects is larger and sits higher
+      const step = (opened++ % 5) * 28, wide = app === "projects";
       const spareX = innerWidth - w.offsetWidth, spareY = innerHeight - $(".taskbar").offsetHeight - w.offsetHeight;
-      place(w, Math.max(0, Math.min(spareX * 0.611 + step, spareX - 8)), Math.max(0, Math.min(53, spareY / 2) + Math.min(step, spareY / 2)));
+      const y = wide ? Math.min(53, spareY / 2) + Math.min(step, spareY / 2) : Math.min(spareY * 0.84 + step, spareY - 8);
+      place(w, Math.max(0, Math.min(spareX * (wide ? 0.611 : 0.54) + step, spareX - 8)), Math.max(0, y));
     }
     raise(w);
     setAddress(w);

@@ -1,8 +1,61 @@
-/* The site's greens, and the same colours in blue and pink, matched for brightness so text stays as easy to read.
-   Each name is the green from the Figma file. --tint recolours pictures (icons, taskbar, notes); --wash is laid over the wallpaper. */
+/* The site's blues, from the Figma section 255:27090, and the same colours in green and pink, matched for brightness so text stays as easy to read.
+   Each name is the green it had first. --tint recolours pictures (icons, taskbar, notes), which are drawn in blue; --water and --glow are the two ends of the scene behind everything (aquarium.js); write them as six digits. */
 :root {
   --tint: none;
-  --wash: transparent;
+  --water: #1a2f5e;
+  --glow: #a9c4ee;
+  --c-0c1b17: #0c131b;
+  --c-0c1b1766: #0c131b66;
+  --c-14251d99: #141b2599;
+  --c-142d21: #141f2d;
+  --c-1a3d2e: #1a293d;
+  --c-1e3b29: #1e2b3b;
+  --c-244321: #213043;
+  --c-244c37: #24354c;
+  --c-26352f: #262c35;
+  --c-2b4b24: #24354b;
+  --c-2b4b2433: #24354b33;
+  --c-2b4b2466: #24354b66;
+  --c-31503b: #313e50;
+  --c-31503bb3: #313e50b3;
+  --c-385524: #243955;
+  --c-3a5433: #334154;
+  --c-3d6b2a: #2a466b;
+  --c-3f5a38: #38475a;
+  --c-426e54: #42556e;
+  --c-476950: #475669;
+  --c-4b7a5e: #4b5f7a;
+  --c-51792f: #2f4f79;
+  --c-55704e: #4e5d70;
+  --c-557152: #525f71;
+  --c-5b7549: #495c75;
+  --c-5e8438: #385984;
+  --c-6b8c72: #6b798c;
+  --c-6b8c72b3: #6b798cb3;
+  --c-6d9148: #486891;
+  --c-789a51: #51719a;
+  --c-7d9f56: #56769f;
+  --c-82a05f: #5f7ba0;
+  --c-8db262: #6285b2;
+  --c-a5c179: #7998c1;
+  --c-b3c09b: #9babc0;
+  --c-b5c9aa: #aab7c9;
+  --c-b9d28b: #8baad2;
+  --c-b9d3a675: #a6bad375;
+  --c-bacba440: #a4b5cb40;
+  --c-bacba480: #a4b5cb80;
+  --c-c7d8af: #afc1d8;
+  --c-d1e0c2: #c2cfe0;
+  --c-d3dfbf: #bfcddf;
+  --c-e1e4dd: #dde0e4;
+  --c-e6ebd9: #d9e1eb;
+  --c-ecf6c2: #c2d9f6;
+  --c-f0f4d7: #d7e4f4;
+}
+[data-theme="green"] {
+  --tint: brightness(1) sepia(1) hue-rotate(40deg) saturate(1.4) brightness(1.05);
+  --water: #1d3a22;
+  --glow: #c3dc9c;
   --c-0c1b17: #0c1b17;
   --c-0c1b1766: #0c1b1766;
   --c-14251d99: #14251d99;
@@ -51,60 +104,10 @@
   --c-ecf6c2: #ecf6c2;
   --c-f0f4d7: #f0f4d7;
 }
-[data-theme="blue"] {
-  --tint: sepia(1) hue-rotate(165deg) saturate(1.5);
-  --wash: #2f74b38c;
-  --c-0c1b17: #0e1829;
-  --c-0c1b1766: #0e182966;
-  --c-14251d99: #17223299;
-  --c-142d21: #172942;
-  --c-1a3d2e: #1e375b;
-  --c-1e3b29: #223650;
-  --c-244321: #233e56;
-  --c-244c37: #29456c;
-  --c-26352f: #2a323f;
-  --c-2b4b24: #264661;
-  --c-2b4b2433: #26466133;
-  --c-2b4b2466: #26466166;
-  --c-31503b: #364b64;
-  --c-31503bb3: #364b64b3;
-  --c-385524: #25516f;
-  --c-3a5433: #365065;
-  --c-3d6b2a: #2a648f;
-  --c-3f5a38: #3b566b;
-  --c-426e54: #49678c;
-  --c-476950: #4d637d;
-  --c-4b7a5e: #53729a;
-  --c-51792f: #2f74a1;
-  --c-55704e: #526c81;
-  --c-557152: #566c80;
-  --c-5b7549: #4d728b;
-  --c-5e8438: #3880ac;
-  --c-6b8c72: #73869b;
-  --c-6b8c72b3: #73869bb3;
-  --c-6d9148: #4b8db6;
-  --c-789a51: #5e96b8;
-  --c-7d9f56: #689bba;
-  --c-82a05f: #719cb6;
-  --c-8db262: #7cadca;
-  --c-a5c179: #91bdd6;
-  --c-b3c09b: #a5bfcd;
-  --c-b5c9aa: #b2c6d4;
-  --c-b9d28b: #a6cfe5;
-  --c-b9d3a675: #b4cfe175;
-  --c-bacba440: #afc9d840;
-  --c-bacba480: #afc9d880;
-  --c-c7d8af: #bcd6e4;
-  --c-d1e0c2: #cbdee9;
-  --c-d3dfbf: #c9dee9;
-  --c-e1e4dd: #dfe4e7;
-  --c-e6ebd9: #dfebf1;
-  --c-ecf6c2: #e2f4fc;
-  --c-f0f4d7: #e5f4fb;
-}
 [data-theme="pink"] {
   --tint: sepia(1) hue-rotate(285deg) saturate(1.45);
-  --wash: #c4588f80;
+  --water: #4a1b39;
+  --glow: #efb4d2;
   --c-0c1b17: #2a1018;
   --c-0c1b1766: #2a101866;
   --c-14251d99: #34192399;
