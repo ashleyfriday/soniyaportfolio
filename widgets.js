@@ -155,7 +155,37 @@
     el.innerHTML = '<textarea maxlength="70" placeholder="write here…" aria-label="A note to yourself, kept on this device" spellcheck="false"></textarea>';
     const t = $("textarea", el);
     t.value = store.get("sticky-note");
-    t.addEventListener("input", () => store.set("sticky-note", t.value));
+    t.addEventListener("input", (e) => { store.set("sticky-note", t.value); strike(e.data === " " || !e.data); });
+
+    // A mechanical keyboard. audio/keys.wav holds KEYS presses, SLOT seconds each. No two in a row are the same,
+    // and the bigger keys (space, enter, backspace) sound lower
+    const KEYS = 6, SLOT = 0.16, LOUDNESS = 0.8;
+    let ctx, sound, file, last = -1, early = null;
+    const fetchKeys = () => file || (file = fetch("audio/keys.wav").then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).catch(() => { file = null; }));
+    const load = () => fetchKeys().then((b) => new Promise((done, fail) => ctx.decodeAudioData(b.slice(0), done, fail)))
+      .then((s) => { sound = s; if (early !== null) strike(early); early = null; }).catch(() => {});
+    const wake = () => {
+      const Sound = window.AudioContext || window.webkitAudioContext;
+      if (!Sound) return;
+      if (ctx) { if (ctx.state !== "running") ctx.resume(); return; }
+      ctx = new Sound({ latencyHint: "interactive" });
+      load();
+    };
+    const strike = (big) => {
+      wake();
+      // Typed before the sound was ready: play it as soon as it is
+      if (!sound) { if (ctx) { early = big; load(); } return; }
+      last = (last + 1 + Math.floor(Math.random() * (KEYS - 1))) % KEYS;
+      const key = ctx.createBufferSource(), gain = ctx.createGain();
+      key.buffer = sound;
+      key.playbackRate.value = (big ? 0.78 : 1) * (0.94 + Math.random() * 0.12);
+      gain.gain.value = LOUDNESS * (0.8 + Math.random() * 0.2);
+      key.connect(gain).connect(ctx.destination);
+      key.start(0, last * SLOT, SLOT);
+    };
+    // Fetched once the page has settled, and readied when the note is picked, so the first key already has its sound
+    addEventListener("load", () => setTimeout(fetchKeys, 1500));
+    ["pointerup", "keydown", "focus"].forEach((type) => t.addEventListener(type, wake));
   };
 
   /* ---------- Photo viewer ---------- */
