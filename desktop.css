@@ -373,9 +373,7 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .icons button { font-size: 15px; }
   .widgets { display: contents; }
   .widget { --k: min(1.35px, (100vw - 48px) / var(--w), (100dvh - var(--bar-h) - 96px) / var(--h)); grid-row: 1 / -1; position: relative; inset: auto; }
-  /* With a video open the player pushes the icons down, or covers the first row if the phone is short */
-  .widget-player { --k: min(1.1px, (100vw - 48px) / 409); grid-area: 1 / 1; margin: 24px 0 20px; z-index: 1; }
-  .widget-player:has(.tv:not([hidden])) { margin-bottom: min(20px, var(--room) - 670px); }
+  .widget-player { --k: min(1.1px, (100vw - 48px) / 409); grid-area: 1 / 1; margin: 24px 0 20px; }
   /* The calendar and the note share one width, as large as lets both fit */
   .widgets { --pair: min(358px, 100vw - 48px, (var(--room) - 80px) / 1.904); }
   .widget-calendar { --k: calc(var(--pair) / 265); grid-column: 2; align-self: start; margin-top: 20px; }

@@ -462,15 +462,14 @@
   /* ---------- Music player ---------- */
   build.player = (el) => {
     el.innerHTML = `
-      <div class="deck"><div class="disc"><img alt="" draggable="false"></div>
-        <div class="deck-side"><div class="lcd"><p aria-live="polite"><b></b><span></span></p><input type="range" min="0" max="1000" value="0" aria-label="Position in the track"></div>${keys()}</div></div>
-      <div class="tv" hidden><div></div><img alt="" draggable="false"></div>`;
+      <div class="deck"><div class="disc"><div class="tv" hidden><div></div></div><img alt="" draggable="false"></div>
+        <div class="deck-side"><div class="lcd"><p aria-live="polite"><b></b><span></span></p><input type="range" min="0" max="1000" value="0" aria-label="Position in the track"></div>${keys()}</div></div>`;
     const slider = $("input", el), audio = new Audio(), click = new Audio("audio/click.mp3");
     audio.preload = "none";
     click.volume = 0.5;
     const tv = $(".tv", el);
     let at = 0, state = "stop", sliding = false, ticking = false, missed = 0;
-    let tube, tubeReady, tubeId; // the YouTube player, the promise of it, and the video it holds
+    let tube, tubeReady, tubeId, changing; // the YouTube player, the promise of it, the video it holds, and whether that is being changed
     const still = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
     const seen = (v) => { slider.value = v; slider.style.setProperty("--played", `${v / 10}%`); };
     const paint = () => {
@@ -499,30 +498,20 @@
     };
     const playing = () => { state = "play"; paint(); if (!ticking) { ticking = true; requestAnimationFrame(loop); } };
 
-    // The screen sits to the left of the player, or to its right when there is no room
-    const place = () => requestAnimationFrame(() => {
-      if (tv.hidden) return;
-      const r = el.getBoundingClientRect();
-      tv.classList.toggle("is-right", r.left < tv.offsetWidth + 12);
-      tv.classList.toggle("is-high", r.top + tv.offsetHeight > $(".taskbar", document).getBoundingClientRect().top);
-    });
-    ["pointerup", "keyup", "click", "resize"].forEach((type) => addEventListener(type, place));
-
-    // YouTube shows its own title and pause sign for the first 4 seconds. The track's cover art hides them until they are gone
+    // YouTube shows its own title and pause sign for the first 4 seconds. The track's cover art stays over the video until they are gone
     let tuning;
     const cover = (playing) => {
       clearTimeout(tuning);
-      const art = $("img", tv), src = still(TUNES[at].yt);
-      if (art.src !== src) art.src = src;
-      art.hidden = false;
-      if (playing) tuning = setTimeout(() => { art.hidden = true; }, 4800);
+      tv.classList.remove("is-live");
+      if (playing) tuning = setTimeout(() => tv.classList.add("is-live"), 4800);
     };
 
     const onTube = ({ data }) => {
       if (!TUNES[at].yt) return;
       cover(data === 1);
-      if (data === 1) { missed = 0; if (tv.hidden) tube.pauseVideo(); else playing(); }
-      if (data === 2 && state === "play") press.pause();
+      if (data === 1) { missed = 0; changing = false; if (tv.hidden) tube.pauseVideo(); else playing(); }
+      // The old video also reports a pause when the next one takes its place
+      if (data === 2 && state === "play" && !changing) press.pause();
       if (data === 0) ended();
     };
     // Nothing is fetched from YouTube until one of its tracks is played
@@ -540,22 +529,19 @@
       });
     })));
     const playTube = () => {
-      const opening = tv.hidden;
       tv.hidden = false;
       cover();
-      place();
-      // On a phone it opens below the player, often out of sight, and YouTube pauses what can't be seen
-      if (opening && matchMedia("(max-width: 720px)").matches) tv.scrollIntoView({ block: "nearest" });
       getTube().then(() => {
         const id = TUNES[at].yt;
         if (state !== "play" || !id) return;
-        if (tubeId === id) tube.playVideo(); else tube.loadVideoById(tubeId = id);
+        if (tubeId === id) tube.playVideo(); else { changing = true; tube.loadVideoById(tubeId = id); }
       }, () => {
         tubeReady = null;
         if (!TUNES[at].yt) return;
         press.stop();
         $(".lcd span", el).textContent = "can’t reach YouTube";
       });
+      paint(); // YouTube may be used from here on, so its picture of the track can be too
     };
     const play = () => {
       playing();
@@ -564,7 +550,7 @@
     };
     const press = {
       play,
-      // YouTube's video has to be in sight while it plays, so its screen goes away only when it is paused
+      // YouTube's video has to be in sight while it plays, so the cover art takes its place only when it is paused
       pause: () => { state = "pause"; audio.pause(); if (tube && TUNES[at].yt) tube.pauseVideo(); tv.hidden = true; paint(); },
       stop: () => { audio.pause(); tv.hidden = true; if (tube) tube.stopVideo(); if (audio.readyState) audio.currentTime = 0; seen(0); state = "stop"; paint(); },
       prev: () => skip(-1),
