@@ -1,5 +1,5 @@
 /*
-  DESKTOP ICONS: each one plays a short animation once when it is pointed at, or reached with the keyboard.
+  DESKTOP ICONS: each one plays a short animation when it comes into view, one after another, and when it is pointed at or reached with the keyboard.
   From the Figma board "Icon motion preview" (258:6). The pictures are put on the page as drawings, so their parts can move.
   Until that has happened, and for visitors who have animations turned off, they are the same still pictures as before.
 */
@@ -91,7 +91,7 @@
     ]
   };
 
-  document.querySelectorAll(".icons li").forEach(async (li) => {
+  document.querySelectorAll(".icons li").forEach(async (li, i) => {
     const button = li.querySelector("[data-open]"), img = li.querySelector(".icon-art img"), act = button && acts[button.dataset.open];
     if (!act || !img) return;
     let svg;
@@ -116,6 +116,8 @@
       playing = false;
     };
     button.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") play(); });
+    // Phones have nothing to point with. There this also plays on every swipe back to the icons
+    new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) setTimeout(play, 400 + i * 250); }, { threshold: 0.6 }).observe(li);
     button.addEventListener("focus", () => { if (button.matches(":focus-visible")) play(); });
   });
 })();

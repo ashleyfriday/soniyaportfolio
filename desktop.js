@@ -1,5 +1,5 @@
 /*
-  HOME PAGE: opens, moves, minimises and closes the windows written in index.html.
+  HOME PAGE: opens, moves, resizes, minimises and closes the windows written in index.html.
   A link can open one: ./#about, ./#projects, ./#pocs, ./#notes, ./#extras, ./#email, ./#resume
 */
 (function () {
@@ -94,7 +94,40 @@
   const maximise = (w) => $("[data-do=maximise]", w).setAttribute("aria-pressed", w.classList.toggle("is-max"));
   const act = { minimise, maximise, close };
 
+  // Follows the pointer until it is let go, also over a case study's frame
+  const drag = (el, e, move) => {
+    const stop = () => { el.removeEventListener("pointermove", move); el.removeEventListener("lostpointercapture", stop); };
+    el.setPointerCapture(e.pointerId);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("lostpointercapture", stop);
+  };
+
+  // An edge or corner follows the pointer and the opposite one stays put. Not on phones or when maximised (.grip in desktop.css)
+  const MIN_W = 340, MIN_H = 300;
+  const resize = (w, side, e) => {
+    const x = e.clientX, y = e.clientY, left = w.offsetLeft, topEdge = w.offsetTop, wide = w.offsetWidth, tall = w.offsetHeight;
+    const foot = innerHeight - $(".taskbar").offsetHeight;
+    return (ev) => {
+      const dx = Math.max(0, Math.min(ev.clientX, innerWidth)) - x, dy = Math.max(0, Math.min(ev.clientY, foot)) - y;
+      if (/[ew]/.test(side)) {
+        const now = Math.max(MIN_W, wide + (side.includes("e") ? dx : -dx));
+        w.style.width = now + "px";
+        if (side.includes("w")) w.style.left = left + wide - now + "px";
+      }
+      if (/[ns]/.test(side)) {
+        const now = Math.max(MIN_H, tall + (side.includes("s") ? dy : -dy));
+        w.style.height = now + "px";
+        if (side.includes("n")) w.style.top = topEdge + tall - now + "px";
+      }
+    };
+  };
+
   windows.forEach((w) => {
+    ["n", "e", "s", "w", "ne", "nw", "se", "sw"].forEach((side) => {
+      const grip = Object.assign(document.createElement("div"), { className: `grip grip-${side}` });
+      grip.addEventListener("pointerdown", (e) => { if (!e.button) drag(grip, e, resize(w, side, e)); });
+      w.append(grip);
+    });
     w.addEventListener("pointerdown", () => raise(w));
     w.addEventListener("focusin", () => raise(w));
     const bar = $(".titlebar", w);
@@ -103,11 +136,7 @@
     bar.addEventListener("pointerdown", (e) => {
       if (e.button || e.target.closest("button") || w.classList.contains("is-max") || matchMedia("(max-width: 720px)").matches) return;
       const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop;
-      const move = (ev) => place(w, ev.clientX - dx, ev.clientY - dy);
-      const stop = () => { bar.removeEventListener("pointermove", move); bar.removeEventListener("lostpointercapture", stop); };
-      bar.setPointerCapture(e.pointerId);
-      bar.addEventListener("pointermove", move);
-      bar.addEventListener("lostpointercapture", stop);
+      drag(bar, e, (ev) => place(w, ev.clientX - dx, ev.clientY - dy));
     });
   });
 

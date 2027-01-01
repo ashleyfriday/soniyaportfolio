@@ -21,7 +21,7 @@
     if (page) win.dataset.page = last = page; else delete win.dataset.page;
     back.disabled = !page;
     forward.disabled = !!page || !last;
-    window.showAddress();
+    win.querySelector(".path span").textContent = `https://soniya.exp/projects${page ? `/${page.split(".")[0]}` : ""}`;
   };
 
   // The feed stays on screen until the case study is ready to take its place
