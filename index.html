@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
   <script src="theme.js?v=2"></script>
   <link rel="stylesheet" href="theme.css?v=5">
-  <link rel="stylesheet" href="desktop.css?v=32">
+  <link rel="stylesheet" href="desktop.css?v=33">
   <link rel="stylesheet" href="widgets.css?v=15">
   <!-- Fetched early so the first case study opens quickly -->
   <link rel="prefetch" href="styles.css?v=3">
@@ -121,10 +121,17 @@
         <div class="scroll feed-layout" tabindex="0" role="group" aria-labelledby="projects-title">
           <nav class="filters" aria-label="Filter the projects"></nav>
           <div class="feed-main">
-            <div class="kinds" role="group" aria-label="Kind of work">
-              <button type="button" data-kind="all">All</button>
-              <button type="button" data-kind="projects">Projects</button>
-              <button type="button" data-kind="pocs">POCs</button>
+            <div class="feed-bar">
+              <div class="kinds" role="group" aria-label="Kind of work">
+                <button type="button" data-kind="all">All</button>
+                <button type="button" data-kind="projects">Projects</button>
+                <button type="button" data-kind="pocs">POCs</button>
+              </div>
+              <!-- Narrow windows only: takes the place of the left column -->
+              <details class="filter-menu">
+                <summary><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M5.500 10h9M8 14.500h4"/></svg>Filter<span class="n"></span></summary>
+                <div class="filter-list"></div>
+              </details>
             </div>
             <ul class="feed"></ul>
             <p class="feed-empty" hidden>Nothing matches yet. <button type="button" data-reset>Show all work</button></p>
@@ -260,7 +267,7 @@
   <script src="content/poonawalla.js?v=3"></script>
   <script src="content/suryoday.js?v=3"></script>
   <script src="content/pramerica.js?v=3"></script>
-  <script src="feed.js?v=6"></script>
+  <script src="feed.js?v=7"></script>
   <script src="content/notes.js?v=1"></script>
   <script src="notes.js?v=1"></script>
   <script src="desktop.js?v=10"></script>

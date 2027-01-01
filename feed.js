@@ -67,6 +67,11 @@
     + group("Projects", studies.map((s) =>
       `<li><button type="button" data-jump="${idOf(s)}">p/${idOf(s)}</button></li>`).join(""), "jump-list");
 
+  // Narrow windows have the same filters as checkboxes, in a menu beside the tabs
+  const menu = $(".filter-menu");
+  $(".filter-list").innerHTML = FILTERS.map((g) => `<fieldset><legend>${g.heading}</legend>${g.items.map(([key, label]) =>
+    `<label><input type="checkbox" value="${key}">${label}<span class="n"></span></label>`).join("")}</fieldset>`).join("");
+
   // Search looks through the name, title, summary and questions; every word has to appear
   const words = Object.fromEntries(studies.map((s) =>
     [idOf(s), [PROJECTS[idOf(s)].name, fieldOf(idOf(s)), s.posted, s.title, s.summary, fact(s, "Platform"), ...s.comments.map((c) => c.question)].join(" ").toLowerCase()]));
@@ -83,26 +88,38 @@
   };
   scroll.addEventListener("scroll", window.showAddress, { passive: true });
 
-  let kind = "all", filter = "all";
+  let kind = "all", filters = []; // no filters is all work
   const inKind = (s) => kind === "all" || (kind === "pocs") === isPoc(s);
-  const inFilter = (s, f = filter) => f === "all" || PROJECTS[idOf(s)].tags.includes(f);
+  const hasTag = (s, f) => f === "all" || PROJECTS[idOf(s)].tags.includes(f);
+  // Any of the ones picked under a heading, and under both headings if both have some
+  const inFilters = (s) => FILTERS.every(({ items }) => {
+    const picked = items.map(([key]) => key).filter((key) => filters.includes(key));
+    return !picked.length || picked.some((f) => hasTag(s, f));
+  });
+  const isOn = (f) => (f === "all" ? !filters.length : filters.includes(f));
   const paint = () => {
-    const shown = studies.filter((s) => inKind(s) && inFilter(s) && inSearch(s)).map(idOf);
+    const shown = studies.filter((s) => inKind(s) && inFilters(s) && inSearch(s)).map(idOf);
     posts.forEach((p) => {
       p.hidden = !shown.includes(p.dataset.id);
       p.classList.toggle("is-lead", p.dataset.id === shown[0]);
     });
     $$("[data-jump]").forEach((b) => { b.parentElement.hidden = !shown.includes(b.dataset.jump); });
     $$("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+    const count = (f) => studies.filter((s) => inKind(s) && inSearch(s) && hasTag(s, f)).length;
     $$("[data-filter]").forEach((b) => {
-      b.setAttribute("aria-pressed", b.dataset.filter === filter);
-      $(".n", b).textContent = studies.filter((s) => inKind(s) && inSearch(s) && inFilter(s, b.dataset.filter)).length;
+      b.setAttribute("aria-pressed", isOn(b.dataset.filter));
+      $(".n", b).textContent = count(b.dataset.filter);
     });
+    $$("input", menu).forEach((box) => {
+      box.checked = isOn(box.value);
+      box.nextElementSibling.textContent = count(box.value);
+    });
+    $("summary .n", menu).textContent = filters.length || "";
     $(".feed-empty").hidden = shown.length > 0;
     $("#feed-status").textContent = `${shown.length} ${shown.length === 1 ? "project" : "projects"} shown`;
   };
   const choose = (next = {}) => {
-    ({ kind = kind, filter = filter } = next);
+    ({ kind = kind, filters = filters } = next);
     paint();
     scroll.scrollTop = 0;
     window.showAddress();
@@ -124,18 +141,27 @@
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter], [data-kind], [data-jump], [data-reset]");
     if (!b) return;
-    if (b.dataset.filter) choose({ filter: b.dataset.filter });
+    if (b.dataset.filter) choose({ filters: b.dataset.filter === "all" ? [] : [b.dataset.filter] });
     else if (b.dataset.jump) {
       const post = $(`.feed-post[data-id="${b.dataset.jump}"]`);
       post.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
       $("h3 a", post).focus({ preventScroll: true });
     } else {
       if ("reset" in b.dataset) search.value = "";
-      choose(b.dataset.kind ? { kind: b.dataset.kind } : { kind: "all", filter: "all" });
+      choose(b.dataset.kind ? { kind: b.dataset.kind } : { kind: "all", filters: [] });
       history.replaceState(null, "", kind === "pocs" ? "#pocs" : "#projects");
     }
   });
   search.addEventListener("input", () => choose());
+  menu.addEventListener("change", ({ target: { value, checked } }) =>
+    choose({ filters: value === "all" ? [] : checked ? [...filters, value] : filters.filter((f) => f !== value) }));
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !menu.open) return;
+    e.stopPropagation();
+    menu.open = false;
+    $("summary", menu).focus();
+  });
 
   /* ---------- Covers load when close; the large one plays through once in view if it is animated, and any plays when pointed at ---------- */
   const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
@@ -157,7 +183,7 @@
   });
 
   // ./#pocs opens the feed on the POCs
-  const fromAddress = () => { if (location.hash === "#pocs") choose({ kind: "pocs", filter: "all" }); };
+  const fromAddress = () => { if (location.hash === "#pocs") choose({ kind: "pocs", filters: [] }); };
   addEventListener("hashchange", fromAddress);
   paint();
   fromAddress();
@@ -166,7 +192,7 @@
   const PLACE = "feed-place";
   addEventListener("pagehide", () => {
     if (root.hidden) return;
-    try { sessionStorage.setItem(PLACE, JSON.stringify({ kind, filter, find: search.value, top: scroll.scrollTop })); } catch {}
+    try { sessionStorage.setItem(PLACE, JSON.stringify({ kind, filters, find: search.value, top: scroll.scrollTop })); } catch {}
   });
   root.addEventListener("open", window.showAddress);
   root.addEventListener("open", () => {
@@ -174,7 +200,7 @@
     try { saved = JSON.parse(sessionStorage.getItem(PLACE)); sessionStorage.removeItem(PLACE); } catch {}
     if (!saved || (saved.kind === "pocs") !== (location.hash === "#pocs")) return;
     search.value = saved.find;
-    choose({ kind: saved.kind, filter: saved.filter });
+    choose({ kind: saved.kind, filters: saved.filters || [] });
     scroll.scrollTop = saved.top;
   }, { once: true });
 })();
