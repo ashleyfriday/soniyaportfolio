@@ -4,6 +4,8 @@
   Loads before app.js, which then fills in the case study as before. The look is in desktop.css and case.css.
 */
 (function () {
+  // Where the profile beside every case study leads. One that is empty shows, but can't be pressed; without an email the button opens the Email window
+  const PROFILE = { linkedin: "", instagram: "", email: "" };
   const page = document.querySelector("main.page");
   const back = page.querySelector(".back");
   const ja = document.documentElement.lang === "ja";
@@ -13,15 +15,40 @@
   const APPS = [["about", "About me"], ["projects", "Projects"], ["notes", "Notes"], ["extras", "Extras"], ["email", "Email"], ["resume", "Resume"]];
 
   document.body.classList.add("case");
+
+  /* ---------- The profile to the right of the case study, or below it when there is no room ---------- */
+  const words = ja
+    ? { title: "プロフィール", role: "プロダクトデザイナー", about: "銀行、融資、投資、保険のアプリやウェブサイトをデザインしています。", hire: "お仕事のご相談" }
+    : { title: "Profile", role: "Product designer, Goa", about: "I design apps and websites for banking, lending, investing and insurance.", hire: "Hire me" };
+  const LOGOS = {
+    linkedin: '<path d="M4.500 8v7.500M4.500 4.700v.1M8.500 15.500V8M8.500 11.200c0-4.200 7-4.400 7 0v4.300"/>',
+    instagram: '<rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.200"/><path d="M14 6v.1"/>'
+  };
+  const social = (key, name) => `<li><a class="profile-link" ${PROFILE[key] ? `href="${PROFILE[key]}" target="_blank" rel="noopener"` : 'role="link" aria-disabled="true"'}><svg class="icon" viewBox="0 0 20 20" aria-hidden="true">${LOGOS[key]}</svg>${name}</a></li>`;
+  const profile = document.createElement("aside");
+  profile.className = "profile";
+  profile.setAttribute("aria-label", words.title);
+  profile.innerHTML = `
+    <img class="profile-photo" src="images/desktop/portrait.png" alt="" width="1180" height="834">
+    <p class="profile-name">Soniya</p>
+    <p class="profile-role">${words.role}</p>
+    <p class="profile-about">${words.about}</p>
+    <ul>${social("linkedin", "LinkedIn")}${social("instagram", "Instagram")}</ul>
+    <a class="profile-hire" href="${PROFILE.email ? `mailto:${PROFILE.email}` : "./#email"}">${words.hire}</a>`;
+  const layout = Object.assign(document.createElement("div"), { className: "case-layout" });
+  page.before(layout);
+  layout.append(page, profile);
   if (window.name === "case-view" && parent !== window) {
     const scroll = Object.assign(document.createElement("div"), { className: "scroll", tabIndex: -1 });
-    page.before(scroll);
-    scroll.append(page);
+    layout.before(scroll);
+    scroll.append(layout);
     if (back) back.remove();
     document.body.classList.add("is-framed");
     scroll.focus({ preventScroll: true });
     const tell = (type) => parent.postMessage({ type, title: document.title }, "*");
     addEventListener("pointerdown", () => tell("case-press"));
+    // The Email window belongs to the desktop around this frame
+    if (!PROFILE.email) profile.querySelector(".profile-hire").addEventListener("click", (e) => { e.preventDefault(); parent.openWindow("email"); });
     // Ready once app.js has drawn the page and the fonts are in, or shortly after if they are slow
     addEventListener("DOMContentLoaded", () =>
       Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 400))]).then(() => tell("case-ready")));
@@ -44,11 +71,11 @@
       </div>
       <div class="pane"><div class="scroll" tabindex="-1"></div></div>
     </div>`;
-  page.before(desktop);
+  layout.before(desktop);
   document.body.prepend(Object.assign(document.createElement("div"), { className: "backdrop", ariaHidden: "true" }));
   const $ = (s, el = document) => el.querySelector(s);
   if (back) back.remove();
-  $(".scroll", desktop).append(page);
+  $(".scroll", desktop).append(layout);
 
   desktop.insertAdjacentHTML("afterend", `
   <nav class="start-menu" id="start-menu" aria-label="Start menu" lang="en" hidden>
@@ -87,8 +114,8 @@
     const widgets = home.querySelector(".widgets");
     widgets.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; }));
     desktop.prepend(widgets);
-    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=15" }));
-    ["widgets.js?v=13", "arrange.js?v=9"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=16" }));
+    ["widgets.js?v=14", "arrange.js?v=9"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
   }).catch(() => {});
 
   // Two pop-ups: the start menu and the language list

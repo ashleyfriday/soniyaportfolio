@@ -205,21 +205,37 @@
 
   /* ---------- Foggy glass: a finger wipes a drawing into it. The drawing stays on the visitor's own device ---------- */
   build.doodle = (el) => {
-    const FINGER = 0.034, DRIP = 0.011, MOST = 6000; // widths as a share of the glass, and how many points are remembered
+    const FINGER = 0.026, DRIP = 0.009, MOST = 6000; // widths as a share of the glass, and how many points are remembered
+    // What is on the glass until a visitor wipes it, in the same lines as theirs. An oval runs clockwise from the top, in degrees
+    const oval = (x, y, wide, tall, from = 0, to = 360, tilt = 0) => {
+      const p = [], lean = tilt * Math.PI / 180;
+      for (let d = from; d <= to; d += 10) {
+        const a = d * Math.PI / 180, dx = wide * Math.sin(a), dy = -tall * Math.cos(a);
+        p.push(+(x + dx * Math.cos(lean) - dy * Math.sin(lean)).toFixed(4), +(y + dx * Math.sin(lean) + dy * Math.cos(lean)).toFixed(4));
+      }
+      return p;
+    };
+    const bunny = () => [
+      oval(0.447, 0.165, 0.034, 0.108, -150, 150, -9), oval(0.553, 0.165, 0.034, 0.108, -150, 150, 9), // ears
+      oval(0.5, 0.35, 0.108, 0.086), [0.458, 0.34], [0.542, 0.34], [0.492, 0.374, 0.508, 0.374], // head, eyes, nose
+      oval(0.5, 0.52, 0.122, 0.104, 40, 320), oval(0.648, 0.566, 0.02, 0.02), // body, tail
+      [0.464, 0.49, 0.47, 0.522], [0.536, 0.49, 0.53, 0.522] // paws
+    ].map((p) => ({ w: FINGER, p }));
     el.innerHTML = `
       <div class="doodle">
-        <div class="mini-head"><span>Try doodling</span><button type="button" class="doodle-again" aria-label="Wipe your drawing off" title="Wipe your drawing off">${picture("widget-again")}</button><button type="button" class="mini-max doodle-size"></button><button type="button" class="mini-close" data-close aria-label="Close the glass" title="Close">${picture("widget-close")}</button></div>
-        <div class="doodle-glass"><img src="images/desktop/glass.jpg" alt="" draggable="false"><canvas role="img" aria-label="Rainy window with a small figure under an umbrella drawn on it. Press and drag to draw on it too"></canvas></div>
+        <div class="mini-head"><span>Try doodling</span><button type="button" class="doodle-again" aria-label="Wipe the glass clean" title="Wipe the glass clean">${picture("widget-again")}</button><button type="button" class="mini-max doodle-size"></button><button type="button" class="mini-close" data-close aria-label="Close the glass" title="Close">${picture("widget-close")}</button></div>
+        <div class="doodle-glass"><img src="images/desktop/droplets.svg" alt="" draggable="false"><canvas role="img" aria-label="Foggy glass with a bunny drawn on it. Press and drag to draw on it too"></canvas></div>
       </div>`;
     const canvas = $("canvas", el), pen = canvas.getContext("2d"), again = $(".doodle-again", el), size = $(".doodle-size", el);
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     // Each line is { w: width, p: [x, y, x, y…] }, measured in widths of the glass so it fits any size
     let lines = [], line = null, finger = null, round = 0;
-    try { lines = JSON.parse(store.get("doodle")); } catch {}
+    try { lines = JSON.parse(store.get("doodle-2")) || []; } catch {}
+    if (!lines.length) lines = bunny();
     const save = () => {
       let count = lines.reduce((n, l) => n + l.p.length / 2, 0);
       while (count > MOST && lines.length > 1) count -= lines.shift().p.length / 2;
-      store.set("doodle", JSON.stringify(lines));
+      store.set("doodle-2", JSON.stringify(lines));
     };
 
     const clear = () => pen.clearRect(0, 0, canvas.width, canvas.height);
@@ -255,7 +271,7 @@
     // Now and then the wiped water gathers at the lowest point and runs down the glass
     const drip = (from) => {
       const p = from.p, tall = canvas.height / canvas.width;
-      if (p.length < 16 || Math.random() < 0.35) return;
+      if (p.length < 16 || Math.random() < 0.85) return;
       let low = 0;
       for (let i = 0; i < p.length; i += 2) if (p[i + 1] > p[low + 1]) low = i;
       let x = p[low], y = p[low + 1];
@@ -277,8 +293,7 @@
       e.preventDefault();
       finger = e.pointerId;
       try { canvas.setPointerCapture(finger); } catch {}
-      // On the bigger glass a finger covers less of it, so finer drawings are possible
-      line = { w: canvas.clientWidth > 500 ? FINGER * 0.6 : FINGER, p: [] };
+      line = { w: FINGER, p: [] };
       lines.push(line);
       add(e);
     });

@@ -2,7 +2,11 @@
    The weather, sticky note and puzzle are not in that frame, so they are not on the page for now. */
 .widget { --f: calc(var(--k) * 13); border-radius: calc(var(--k) * 8); font-size: var(--f); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
 .widget:not(.widget-note, .widget-list, .widget-blank) { color: #fff; text-shadow: var(--etched); }
-.widget:is(.widget-photos, .widget-doodle, .widget-weather, .widget-puzzle) { border: 1px solid var(--deep); background: var(--c-bacba480); box-shadow: 3px 5px 5px #00000026; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.widget:is(.widget-photos, .widget-doodle, .widget-weather, .widget-puzzle) { border: 1px solid var(--deep); box-shadow: 3px 5px 5px #00000026; }
+.widget:is(.widget-photos, .widget-weather, .widget-puzzle), .widget-doodle::before { background: var(--c-bacba480); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* The doodle glass is see-through, so its frame has a hole there: the padding is what lies around the glass */
+.widget-doodle { isolation: isolate; }
+.widget-doodle::before { content: ""; position: absolute; inset: 0; z-index: -1; padding: calc(var(--k) * 50) calc(var(--k) * 12) calc(var(--k) * 284 - 2px - (var(--k) * 385 - 2px) * 254 / 383); border-radius: calc(var(--k) * 7); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .widget button { display: grid; place-items: center; text-shadow: inherit; }
 .widget button:disabled { opacity: .35; cursor: default; }
 .widget :focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; box-shadow: 0 0 0 1px var(--deep); }
@@ -94,8 +98,8 @@
 .keys [aria-pressed="false"] { opacity: .6; }
 
 /* The rainy window. The canvas over the picture holds only what the visitor draws */
-.doodle-glass { position: relative; aspect-ratio: 383 / 254; overflow: hidden; border: .5px solid var(--deep); border-radius: calc(var(--k) * 6); background: #fff; }
-.doodle-glass img { position: absolute; left: 0; top: -25.56%; width: 124.77%; height: 129.53%; max-width: none; object-fit: cover; filter: var(--scene); pointer-events: none; }
+.doodle-glass { position: relative; aspect-ratio: 383 / 254; overflow: hidden; border: .5px solid var(--deep); border-radius: calc(var(--k) * 6); background: linear-gradient(160deg, #ffffff40, color-mix(in srgb, var(--c-6b8c72) 26%, transparent)); }
+.doodle-glass img { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--scene); pointer-events: none; }
 .doodle-glass canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: .75; cursor: crosshair; touch-action: none; }
 /* Opened up in the middle of the screen */
 .doodle-stage { --k: 1px; width: min(1100px, 100vw - 32px, (100dvh - 110px) * 1.508); max-width: none; max-height: none; margin: auto; padding: 0 14px 14px; overflow: visible; border: 1px solid var(--deep); border-radius: 10px; background: linear-gradient(var(--c-bacba480), var(--c-bacba480)), var(--c-6b8c72); box-shadow: 0 24px 70px #000a; color: #fff; text-shadow: var(--etched); transform-origin: 0 0; }

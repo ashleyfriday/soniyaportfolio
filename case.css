@@ -12,7 +12,7 @@
 .is-framed::before { content: none; }
 .is-framed .scroll { height: 100%; }
 .case .titlebar { cursor: default; touch-action: auto; }
-.case .scroll { padding: 0; }
+.case .scroll { padding: 0; container: case / inline-size; }
 .case .scroll:focus { outline: none; }
 .case .page { padding-top: 28px; line-height: 1.5; letter-spacing: -.01em; }
 
@@ -28,6 +28,25 @@
 .case .shots img { border-radius: 0; }
 .case .comment :is(.vote, .pill) { box-shadow: none; }
 .case .vote button { border-radius: 5px; }
+
+/* ---------- Profile (case.js) ---------- */
+.profile { margin: 0 var(--gutter) 40px; padding: 20px; background: var(--c-d1e0c2); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.profile-photo { display: block; width: 72px; height: 72px; border: 1px solid var(--edge); border-radius: 6px; object-fit: cover; object-position: 48% 50%; }
+.profile-name { margin-top: 12px; font-size: 20px; line-height: 1.2; font-weight: 600; }
+.profile-role { margin-top: 2px; font-weight: 600; }
+.profile-about { margin-top: 10px; }
+.profile ul { display: flex; gap: 8px; margin-top: 16px; }
+.profile li { flex: 1; }
+.profile-link, .profile-hire { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border-radius: 6px; font-weight: 600; }
+.profile-link { border: 1px solid var(--c-557152); background: var(--paper); }
+.profile-link[href]:hover { background: var(--strip); }
+.profile-link:not([href]) { opacity: .6; cursor: not-allowed; }
+.profile-hire { margin-top: 8px; background: var(--c-1a3d2e); box-shadow: var(--raised); color: var(--cream); text-shadow: var(--etched); font-size: 15px; }
+.profile-hire:hover { filter: brightness(1.2); }
+@container case (min-width: 790px) {
+  .case-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: start; padding-right: 17px; }
+  .profile { position: sticky; top: 24px; margin: 24px 0; }
+}
 
 :lang(ja) body { font-family: "Atkinson Hyperlegible Next", "Noto Sans JP", "Hiragino Sans", sans-serif; }
 :lang(ja) .case .page, :lang(ja) .case .page :is(h1, h2, h3) { letter-spacing: 0; }
