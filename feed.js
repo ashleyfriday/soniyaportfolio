@@ -204,6 +204,8 @@
     search.value = saved.find;
     gaps = saved.gaps || gaps;
     choose({ kind: saved.kind, filters: saved.filters || [] });
+    // A filter that is still on must not be hidden in a closed section
+    $$('[data-filter][aria-pressed="true"]').forEach((b) => { b.closest("details").open = true; });
     scroll.scrollTop = saved.top;
   }, { once: true });
 })();
