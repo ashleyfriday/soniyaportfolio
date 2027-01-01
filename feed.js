@@ -5,22 +5,22 @@
 (function () {
   // The name search knows each project by, the field it is filed under (p/finance), and the filters it answers to
   const PROJECTS = {
-    mobius: { name: "MOBiUS", field: "finance", tags: ["product", "ux", "ui", "app"] },
+    mobius: { name: "MOBiUS", field: "finance", tags: ["ux", "ui", "app"] },
     lxme: { name: "LXME", field: "finance", tags: ["ux", "ui", "app"] },
     "csb-bank": { name: "CSB Bank", field: "finance", tags: ["ui", "app"] },
     "easy-pay": { name: "EasyPay Merchant", field: "finance", tags: ["ui", "app"] },
-    "dmi-portal": { name: "DMI Dealer Portal", field: "finance", tags: ["product", "ux", "dashboard"] },
+    "dmi-portal": { name: "DMI Dealer Portal", field: "finance", tags: ["ux", "dashboard"] },
     "empower-card": { name: "Empower Card", field: "finance", tags: ["ux", "website"] },
     "reliance-careers": { name: "Reliance Careers", field: "careers", tags: ["ux", "ui", "website"] },
     "club-mahindra": { name: "Club Mahindra", field: "travel", tags: ["ux", "website"] },
-    "tata-capital": { name: "Tata Capital", field: "finance", tags: ["product", "dashboard"] },
+    "tata-capital": { name: "Tata Capital", field: "finance", tags: ["ux", "dashboard"] },
     "yes-securities": { name: "YES Securities", field: "finance", tags: ["ui", "website"] },
     poonawalla: { name: "Poonawalla Fincorp", field: "finance", tags: ["ux", "ui", "website"] },
     suryoday: { name: "Suryoday Bank", field: "finance", tags: ["ui", "website"] },
-    pramerica: { name: "Pramerica", field: "insurance", tags: ["product", "ux", "dashboard"] }
+    pramerica: { name: "Pramerica", field: "insurance", tags: ["ux", "dashboard"] }
   };
   const FILTERS = [
-    { heading: "My specialty", items: [["product", "Product design"], ["ux", "UX design"], ["ui", "UI design"]] },
+    { heading: "My specialty", items: [["ux", "Product & UX design"], ["ui", "UI design"]] },
     { heading: "Interfaces", items: [["app", "Mobile apps"], ["website", "Websites"], ["dashboard", "Dashboards"]] }
   ];
   // Placeholders until the real names are in

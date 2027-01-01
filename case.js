@@ -9,7 +9,9 @@
   const page = document.querySelector("main.page");
   const back = page.querySelector(".back");
   const ja = document.documentElement.lang === "ja";
-  const list = back ? back.getAttribute("href") : "./#projects";
+  // Opened as a file, "./" would be the folder and not the home page
+  const HOME = location.protocol === "file:" ? "index.html" : "./";
+  const list = HOME + (back ? back.hash : "#projects");
   const label = "Projects";
   const img = (name) => `<img src="images/desktop/${name}.svg" alt="">`;
   const APPS = [["about", "About me"], ["projects", "Projects"], ["notes", "Notes"], ["extras", "Extras"], ["email", "Email"], ["resume", "Resume"]];
@@ -34,7 +36,7 @@
     <p class="profile-role">${words.role}</p>
     <p class="profile-about">${words.about}</p>
     <ul>${social("linkedin", "LinkedIn")}${social("instagram", "Instagram")}</ul>
-    <a class="profile-hire" href="${PROFILE.email ? `mailto:${PROFILE.email}` : "./#email"}">${words.hire}</a>`;
+    <a class="profile-hire" href="${PROFILE.email ? `mailto:${PROFILE.email}` : `${HOME}#email`}">${words.hire}</a>`;
   const layout = Object.assign(document.createElement("div"), { className: "case-layout" });
   page.before(layout);
   layout.append(page, profile);
@@ -48,7 +50,7 @@
     const tell = (type) => parent.postMessage({ type, title: document.title }, "*");
     addEventListener("pointerdown", () => tell("case-press"));
     // The Email window belongs to the desktop around this frame
-    if (!PROFILE.email) profile.querySelector(".profile-hire").addEventListener("click", (e) => { e.preventDefault(); parent.openWindow("email"); });
+    if (!PROFILE.email) profile.querySelector(".profile-hire").addEventListener("click", (e) => { e.preventDefault(); tell("case-email"); });
     // Ready once app.js has drawn the page and the fonts are in, or shortly after if they are slow
     addEventListener("DOMContentLoaded", () =>
       Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 400))]).then(() => tell("case-ready")));
@@ -60,7 +62,7 @@
     <div class="window">
       <div class="titlebar">
         <span class="win-name"></span>
-        <button type="button" data-go="./" aria-label="Minimise, back to the desktop"></button>
+        <button type="button" data-go="${HOME}" aria-label="Minimise, back to the desktop"></button>
         <button type="button" data-max aria-label="Maximise" aria-pressed="false"></button>
         <button type="button" data-go="${list}" class="is-close" aria-label="Close, back to all projects"></button>
       </div>
@@ -81,7 +83,7 @@
   <nav class="start-menu" id="start-menu" aria-label="Start menu" lang="en" hidden>
     <div class="who"><span class="who-tile" aria-hidden="true"></span><p><strong>soniya</strong><span>Guest</span></p></div>
     <div class="menu-body">
-      <ul>${APPS.map(([id, name]) => `<li><a href="./#${id}"><span class="app-icon">${img(id)}</span>${name}</a></li>`).join("")}</ul>
+      <ul>${APPS.map(([id, name]) => `<li><a href="${HOME}#${id}"><span class="app-icon">${img(id)}</span>${name}</a></li>`).join("")}</ul>
       <div class="menu-foot"><div class="orbs" role="group" aria-label="Colour"></div></div>
     </div>
   </nav>
@@ -112,7 +114,7 @@
   fetch("./").then((r) => r.text()).then((html) => {
     const home = new DOMParser().parseFromString(html, "text/html");
     const widgets = home.querySelector(".widgets");
-    widgets.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; }));
+    widgets.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `${HOME}#${b.dataset.open}`; }));
     desktop.prepend(widgets);
     document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=16" }));
     ["widgets.js?v=14", "arrange.js?v=9"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));

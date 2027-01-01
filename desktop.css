@@ -31,9 +31,9 @@ body {
 }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--c-b3c09b); }
 /* The snowy road, in the same layers as the Figma frame: the photo, a blurred blue copy to light it, then a grey with grain */
-.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; isolation: isolate; background: url(images/desktop/snow.jpg) center / cover; filter: var(--scene); }
-.backdrop::before { content: ""; position: absolute; inset: -14px; background: url(images/desktop/snow-haze.jpg) center / cover; opacity: .71; filter: blur(6.2px); mix-blend-mode: screen; }
-.backdrop::after { content: ""; position: absolute; inset: 0; opacity: .34; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 .6'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") #b1b3b4; }
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; isolation: isolate; background: url(images/desktop/snow.jpg?v=2) center / cover; filter: var(--scene); }
+.backdrop::before { content: ""; position: absolute; inset: -24px; background: url(images/desktop/snow-haze.jpg) center / cover; opacity: .7; filter: blur(max(.31vw, .54vh)); mix-blend-mode: screen; }
+.backdrop::after { content: ""; position: absolute; inset: 0; opacity: .4; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 .6'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") #b1b3b4; }
 .aquarium { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; }
 [hidden] { display: none !important; }
 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }

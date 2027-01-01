@@ -69,7 +69,7 @@
   };
   const go = (page) => {
     window.openWindow("projects");
-    history.pushState({ page }, "", page);
+    window.noteAddress("pushState", { page }, page);
     show(page);
   };
 
@@ -88,7 +88,7 @@
   const toList = () => {
     if (!win.dataset.page) return;
     opener = null;
-    history.pushState(null, "", `${HOME}#projects`);
+    window.noteAddress("pushState", null, `${HOME}#projects`);
     leave();
   };
   win.querySelector("#feed-search").addEventListener("input", toList);
@@ -120,6 +120,7 @@
     const from = [frame, waiting].find((f) => f && f.contentWindow === e.source);
     if (!from || !e.data) return;
     if (e.data.type === "case-ready") reveal(from, e.data.title);
+    if (e.data.type === "case-email") window.openWindow("email");
     // A press inside the frame brings the window forward and closes open menus, like a press anywhere else in it
     if (e.data.type === "case-press") win.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
   });

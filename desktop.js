@@ -13,10 +13,12 @@
   // The address names the window in front, so Back and refresh return to it.
   // While a case study is open in Projects (see viewer.js), that is the case study's own page.
   const HOME = location.pathname + location.search;
+  // Opened as a file, the address can't name another page; then only the step is remembered, so everything still opens
+  const note = window.noteAddress = (how, state, url) => { try { history[how](state, "", url); } catch { history[how](state, ""); } };
   const setAddress = (w) => {
     const app = w && w.dataset.app, page = w && w.dataset.page;
     if (app === "projects" && !page && location.hash === "#pocs") return;
-    history.replaceState(page ? { page } : null, "", page || HOME + (app ? `#${app}` : ""));
+    note("replaceState", page ? { page } : null, page || HOME + (app ? `#${app}` : ""));
   };
 
   const show = (button, panel, on) => { panel.hidden = !on; button.setAttribute("aria-expanded", on); };
