@@ -31,10 +31,13 @@
   profile.className = "profile";
   profile.setAttribute("aria-label", words.title);
   profile.innerHTML = `
-    <img class="profile-photo" src="images/desktop/portrait.png" alt="" width="1180" height="834">
-    <p class="profile-name">Soniya</p>
-    <p class="profile-role">${words.role}</p>
-    <p class="profile-about">${words.about}</p>
+    <p class="profile-head">${img("about-title")}Contact.txt</p>
+    <div class="profile-photo"><img src="images/desktop/portrait.png" alt="" width="1180" height="834"></div>
+    <div class="profile-card">
+      <p class="profile-name">Soniya</p>
+      <p class="profile-role">${words.role}</p>
+      <p class="profile-about">${words.about}</p>
+    </div>
     <ul>${social("linkedin", "LinkedIn")}${social("instagram", "Instagram")}</ul>
     <a class="profile-hire" href="${PROFILE.email ? `mailto:${PROFILE.email}` : `${HOME}#email`}">${words.hire}</a>`;
   const layout = Object.assign(document.createElement("div"), { className: "case-layout" });

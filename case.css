@@ -29,23 +29,38 @@
 .case .comment :is(.vote, .pill) { box-shadow: none; }
 .case .vote button { border-radius: 5px; }
 
-/* ---------- Profile (case.js) ---------- */
-.profile { margin: 0 var(--gutter) 40px; padding: 20px; background: var(--c-d1e0c2); color: var(--ink); font-size: 14px; line-height: 1.4; }
-.profile-photo { display: block; width: 72px; height: 72px; border: 1px solid var(--edge); border-radius: 6px; object-fit: cover; object-position: 48% 50%; }
-.profile-name { margin-top: 12px; font-size: 20px; line-height: 1.2; font-weight: 600; }
+/* ---------- Profile (case.js): a desktop widget, with the calendar's glass and the small windows' title bar and photo (widgets.css) ---------- */
+.profile { position: relative; isolation: isolate; width: min(100% - var(--gutter) * 2, 360px); margin: 0 auto 40px; padding: 12px; border: 1px solid var(--deep); border-radius: 8px; box-shadow: 3px 5px 5px #00000026; color: #fff; font-size: 14px; line-height: 1.4; }
+.profile::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: url(images/desktop/calendar.png) center / cover, linear-gradient(180deg, var(--c-6b8c72), var(--c-82a05f)); }
+.profile-head { display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.03em; text-shadow: var(--etched); }
+.profile-head img { width: 14px; height: 20px; filter: var(--tint); }
+.profile-photo { position: relative; isolation: isolate; overflow: hidden; height: 150px; margin-top: 10px; border: 1px solid var(--deep); border-radius: 6px; }
+.profile-photo img { display: block; width: 122.9%; max-width: none; height: 100%; margin-left: -11.45%; object-fit: cover; object-position: 50% 18%; }
+.profile-photo::before, .profile-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--c-82a05f); mix-blend-mode: overlay; }
+.profile-photo::after { background: #b1b3b4; opacity: .8; }
+.profile-card { margin-top: 8px; padding: 12px; border: 1px solid var(--deep); border-radius: 6px; background: var(--pill); color: var(--ink); }
+.profile-name { font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; }
 .profile-role { margin-top: 2px; font-weight: 600; }
-.profile-about { margin-top: 10px; }
-.profile ul { display: flex; gap: 8px; margin-top: 16px; }
+.profile-about { margin-top: 8px; }
+.profile ul { display: flex; gap: 8px; margin-top: 8px; }
 .profile li { flex: 1; }
-.profile-link, .profile-hire { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border-radius: 6px; font-weight: 600; }
-.profile-link { border: 1px solid var(--c-557152); background: var(--paper); }
-.profile-link[href]:hover { background: var(--strip); }
+.profile-link, .profile-hire { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; font-weight: 600; text-shadow: var(--etched); }
+.profile-link { border-radius: 6px; background: var(--glass); box-shadow: var(--raised), var(--drop); }
 .profile-link:not([href]) { opacity: .6; cursor: not-allowed; }
-.profile-hire { margin-top: 8px; background: var(--c-1a3d2e); box-shadow: var(--raised); color: var(--cream); text-shadow: var(--etched); font-size: 15px; }
-.profile-hire:hover { filter: brightness(1.2); }
+.profile-hire { margin-top: 10px; border: 1px solid var(--edge); border-radius: 23px; background: linear-gradient(180deg, var(--c-b9d28b) 0%, var(--c-6d9148) 46.154%, var(--c-51792f) 49.519%, var(--c-5e8438) 100%); box-shadow: inset -2px -2px 0 var(--c-385524), inset 2px 2px 0 var(--c-ecf6c2), 1px 2px 2px var(--c-0c1b1766); font-size: 16px; }
+.profile :is(.profile-link[href], .profile-hire):hover { filter: brightness(1.12); }
+.profile :is(.profile-link, .profile-hire):active { translate: 0 1px; }
+.profile :focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; box-shadow: 0 0 0 4px var(--deep); }
 @container case (min-width: 790px) {
   .case-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: start; padding-right: 17px; }
-  .profile { position: sticky; top: 24px; margin: 24px 0; }
+  .profile { position: sticky; top: 24px; width: auto; margin: 24px 0; }
+  /* In a low window the photo gives way, then the description, so the whole widget stays in view. 100vh is the frame's height in the Projects window */
+  .profile-photo { height: clamp(72px, 100vh - 620px, 150px); }
+  .is-framed .profile-photo { height: clamp(72px, 100vh - 380px, 150px); }
+  @media (max-height: 510px) {
+    .is-framed .profile-about { display: none; }
+    .is-framed .profile-photo { height: clamp(72px, 100vh - 318px, 150px); }
+  }
 }
 
 :lang(ja) body { font-family: "Atkinson Hyperlegible Next", "Noto Sans JP", "Hiragino Sans", sans-serif; }

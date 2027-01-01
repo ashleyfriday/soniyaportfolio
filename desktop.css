@@ -272,6 +272,7 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* An open case study lies over the feed and the comments, which keep their place underneath. The heading and the left column stay in use */
 .viewer { --left: 308px; position: absolute; inset: 77px 0 0 var(--left); z-index: 2; width: calc(100% - var(--left)); height: calc(100% - 77px); border: 0; background: var(--paper); opacity: 0; }
+.is-reading :is(.feed-main, .picked) { visibility: hidden; }
 .pane[aria-busy] { cursor: progress; }
 .kinds { display: flex; gap: 33px; border-bottom: 1px solid var(--c-d1e0c2); }
 .kinds button { position: relative; height: 61px; padding-top: 18px; font-size: 14px; font-weight: 600; }
