@@ -16,6 +16,19 @@
     return el.animate(frames, { duration: long * 1000 });
   };
   const to = (x = 0, y = 0, turn = 0, sx = 1, sy = sx) => ({ transform: `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${sx}, ${sy})` });
+  // The folder's cover, turned about its spine: 0 degrees is shut, 75 is how it is drawn. Shut it runs 46.9 along and 8.5 down, straight out 1.8 and 11.2
+  const swing = (steps) => {
+    const edge = (deg) => [46.9 * cos(deg * PI / 180) + 1.8 * sin(deg * PI / 180), 8.5 * cos(deg * PI / 180) + 11.2 * sin(deg * PI / 180)];
+    const [x0, y0] = edge(75), frames = [];
+    steps.forEach(([t, deg], i) => {
+      const [t0, from] = steps[Math.max(0, i - 1)], n = i ? 8 : 1;
+      for (let k = 1; k <= n; k++) {
+        const u = k / n, [x, y] = edge(from + (deg - from) * (1 - cos(PI * u)) / 2);
+        frames.push([t0 + (t - t0) * u, { transform: `matrix(${x / x0}, ${(y - y0) / x0}, 0, 1, 0, 0)` }, "linear"]);
+      }
+    });
+    return frames;
+  };
   const part = (svg, name) => svg.querySelector(`[data-part="${name}"]`);
 
   /* ---------- The globe's rings go once around it: across the front, then behind ---------- */
@@ -64,13 +77,15 @@
 
   /* ---------- What each icon does ---------- */
   const acts = {
+    // The cover falls nearly shut, then swings open on its spine while the paper comes up
     about: (svg) => [
-      move(part(svg, "Vector 12"), [[0, to()], [0.45, to(0, -10, -3), BACK], [0.85, to(0, -10, -3)], [1.25, to()]]),
-      move(part(svg, "Vector 13"), [[0, to()], [0.4, to(-1.8, 0, 0, 1.28, 1), OUT], [0.85, to(-1.8, 0, 0, 1.28, 1)], [1.2, to()]])
+      move(part(svg, "Vector 12"), [[0, to()], [0.34, to(0, 2)], [0.8, to(0, -10, -2), OUT], [1.15, to(0, -10, -2)], [1.5, to()]]),
+      move(part(svg, "Vector 13"), swing([[0, 75], [0.34, 48], [0.85, 84], [1.15, 84], [1.5, 75]]))
     ],
+    // The envelope stays put: only the card slides up and back down, its @ spinning meanwhile
     email: (svg) => [
-      move(part(svg, "Group 20"), [[0, to()], [0.12, to(0, 1.8)], [0.38, to(0, -11.8, -7), OUT], [0.62, to(0, 0, 4), IN], [0.76, to(0, -3.2, -2), OUT], [0.92, to(), IN]]),
-      move(part(svg, "@"), [[0, to()], [0.2, to()], [0.55, to(0, 0, 230, 1.35), OUT], [1.1, to(0, 0, 360), OUT]])
+      move(part(svg, "card"), [[0, to()], [0.55, to(0, -13), OUT], [1, to(0, -13)], [1.5, to()]]),
+      move(part(svg, "@"), [[0, to()], [1.5, to(0, 0, 720)]])
     ],
     projects: (svg) => [orbit(svg)],
     notes: (svg) => [

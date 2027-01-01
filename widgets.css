@@ -97,17 +97,24 @@
 .keys button:hover { filter: brightness(1.2); }
 .keys [aria-pressed="false"] { opacity: .6; }
 
-/* The rainy window. The canvas over the picture holds only what the visitor draws */
-.doodle-glass { position: relative; aspect-ratio: 383 / 254; overflow: hidden; border: .5px solid var(--deep); border-radius: calc(var(--k) * 6); background: linear-gradient(160deg, #ffffff40, color-mix(in srgb, var(--c-6b8c72) 26%, transparent)); }
-.doodle-glass img { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--scene); pointer-events: none; }
-.doodle-glass canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: .75; cursor: crosshair; touch-action: none; }
-/* Opened up in the middle of the screen */
-.doodle-stage { --k: 1px; width: min(1100px, 100vw - 32px, (100dvh - 110px) * 1.508); max-width: none; max-height: none; margin: auto; padding: 0 14px 14px; overflow: visible; border: 1px solid var(--deep); border-radius: 10px; background: linear-gradient(var(--c-bacba480), var(--c-bacba480)), var(--c-6b8c72); box-shadow: 0 24px 70px #000a; color: #fff; text-shadow: var(--etched); transform-origin: 0 0; }
-.doodle-stage::backdrop { background: color-mix(in srgb, var(--deep) 70%, transparent); transition: opacity .24s; }
-.doodle-stage.is-leaving::backdrop { opacity: 0; }
-.doodle-stage .mini-head { align-items: center; height: 56px; margin: 0; }
-.doodle-stage .mini-head button { width: 48px; height: 36px; }
-.doodle-stage :focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
+/* The rainy window: fog that blurs whatever lies behind, and a canvas for the water. Drawn lines are holes in the fog */
+.doodle-glass { position: relative; aspect-ratio: 383 / 254; overflow: hidden; border: .5px solid var(--deep); border-radius: calc(var(--k) * 6); box-shadow: inset 0 0 calc(var(--k) * 14) #14203459; }
+.fog { position: absolute; inset: 0; background: linear-gradient(165deg, #ffffff59, #ffffff1f 60%, #ffffff40), var(--c-bacba480); -webkit-backdrop-filter: blur(7px) saturate(.9); backdrop-filter: blur(7px) saturate(.9); -webkit-mask: 0 0 / 100% 100% no-repeat; mask: 0 0 / 100% 100% no-repeat; }
+.doodle-glass canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: var(--scene); cursor: crosshair; touch-action: none; }
+/* Made bigger: the same widget over all the others, as large as fits. On phones the glass takes the whole height */
+.widget-doodle.is-big { --k: 1.15px; --side: calc(var(--k) * 24 + 2px); --top: calc(var(--k) * 62 + 2px); --room-h: calc(100dvh - var(--bar-h)); position: fixed; inset: 0 0 var(--bar-h); z-index: 1; margin: auto; width: min(1180px, 100vw - 48px, (var(--room-h) - 48px - var(--top)) * 1.508 + var(--side)); height: auto; aspect-ratio: auto; max-height: max-content; }
+.is-big .doodle-glass { margin-bottom: calc(var(--k) * 12); }
+.widget-doodle.is-big::before { padding-bottom: calc(var(--k) * 12); }
+.is-big .fog { -webkit-backdrop-filter: blur(12px) saturate(.9); backdrop-filter: blur(12px) saturate(.9); }
+body:has(.is-big) .is-front:not(.is-big) { z-index: auto; }
+.case .window { z-index: 2; }
+.case .widget-doodle.is-big { z-index: 3; }
+.widget-hold { visibility: hidden; }
+@media (max-width: 720px) {
+  .widget-doodle.is-big { width: calc(100vw - 16px); height: calc(var(--room-h) - 16px); max-height: none; }
+  .is-big .doodle-glass { aspect-ratio: auto; height: calc(var(--room-h) - 16px - var(--top)); margin-bottom: 0; }
+  body:has(.is-big) .dots { visibility: hidden; }
+}
 
 /* Puzzle */
 .widget-puzzle { padding: 0 calc(var(--k) * 10) calc(var(--k) * 10); }
@@ -170,5 +177,7 @@
 .is-front { z-index: 1; }
 .icons li.is-lifted, .widget.is-lifted { scale: 1.04; opacity: .94; cursor: grabbing; filter: drop-shadow(0 10px 14px #0009); }
 .is-lifted * { cursor: grabbing !important; }
+/* See-through or filtered as a whole, its fog would stop blurring what lies behind */
+.widget-doodle.is-lifted { opacity: 1; filter: none; }
 .menu-foot button:not(.orb) { width: auto; min-height: 32px; margin-inline: auto; padding: 0 8px; font-size: 13px; }
 .menu-foot button.orb { display: block; width: 21.15px; height: 21.15px; padding: 0; border-radius: 50%; }

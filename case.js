@@ -119,8 +119,8 @@
     const widgets = home.querySelector(".widgets");
     widgets.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `${HOME}#${b.dataset.open}`; }));
     desktop.prepend(widgets);
-    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=16" }));
-    ["widgets.js?v=14", "arrange.js?v=9"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=17" }));
+    ["widgets.js?v=15", "arrange.js?v=10"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
   }).catch(() => {});
 
   // Two pop-ups: the start menu and the language list

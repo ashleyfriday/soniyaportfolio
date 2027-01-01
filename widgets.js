@@ -224,7 +224,7 @@
     el.innerHTML = `
       <div class="doodle">
         <div class="mini-head"><span>Try doodling</span><button type="button" class="doodle-again" aria-label="Wipe the glass clean" title="Wipe the glass clean">${picture("widget-again")}</button><button type="button" class="mini-max doodle-size"></button><button type="button" class="mini-close" data-close aria-label="Close the glass" title="Close">${picture("widget-close")}</button></div>
-        <div class="doodle-glass"><img src="images/desktop/droplets.svg" alt="" draggable="false"><canvas role="img" aria-label="Foggy glass with a bunny drawn on it. Press and drag to draw on it too"></canvas></div>
+        <div class="doodle-glass"><div class="fog"></div><canvas role="img" aria-label="Foggy glass with a bunny drawn on it. Press and drag to draw on it too"></canvas></div>
       </div>`;
     const canvas = $("canvas", el), pen = canvas.getContext("2d"), again = $(".doodle-again", el), size = $(".doodle-size", el);
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -238,39 +238,225 @@
       store.set("doodle-2", JSON.stringify(lines));
     };
 
-    const clear = () => pen.clearRect(0, 0, canvas.width, canvas.height);
-    // Wipes from point i - 1 to point i: a soft edge, then the clear middle
+    /* The water. Everything is measured in widths of the glass. What a finger or a falling drop has wiped is kept on sheets of its own,
+       from which both the picture and the holes in the fog are made */
+    const sheet = () => document.createElement("canvas").getContext("2d");
+    const ink = sheet(), rim = sheet(), mist = sheet(), fogMap = sheet(), scene = sheet(), fog = $(".fog", el);
+    const any = (from, to) => from + Math.random() * (to - from);
+    const TALL = 254 / 383;
+    let extra = 0; // how much more glass there is above the drawing, and below it, when the glass is taller than usual
+    let drops = [], runner = null, trails = [], queued = false, lastFog = 0, fogTimer = 0, mask = "";
+
+    // A drop is never quite round: how far each of its eight sides is from the middle
+    const drop = (r, x = any(0.01, 0.99), y = any(0.01 - extra, TALL + extra - 0.01)) => ({ x, y, r, sides: Array.from({ length: 8 }, () => any(0.74, 1.1)) });
+    const clearOf = (d) => drops.every((o) => Math.hypot(o.x - d.x, o.y - d.y) > (o.r + d.r) * 1.25) && !lines.some((l) => near(l, d.x, d.y, l.w / 2 + d.r));
+    const near = ({ p }, x, y, within) => { for (let i = 0; i < p.length; i += 2) if (Math.hypot(p[i] - x, p[i + 1] - y) < within) return true; return false; };
+    const settle = (count, small, large) => { for (let i = 0; i < count; i++) { const d = drop(any(small, large)); if (clearOf(d)) drops.push(d); } };
+
+    const outline = (c, { sides }, R) => {
+      const at = (i) => { const a = i * Math.PI / 4, k = sides[(i + 8) % 8] * R; return [Math.cos(a) * k, Math.sin(a) * k * 1.08]; };
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const [x, y] = at(i), [nx, ny] = at(i + 1);
+        if (!i) { const [px, py] = at(-1); c.moveTo((px + x) / 2, (py + y) / 2); }
+        c.quadraticCurveTo(x, y, (x + nx) / 2, (y + ny) / 2);
+      }
+      c.closePath();
+    };
+    // Like a small lens: the scene upside down inside, dark around the rim, light gathered at the foot and one bright glint
+    const bead = (d) => {
+      const R = d.r * canvas.width;
+      pen.save();
+      pen.translate(d.x * canvas.width, (d.y + extra) * canvas.width);
+      pen.scale(1, d.long || 1);
+      pen.save();
+      pen.translate(0, R * 0.16);
+      outline(pen, d, R * 1.07);
+      pen.fillStyle = "rgb(12 22 40 / .2)";
+      pen.fill();
+      pen.restore();
+      outline(pen, d, R);
+      pen.clip();
+      pen.fillStyle = "#aebccf";
+      pen.fillRect(-R * 1.2, -R * 1.3, R * 2.4, R * 2.6);
+      pen.globalAlpha = 0.72;
+      if (scene.canvas.ready) pen.drawImage(scene.canvas, -R * 1.9, -R * 1.25, R * 3.8, R * 2.5);
+      pen.globalAlpha = 1;
+      const edge = pen.createRadialGradient(0, R * 0.12, R * 0.4, 0, 0, R * 1.12);
+      edge.addColorStop(0, "rgb(12 22 40 / 0)");
+      edge.addColorStop(0.72, "rgb(20 32 54 / .1)");
+      edge.addColorStop(1, "rgb(20 32 54 / .58)");
+      pen.fillStyle = edge;
+      pen.fillRect(-R * 1.2, -R * 1.3, R * 2.4, R * 2.6);
+      const foot = pen.createRadialGradient(0, R * 0.62, 0, 0, R * 0.62, R * 0.62);
+      foot.addColorStop(0, "rgb(255 255 255 / .75)");
+      foot.addColorStop(1, "rgb(255 255 255 / 0)");
+      pen.fillStyle = foot;
+      pen.fillRect(-R * 1.2, -R * 1.3, R * 2.4, R * 2.6);
+      pen.restore();
+      pen.fillStyle = "rgb(255 255 255 / .92)";
+      pen.beginPath();
+      pen.ellipse((d.x - d.r * 0.34) * canvas.width, (d.y + extra - d.r * 0.42) * canvas.width, R * 0.2, R * 0.13, -0.6, 0, 7);
+      pen.fill();
+    };
+
+    const stroke = (c, p, from, to, wide, colour) => {
+      const size = c.canvas.width;
+      c.lineCap = c.lineJoin = "round";
+      c.strokeStyle = colour;
+      c.lineWidth = wide * size;
+      c.beginPath();
+      c.moveTo(p[from * 2] * size, (p[from * 2 + 1] + extra) * size);
+      for (let i = from; i <= to; i++) c.lineTo(p[i * 2] * size + 0.01, (p[i * 2 + 1] + extra) * size);
+      c.stroke();
+    };
+    const trailLeft = (t, now) => (t.done ? Math.max(0, 1 - (now - t.done) / 14000) : 1);
+    const draw = () => {
+      queued = false;
+      const now = performance.now(), w = canvas.width, h = canvas.height, lip = Math.max(1, w * 0.0018);
+      if (!w) return;
+      pen.clearRect(0, 0, w, h);
+      // Water pushed aside by the finger: a light lip below each line and a dark one above
+      pen.globalAlpha = 0.5; pen.drawImage(rim.canvas, 0, lip);
+      pen.globalAlpha = 0.28; pen.drawImage(ink.canvas, 0, -lip);
+      pen.globalAlpha = 1; pen.drawImage(mist.canvas, 0, 0);
+      pen.globalCompositeOperation = "destination-out";
+      pen.drawImage(ink.canvas, 0, 0);
+      trails.forEach((t) => stroke(pen, t.p, 0, t.p.length / 2 - 1, t.w, `rgb(0 0 0 / ${trailLeft(t, now)})`));
+      pen.globalCompositeOperation = "source-over";
+      pen.globalAlpha = 0.42; pen.drawImage(ink.canvas, 0, 0);
+      pen.globalAlpha = 1;
+      trails.forEach((t) => stroke(pen, t.p, 0, t.p.length / 2 - 1, t.w, `rgb(31 45 66 / ${0.16 * trailLeft(t, now)})`));
+      drops.forEach(bead);
+      if (runner) bead(runner);
+      const wait = 50 - (now - lastFog);
+      if (!fogTimer) fogTimer = setTimeout(cutFog, Math.max(0, wait));
+    };
+    const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    // The fog is a real blur of what lies behind, so its holes have to be handed to the style sheet as a picture.
+    // The new picture joins the old one first, so the fog never blinks while it loads
+    const cutFog = () => {
+      fogTimer = 0;
+      const now = lastFog = performance.now(), c = fogMap.canvas;
+      fogMap.globalCompositeOperation = "source-over";
+      fogMap.clearRect(0, 0, c.width, c.height);
+      fogMap.fillRect(0, 0, c.width, c.height);
+      fogMap.globalCompositeOperation = "destination-out";
+      fogMap.drawImage(ink.canvas, 0, 0, c.width, c.height);
+      trails.forEach((t) => stroke(fogMap, t.p, 0, t.p.length / 2 - 1, t.w, `rgb(0 0 0 / ${0.9 * trailLeft(t, now)})`));
+      const next = `url(${c.toDataURL()})`;
+      if (next === mask) return;
+      const set = (v) => { fog.style.webkitMaskImage = v; fog.style.maskImage = v; };
+      set(mask ? `${next}, ${mask}` : next);
+      mask = next;
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (mask === next) set(next); }));
+    };
+
+    const clear = () => {
+      [ink, rim].forEach((c) => c.clearRect(0, 0, c.canvas.width, c.canvas.height));
+      redraw();
+    };
+    // Wipes from point i - 1 to point i, and takes the drops there along
     const wipe = ({ w, p }, i) => {
-      const size = canvas.width, x = p[i * 2] * size, y = p[i * 2 + 1] * size;
-      pen.lineCap = pen.lineJoin = "round";
-      for (const [wide, much] of [[1.35, 0.3], [1, 0.95]]) {
-        pen.strokeStyle = `rgb(31 45 66 / ${much})`;
-        pen.lineWidth = w * wide * size;
-        pen.beginPath();
-        pen.moveTo(i ? p[i * 2 - 2] * size : x, i ? p[i * 2 - 1] * size : y);
-        pen.lineTo(x + (i ? 0 : 0.01), y);
-        pen.stroke();
+      const from = Math.max(0, i - 1), x = p[i * 2], y = p[i * 2 + 1];
+      stroke(ink, p, from, i, w, "#1f2d42");
+      stroke(rim, p, from, i, w, "#fff");
+      drops = drops.filter((d) => Math.hypot(d.x - x, d.y - y) > w / 2 + d.r * 0.6);
+      redraw();
+    };
+    // Water gathers in small beads along the lower edge of a line
+    const gather = (l) => {
+      for (let i = 0; i < l.p.length; i += 2) {
+        if (Math.random() > 0.16) continue;
+        const d = drop(any(0.0018, 0.0042), l.p[i] + any(-0.004, 0.004), l.p[i + 1] + l.w / 2 + any(0, 0.003));
+        if (d.y < TALL + extra && !lines.some((o) => near(o, d.x, d.y, o.w / 2 - 0.002))) drops.push(d);
       }
     };
     const paint = () => { clear(); lines.forEach((l) => { for (let i = 0; i < l.p.length / 2; i++) wipe(l, i); }); };
+    // The finest drops, too small to see one by one
+    const breathe = () => {
+      const c = mist.canvas, size = c.width;
+      for (let i = 0; i < 1700; i++) {
+        const x = any(0, size), y = any(0, c.height), r = (0.0006 + 0.0024 * Math.pow(Math.random(), 3)) * size;
+        mist.fillStyle = `rgb(24 38 62 / ${any(0.1, 0.3)})`;
+        mist.beginPath(); mist.arc(x, y, r, 0, 7); mist.fill();
+        mist.fillStyle = `rgb(255 255 255 / ${any(0.3, 0.7)})`;
+        mist.beginPath(); mist.arc(x, y + r * 0.35, r * 0.6, 0, 7); mist.fill();
+      }
+    };
+
+    /* Now and then one drop grows too heavy and runs down, in starts and stops. It takes smaller ones along, and the fog slowly closes behind it */
+    let seen = false, before = 0;
+    const fallNext = (wait = any(5000, 9000)) => setTimeout(() => {
+      if (still.matches || !seen || document.hidden || line) return fallNext();
+      const at = drops.reduce((best, d, i) => (d.y < TALL * 0.55 && (best < 0 || d.r > drops[best].r) ? i : best), -1);
+      runner = at < 0 ? drop(0.014, any(0.05, 0.95), -extra) : drops.splice(at, 1)[0];
+      Object.assign(runner, { r: Math.max(runner.r, 0.0125), speed: 0, rest: 0, long: 1.1 });
+      runner.trail = { w: runner.r * 0.95, p: [runner.x, runner.y] };
+      trails.push(runner.trail);
+      before = performance.now();
+      requestAnimationFrame(run);
+    }, wait);
+    const run = (now) => {
+      const d = runner, step = Math.min(0.05, Math.max(0, (now - before) / 1000));
+      before = now;
+      if (d.rest > 0) { d.rest -= step; d.speed = 0; }
+      else {
+        d.speed = Math.min(0.34, d.speed + step * 0.5);
+        d.y += d.speed * step;
+        d.lean = (d.lean || 0) * 0.94 + any(-0.05, 0.05);
+        d.x += d.lean * d.speed * step;
+        d.r -= step * 0.0011;
+        if (Math.random() < step * 1.1) d.rest = any(0.15, 0.7);
+        if (Math.random() < step * 2.4) drops.push(drop(any(0.0018, 0.0034), d.x + any(-0.002, 0.002), d.y - d.r * 2.2));
+        d.trail.p.push(d.x, d.y);
+      }
+      d.long = 1.08 + d.speed * 1.1;
+      drops = drops.filter((o) => {
+        if (o.y < d.y - d.r || Math.hypot(o.x - d.x, o.y - d.y) > o.r + d.r) return true;
+        d.r = Math.min(0.019, Math.hypot(d.r, o.r * 0.6));
+        return false;
+      });
+      if (d.y - d.r * 2 < TALL + extra && d.r > 0.006) requestAnimationFrame(run);
+      else {
+        if (d.y < TALL + extra) drops.push({ ...d, long: 1 });
+        d.trail.done = now;
+        runner = null;
+        settle(4, 0.004, 0.009); settle(1, 0.012, 0.016);
+        mend();
+        fallNext();
+      }
+      redraw();
+    };
+    const mend = () => {
+      const now = performance.now();
+      trails = trails.filter((t) => trailLeft(t, now) > 0);
+      redraw();
+      if (trails.some((t) => t.done) && !runner) setTimeout(mend, 500);
+    };
     const fit = () => {
       const sharp = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * sharp), h = Math.round(canvas.clientHeight * sharp);
       if (!w || !h || (w === canvas.width && h === canvas.height)) return;
-      canvas.width = w;
-      canvas.height = h;
+      [canvas, ink.canvas, rim.canvas, mist.canvas].forEach((c) => { c.width = w; c.height = h; });
+      fogMap.canvas.width = Math.min(w, 560);
+      fogMap.canvas.height = Math.round(fogMap.canvas.width * h / w);
+      extra = Math.max(0, (h / w - TALL) / 2);
+      breathe();
       paint();
+      // The first time there is more glass, it has drops of its own
+      if (extra > 0.05 && !drops.some((d) => d.y < 0)) { settle(Math.round(130 * extra), 0.0024, 0.0075); settle(Math.round(16 * extra), 0.0115, 0.0175); }
     };
 
     const add = (e) => {
       const r = canvas.getBoundingClientRect(), p = line.p, n = p.length;
-      const x = +((e.clientX - r.left) / r.width).toFixed(4), y = +((e.clientY - r.top) / r.width).toFixed(4);
+      const x = +((e.clientX - r.left) / r.width).toFixed(4), y = +((e.clientY - r.top) / r.width - extra).toFixed(4);
       if (n && Math.hypot(x - p[n - 2], y - p[n - 1]) < 0.004) return;
       p.push(x, y);
       wipe(line, n / 2);
     };
     // Now and then the wiped water gathers at the lowest point and runs down the glass
     const drip = (from) => {
-      const p = from.p, tall = canvas.height / canvas.width;
+      const p = from.p, tall = TALL + extra;
       if (p.length < 16 || Math.random() < 0.85) return;
       let low = 0;
       for (let i = 0; i < p.length; i += 2) if (p[i + 1] > p[low + 1]) low = i;
@@ -307,65 +493,64 @@
       const done = line;
       line = null;
       drip(done);
+      gather(done);
       save();
     };
     ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => canvas.addEventListener(type, lift));
-    again.addEventListener("click", () => { round++; lines = []; line = null; save(); clear(); });
+    again.addEventListener("click", () => { round++; lines = []; line = null; save(); clear(); settle(12, 0.003, 0.009); });
 
-    /* Opened up, the very same glass moves into the middle of the screen, and back again when it is made small. So the drawing always comes along */
-    const all = $(".doodle", el), stage = document.createElement("dialog");
-    stage.className = "doodle-stage";
-    stage.setAttribute("aria-label", "Try doodling");
-    document.body.append(stage);
-    let moving = false;
-    const show = (big) => {
-      const words = big ? "Make the glass small again" : "Open the glass up bigger";
+    /* Made bigger, the widget itself grows over the other widgets, glass and all, and goes back to its own spot after */
+    const big = () => el.classList.contains("is-big");
+    const hold = document.createElement("div"); // keeps its screen on phones meanwhile
+    hold.className = "widget widget-hold";
+    const show = () => {
+      const words = big() ? "Make the glass small again" : "Make the glass bigger";
       size.setAttribute("aria-label", words);
       size.title = words;
     };
-    // Grows out of the widget, and shrinks back into it
-    const glide = (back) => {
-      if (still.matches) return Promise.resolve();
-      const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
-      const small = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, full = { transform: "none" };
-      const ms = 240;
-      stage.animate(back ? [full, small] : [small, full], { duration: ms, easing: "cubic-bezier(.2, .8, .2, 1)", fill: back ? "forwards" : "none" });
-      return new Promise((done) => setTimeout(done, ms));
+    const grow = () => {
+      if (still.matches) return change();
+      const a = el.getBoundingClientRect();
+      change();
+      const b = el.getBoundingClientRect(), now = getComputedStyle(el).transform;
+      const from = `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+      el.animate([{ transformOrigin: "0 0", transform: now === "none" ? from : `${from} ${now}` }, { transformOrigin: "0 0", transform: now }], { duration: 260, easing: "cubic-bezier(.2, .8, .2, 1)" });
     };
-    const enlarge = () => {
-      stage.append(all);
-      stage.showModal();
-      show(true);
+    const change = () => {
+      const on = !big();
+      if (on) el.before(hold);
+      el.classList.toggle("is-big", on);
+      el.style.transform = "";
+      if (!on) { hold.remove(); dispatchEvent(new Event("resize")); } // arrange.js puts it back where it was left
+      show();
       fit();
-      size.focus({ preventScroll: true });
-      glide(false);
     };
-    const shrink = async () => {
-      if (moving) return;
-      moving = true;
-      stage.classList.add("is-leaving");
-      await glide(true);
-      el.append(all);
-      stage.close();
-      stage.classList.remove("is-leaving");
-      stage.getAnimations().forEach((a) => a.cancel());
-      show(false);
-      fit();
-      size.focus({ preventScroll: true });
-      moving = false;
-    };
-    size.addEventListener("click", () => (stage.open ? shrink() : enlarge()));
-    // While the glass is opened up, closing it only makes it small again. Otherwise arrange.js puts the widget away
-    $("[data-close]", el).addEventListener("click", () => { if (stage.open) shrink(); });
+    size.addEventListener("click", grow);
+    // While it is big, closing it only makes it small again. Otherwise arrange.js puts the widget away
+    $("[data-close]", el).addEventListener("click", (e) => { if (big()) { e.stopPropagation(); grow(); size.focus({ preventScroll: true }); } });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && big() && !e.defaultPrevented && !document.querySelector(".start-menu:not([hidden])")) grow(); });
     const reminder = document.querySelector("[data-doodle]");
-    if (reminder) reminder.addEventListener("click", enlarge);
-    stage.addEventListener("cancel", (e) => { e.preventDefault(); shrink(); });
-    // A press outside the glass makes it small too
-    stage.addEventListener("pointerdown", (e) => { if (e.target === stage) shrink(); });
+    if (reminder) reminder.addEventListener("click", () => { el.hidden = false; if (!big()) grow(); size.focus({ preventScroll: true }); });
 
-    show(false);
+    show();
     new ResizeObserver(fit).observe(canvas);
+    settle(10, 0.0115, 0.0175);
+    settle(90, 0.0024, 0.0075);
     fit();
+    lines.forEach(gather);
+    // What the drops show: the picture behind the desktop, upside down and very small
+    const view = new Image();
+    view.onload = () => {
+      const c = scene.canvas;
+      c.width = 96; c.height = 64;
+      scene.scale(1, -1);
+      scene.drawImage(view, 0, -64, 96, 64);
+      c.ready = true;
+      redraw();
+    };
+    view.src = "images/desktop/snow-haze.jpg";
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(canvas);
+    fallNext(3000);
   };
 
   /* ---------- Photos: a small slideshow ---------- */

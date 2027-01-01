@@ -14,7 +14,8 @@
   let places = read(), drag = null, swallow = false;
 
   // Saved as a share of the screen, so an arrangement still makes sense in another window size
-  const put = (el, x, y) => { el.style.transform = x || y ? `translate(${x}px, ${y}px)` : ""; el._at = [x, y]; };
+  const put = (el, x, y) => { if (!el.matches(".is-big")) el.style.transform = x || y ? `translate(${x}px, ${y}px)` : ""; el._at = [x, y]; };
+  const front = (el) => { items.forEach((i) => i.classList.toggle("is-front", i === el)); };
   const clamp = (el, x, y) => {
     const [ox, oy] = el._at, r = el.getBoundingClientRect(), bottom = document.querySelector(".taskbar").getBoundingClientRect().top;
     const left = r.left - ox, topEdge = r.top - oy;
@@ -68,7 +69,7 @@
     items.forEach((el) => {
       put(el, 0, 0);
       const p = places[nameOf(el)];
-      if (p) put(el, ...clamp(el, p[0] * innerWidth, p[1] * innerHeight));
+      if (p && !el.matches(".is-big")) put(el, ...clamp(el, p[0] * innerWidth, p[1] * innerHeight));
     });
     offerTidy();
   };
@@ -88,7 +89,7 @@
     el._at = [0, 0];
     el.addEventListener("pointerdown", (e) => {
       // Sliders, the foggy glass and text being edited already use a press and drag of their own
-      if (small.matches || e.button || !e.isPrimary || e.target.closest("input, canvas") || e.target === document.activeElement && e.target.matches("textarea")) return;
+      if (small.matches || el.matches(".is-big") || e.button || !e.isPrimary || e.target.closest("input, canvas") || e.target === document.activeElement && e.target.matches("textarea")) return;
       drop(false);
       drag = { el, id: e.pointerId, x: e.clientX, y: e.clientY, from: [...el._at], lifted: false };
     });
@@ -121,7 +122,7 @@
   desktop.addEventListener("keydown", (e) => {
     const by = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
     const el = e.target.closest(".icons li, .widget");
-    if (!by || !el || small.matches || !e.shiftKey || !e.altKey) return;
+    if (!by || !el || small.matches || el.matches(".is-big") || !e.shiftKey || !e.altKey) return;
     e.preventDefault();
     e.stopPropagation();
     front(el);

@@ -57,6 +57,9 @@ ul { padding: 0; list-style: none; }
 .icon-art :is(img, svg) { display: block; overflow: visible; width: calc(var(--u) * var(--w)); height: auto; }
 /* Parts turn around their own middle (icons.js) */
 .icon-art svg * { transform-box: fill-box; transform-origin: center; }
+/* The folder's cover turns on its spine, and its outline keeps its width */
+.icon-about [data-part="Vector 13"] { transform-origin: 0 0; }
+.icon-about [data-part="Vector 13"] > path { vector-effect: non-scaling-stroke; stroke-width: calc(var(--u) * 1.56); }
 .icon-about { --x: -213; --y: -133; --w: 51.56; }
 .icon-email { --x: 18; --y: -205; --w: 68.52; }
 .icon-projects { --x: 191; --y: -45; --w: 88.56; }
@@ -71,7 +74,7 @@ ul { padding: 0; list-style: none; }
 .widget-photos { left: calc(var(--u) * 46); --w: 265; --h: 291; --y: 366; }
 .widget-note { left: calc(var(--u) * 46 + var(--k) * 290); --w: 191.86; --h: 156.63; --y: 67.4; }
 .widget-player { right: calc(var(--u) * 44); --w: 409; --h: 158; --y: 60.5; }
-.widget-doodle { right: calc(var(--u) * 44); --w: 409; --h: 334; --y: 246.5; }
+:is(.widget-doodle, .widget-hold) { right: calc(var(--u) * 44); --w: 409; --h: 334; --y: 246.5; }
 .widget-list { right: calc(var(--u) * 44 + var(--k) * 4.6); --w: 191.86; --h: 156.63; --y: 606.7; }
 
 /* ---------- Taskbar ---------- */
