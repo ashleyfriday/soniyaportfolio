@@ -32,18 +32,22 @@
   desktop.innerHTML = `
     <div class="window">
       <div class="titlebar">
-        <p class="win-name">${img("projects")}${label}</p>
+        <span class="win-name"></span>
         <button type="button" data-go="./" aria-label="Minimise, back to the desktop"></button>
         <button type="button" data-max aria-label="Maximise" aria-pressed="false"></button>
         <button type="button" data-go="${list}" class="is-close" aria-label="Close, back to all projects"></button>
       </div>
-      <div class="bar"></div>
+      <div class="path-bar" lang="en">
+        <a href="${list}" aria-label="Back to all projects"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.500M9.500 4.500 4 10l5.500 5.500"/></svg></a>
+        <button type="button" aria-label="Forward" disabled><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.500M10.500 4.500 16 10l-5.500 5.500"/></svg></button>
+        <p class="path is-address"><span>https://soniya.exp/projects/${location.pathname.split("/").pop().split(".")[0]}</span><svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M22.7761 17.1667L25.5738 17.1919C26.5334 17.2005 26.9311 18.4245 26.1599 18.9955L23.9113 20.6603C23.5684 20.9142 23.4243 21.3576 23.5525 21.7645L24.3931 24.4331C24.6814 25.3483 23.6402 26.1048 22.8588 25.5478L20.5806 23.9237C20.2332 23.6761 19.767 23.6761 19.4196 23.9237L17.1414 25.5478C16.3601 26.1048 15.3189 25.3483 15.6072 24.4331L16.4477 21.7645C16.5759 21.3576 16.4318 20.9142 16.089 20.6603L13.8404 18.9955C13.0692 18.4245 13.4669 17.2005 14.4264 17.1919L17.2242 17.1667C17.6507 17.1628 18.0279 16.8888 18.1634 16.4843L19.0519 13.8313C19.3566 12.9213 20.6436 12.9213 20.9484 13.8313L21.8369 16.4843C21.9723 16.8888 22.3495 17.1628 22.7761 17.1667Z"/></svg></p>
+      </div>
       <div class="pane"><div class="scroll" tabindex="-1"></div></div>
     </div>`;
   page.before(desktop);
-  document.head.append(Object.assign(document.createElement("script"), { src: "aquarium.js?v=3" }));
+  document.body.prepend(Object.assign(document.createElement("div"), { className: "backdrop", ariaHidden: "true" }));
   const $ = (s, el = document) => el.querySelector(s);
-  $(".bar", desktop).append(back || Object.assign(document.createElement("a"), { className: "back", href: list, textContent: "← Projects", lang: "en" }));
+  if (back) back.remove();
   $(".scroll", desktop).append(page);
 
   desktop.insertAdjacentHTML("afterend", `
@@ -77,14 +81,14 @@
   maxButton.addEventListener("click", () => maxButton.setAttribute("aria-pressed", win.classList.toggle("is-max")));
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { location.href = b.dataset.go; }));
 
-  // The same icons and widgets behind the window as on the home page
+  // The same widgets behind the window as on the home page
   fetch("./").then((r) => r.text()).then((html) => {
     const home = new DOMParser().parseFromString(html, "text/html");
-    const parts = [".icons", ".widgets"].map((s) => home.querySelector(s)).filter(Boolean);
-    parts.forEach((el) => el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; })));
-    desktop.prepend(...parts);
-    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=11" }));
-    ["widgets.js?v=11", "arrange.js?v=4", "icons.js?v=2"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
+    const widgets = home.querySelector(".widgets");
+    widgets.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { location.href = `./#${b.dataset.open}`; }));
+    desktop.prepend(widgets);
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "widgets.css?v=14" }));
+    ["widgets.js?v=12", "arrange.js?v=9"].forEach((src) => document.body.append(Object.assign(document.createElement("script"), { src, async: false })));
   }).catch(() => {});
 
   // Two pop-ups: the start menu and the language list

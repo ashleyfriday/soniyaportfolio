@@ -1,68 +1,76 @@
 /*
-  HOME SCREEN: drag any icon or widget to move it. Where things were put is remembered on this device.
+  HOME SCREEN: drag any icon or widget to move it. Where things were put is remembered on this device. A widget that is closed is back on the next visit.
   From the keyboard: focus something, then Shift + Alt + an arrow key. "Tidy up" in the start menu puts everything back.
+  Phones have a fixed arrangement instead: screens side by side, the player and the icons, the calendar and Bruno's note, then one for each other widget, with dots below to show which is on.
 */
 (function () {
   const SLIP = 5; // how far a press may wander and still count as a click
-  const desktop = document.querySelector(".desktop"), shelf = desktop.querySelector(".widgets");
+  const desktop = document.querySelector(".desktop");
   const small = matchMedia("(max-width: 720px)");
   const items = [...desktop.querySelectorAll(".icons li, .widget")];
   const nameOf = (el) => el.className.match(/(?:icon|widget)-\w+/)[0];
-  // Phones have their own arrangement, so they keep their own places
-  const key = () => (small.matches ? "places-phone" : "places");
-  const read = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
+  const KEY = "places-2"; // 2: the arrangement of Figma frame 260:7277
+  const read = () => { try { return small.matches ? {} : JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   let places = read(), drag = null, swallow = false;
 
   // Saved as a share of the screen, so an arrangement still makes sense in another window size
   const put = (el, x, y) => { el.style.transform = x || y ? `translate(${x}px, ${y}px)` : ""; el._at = [x, y]; };
-  // The player moves the photo viewer aside for its screen (widgets.js). Picking it up makes that its own place
-  const settle = (el, keep) => {
-    const [x, y] = el._shift || [0, 0];
-    if (!x && !y) return;
-    el._shift = [0, 0];
-    el.classList.remove("is-shifting");
-    el.style.translate = "";
-    if (keep) put(el, el._at[0] + x, el._at[1] + y);
-  };
-  const area = (el) => {
-    const d = desktop.getBoundingClientRect(), bar = document.querySelector(".taskbar").getBoundingClientRect().top;
-    if (!(small.matches && shelf.contains(el))) return { left: 0, top: 0, right: innerWidth, bottom: bar };
-    // On a phone the widgets live in a scrolling column
-    const s = shelf.getBoundingClientRect(), top = s.top - shelf.scrollTop;
-    return { left: d.left, top, right: d.right, bottom: top + shelf.scrollHeight };
-  };
   const clamp = (el, x, y) => {
-    const [ox, oy] = el._at, r = el.getBoundingClientRect(), a = area(el);
+    const [ox, oy] = el._at, r = el.getBoundingClientRect(), bottom = document.querySelector(".taskbar").getBoundingClientRect().top;
     const left = r.left - ox, topEdge = r.top - oy;
-    return [Math.max(a.left - left, Math.min(a.right - left - r.width, x)), Math.max(a.top - topEdge, Math.min(a.bottom - topEdge - r.height, y))];
+    return [Math.max(-left, Math.min(innerWidth - left - r.width, x)), Math.max(-topEdge, Math.min(bottom - topEdge - r.height, y))];
   };
   const save = (el) => {
     const [x, y] = el._at;
     if (x || y) places[nameOf(el)] = [x / innerWidth, y / innerHeight]; else delete places[nameOf(el)];
-    try { localStorage.setItem(key(), JSON.stringify(places)); } catch {}
-    tidy.hidden = !Object.keys(places).length;
+    try { localStorage.setItem(KEY, JSON.stringify(places)); } catch {}
+    offerTidy();
   };
-  const front = (el) => { items.forEach((i) => i.classList.toggle("is-front", i === el)); };
+  const offerTidy = () => { tidy.hidden = !Object.keys(places).length && !items.some((el) => el.hidden); countPages(); };
+
+  const dots = Object.assign(document.createElement("div"), { className: "dots", role: "group", ariaLabel: "Screens" });
+  document.body.append(dots);
+  const markPage = () => {
+    const now = Math.round(desktop.scrollLeft / desktop.clientWidth);
+    [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === now));
+  };
+  const countPages = () => {
+    const pages = 1 + items.filter((el) => el.matches(".widget:not(.widget-note, .widget-player)") && !el.hidden).length;
+    dots.innerHTML = Array.from({ length: pages }, (_, i) => `<button type="button" aria-label="Screen ${i + 1} of ${pages}"></button>`).join("");
+    markPage();
+  };
+  desktop.addEventListener("scroll", markPage, { passive: true });
+  dots.addEventListener("click", (e) => {
+    const to = [...dots.children].indexOf(e.target);
+    if (to >= 0) desktop.scrollTo({ left: to * desktop.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
 
   const tidy = Object.assign(document.createElement("button"), { type: "button", textContent: "Tidy up the desktop", hidden: true });
   document.querySelector(".menu-foot").append(tidy);
   tidy.addEventListener("click", () => {
     places = {};
-    try { localStorage.removeItem(key()); } catch {}
-    items.forEach((el) => put(el, 0, 0));
-    tidy.hidden = true;
+    try { localStorage.removeItem(KEY); } catch {}
+    items.forEach((el) => { el.hidden = false; put(el, 0, 0); });
+    offerTidy();
+    document.querySelector("#start").focus();
+  });
+
+  desktop.addEventListener("click", (e) => {
+    const b = e.target.closest(".widget [data-close]");
+    if (!b) return;
+    b.closest(".widget").hidden = true;
+    offerTidy();
     document.querySelector("#start").focus();
   });
 
   const arrange = () => {
     places = read();
     items.forEach((el) => {
-      settle(el, false);
       put(el, 0, 0);
       const p = places[nameOf(el)];
       if (p) put(el, ...clamp(el, p[0] * innerWidth, p[1] * innerHeight));
     });
-    tidy.hidden = !Object.keys(places).length;
+    offerTidy();
   };
 
   const drop = (keep) => {
@@ -80,7 +88,7 @@
     el._at = [0, 0];
     el.addEventListener("pointerdown", (e) => {
       // Sliders, the foggy glass and text being edited already use a press and drag of their own
-      if (e.button || !e.isPrimary || e.target.closest("input, canvas") || e.target === document.activeElement && e.target.matches("textarea")) return;
+      if (small.matches || e.button || !e.isPrimary || e.target.closest("input, canvas") || e.target === document.activeElement && e.target.matches("textarea")) return;
       drop(false);
       drag = { el, id: e.pointerId, x: e.clientX, y: e.clientY, from: [...el._at], lifted: false };
     });
@@ -88,7 +96,6 @@
   const lift = () => {
     const { el, id } = drag;
     drag.lifted = true;
-    settle(el, true);
     drag.from = [...el._at];
     if (el.contains(document.activeElement)) document.activeElement.blur();
     getSelection().removeAllRanges();
@@ -114,11 +121,10 @@
   desktop.addEventListener("keydown", (e) => {
     const by = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
     const el = e.target.closest(".icons li, .widget");
-    if (!by || !el || !e.shiftKey || !e.altKey) return;
+    if (!by || !el || small.matches || !e.shiftKey || !e.altKey) return;
     e.preventDefault();
     e.stopPropagation();
     front(el);
-    settle(el, true);
     put(el, ...clamp(el, el._at[0] + by[0], el._at[1] + by[1]));
     save(el);
   }, true);

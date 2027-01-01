@@ -1,7 +1,8 @@
 /* The site's blues, from the Figma section 255:27090, and the same colours in green and pink, matched for brightness so text stays as easy to read.
-   Each name is the green it had first. --tint recolours pictures (icons, taskbar, notes), which are drawn in blue; --water and --glow are the two ends of the scene behind everything (aquarium.js); write them as six digits. */
+   Each name is the green it had first. --tint recolours pictures (icons, taskbar, notes), which are drawn in blue; --scene does the same, more softly, for the photo behind everything, the rainy window and the notes; --water and --glow are the two ends of the ASCII scene (aquarium.js, not on the page for now); write them as six digits. */
 :root {
   --tint: none;
+  --scene: none;
   --water: #1a2f5e;
   --glow: #a9c4ee;
   --c-0c1b17: #0c131b;
@@ -54,6 +55,7 @@
 }
 [data-theme="green"] {
   --tint: brightness(1) sepia(1) hue-rotate(40deg) saturate(1.4) brightness(1.05);
+  --scene: sepia(1) hue-rotate(40deg) saturate(.55) brightness(.97);
   --water: #1d3a22;
   --glow: #c3dc9c;
   --c-0c1b17: #0c1b17;
@@ -106,6 +108,7 @@
 }
 [data-theme="pink"] {
   --tint: sepia(1) hue-rotate(285deg) saturate(1.45);
+  --scene: sepia(1) hue-rotate(285deg) saturate(.7);
   --water: #4a1b39;
   --glow: #efb4d2;
   --c-0c1b17: #2a1018;

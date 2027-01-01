@@ -1,4 +1,4 @@
-/* Home page: a desktop with a start menu, a taskbar and windows. The look is from the Figma section 255:27090, the arrangement from 247:7265.
+/* Home page: a desktop with a start menu, a taskbar and windows. The look is from the Figma section 255:27090, the arrangement from 260:7277.
    The projects feed (feed.js) is styled near the end. */
 :root {
   --ink: var(--c-2b4b24);
@@ -29,8 +29,11 @@ body {
   color: var(--ink);
   font: 400 1rem/1.3 "Atkinson Hyperlegible Next", system-ui, sans-serif; letter-spacing: -.03em;
 }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--water); }
-/* The background itself is drawn by aquarium.js */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--c-b3c09b); }
+/* The snowy road, in the same layers as the Figma frame: the photo, a blurred blue copy to light it, then a grey with grain */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; isolation: isolate; background: url(images/desktop/snow.jpg) center / cover; filter: var(--scene); }
+.backdrop::before { content: ""; position: absolute; inset: -14px; background: url(images/desktop/snow-haze.jpg) center / cover; opacity: .71; filter: blur(6.2px); mix-blend-mode: screen; }
+.backdrop::after { content: ""; position: absolute; inset: 0; opacity: .34; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 .6'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") #b1b3b4; }
 .aquarium { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; }
 [hidden] { display: none !important; }
 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -61,24 +64,15 @@ ul { padding: 0; list-style: none; }
 .icon-extras { --x: -66; --y: 289; --w: 66.29; }
 .icon-resume { --x: -300; --y: 62; --w: 51.5; }
 
-/* The widgets themselves are in widgets.css. --k is their pixel and --g the pixel of the gaps between them:
-   both are 1px at the size of the frame, and the gaps give way first on smaller screens. */
-.widgets {
-  --k: min(1px, 100vw / 1570, (100dvh - var(--bar-h)) / 900);
-  --g: min(1px, max(0px, (100dvh - var(--bar-h) - var(--k) * 790) / 256));
-}
-.widget { position: absolute; top: calc(var(--k) * var(--below) + var(--g) * var(--y)); width: calc(var(--k) * var(--w)); height: calc(var(--k) * var(--h)); overflow: hidden; }
-.widget-calendar { left: calc(var(--u) * 46); --w: 360; --h: 245; --below: 0; --y: 67; }
-.widget-weather { left: calc(var(--u) * 46); --w: 360; --h: 150; --below: 245; --y: 91; }
-.widget-note { left: calc(var(--u) * 46); --w: 216.76; --h: 119.03; --below: 395; --y: 115; }
-.widget-doodle { left: calc(var(--u) * 46); --w: 360; --h: 236; --below: 514.03; --y: 139; }
-.widget-blank { right: calc(var(--u) * 346.23); --w: 145.81; --h: 119.03; --below: 0; --y: 67; }
-.widget-puzzle { right: calc(var(--u) * 46); --w: 232; --h: 254; --below: 0; --y: 67; }
-.widget-player { right: calc(var(--u) * 46); --w: 232; --h: 128; --below: 254; --y: 91; }
-.widget-bruno { right: calc(var(--u) * 46); --w: 232; --h: 236; --below: 382; --y: 115; }
-.widget-note, .widget-blank { isolation: isolate; filter: drop-shadow(1px 2px 4px var(--c-0c1b1766)); }
-.widget-note::before, .widget-blank::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(images/desktop/note.svg) 0 0 / 100% 100%; filter: var(--tint); }
-.widget-blank::before { background-image: url(images/desktop/note-small.svg); }
+/* The widgets themselves are in widgets.css. --k is their pixel: 1px at the size of the frame, smaller on small screens */
+.widgets { --k: min(1px, 100vw / 1300, (100dvh - var(--bar-h)) / 800); }
+.widget { position: absolute; top: calc(var(--k) * var(--y)); width: calc(var(--k) * var(--w)); height: calc(var(--k) * var(--h)); overflow: hidden; }
+.widget-calendar { left: calc(var(--u) * 46); --w: 265; --h: 288; --y: 67; }
+.widget-photos { left: calc(var(--u) * 46); --w: 265; --h: 291; --y: 366; }
+.widget-note { left: calc(var(--u) * 46 + var(--k) * 290); --w: 191.86; --h: 156.63; --y: 67.4; }
+.widget-player { right: calc(var(--u) * 44); --w: 409; --h: 158; --y: 60.5; }
+.widget-doodle { right: calc(var(--u) * 44); --w: 409; --h: 334; --y: 246.5; }
+.widget-list { right: calc(var(--u) * 44 + var(--k) * 4.6); --w: 191.86; --h: 156.63; --y: 606.7; }
 
 /* ---------- Taskbar ---------- */
 .taskbar {
@@ -147,6 +141,7 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 .lang-menu :is(a, button:enabled):hover { background: var(--strip); }
 .lang-menu [aria-current] { font-weight: 700; }
 .lang-menu :focus-visible { outline-color: var(--ink); }
+.dots { display: none; }
 
 /* ---------- Start menu ---------- */
 .start-menu {
@@ -189,12 +184,7 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 .titlebar .is-close { background-color: color-mix(in srgb, var(--deep) 50%, transparent); background-image: url(images/desktop/win-close.svg); }
 .titlebar button:hover { background-color: var(--c-6b8c72); }
 .titlebar .is-close:hover { background-color: var(--deep); }
-/* The bar of buttons over the paper, in Projects and on case study pages. The two read as one sheet */
-.bar { flex: none; height: 41px; border: .5px solid var(--deep); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; background: var(--paper); }
-.bar .back { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin: 4px; padding: 0 12px 0 8px; border-radius: 4px; color: var(--ink); font-size: 14px; font-weight: 500; }
-.bar .back:hover { background: var(--pill); }
 .pane { position: relative; overflow: clip; flex: 1; min-height: 0; display: flex; flex-direction: column; border: .5px solid var(--deep); border-radius: 6px; background: var(--paper); }
-.bar + .pane { border-top: 0; border-radius: 0 0 6px 6px; }
 .scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 32px 30px; }
 .scroll:focus-visible { outline-offset: -2px; }
 .scroll::-webkit-scrollbar { width: 11px; }
@@ -226,10 +216,13 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 
 /* Notes: a folder with a preview, and a page for reading */
 .path-bar { flex: none; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.path-bar button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: .5px solid var(--deep); border-radius: 50%; background: color-mix(in srgb, var(--deep) 50%, transparent); color: #fff; }
-.path-bar button:hover:enabled { background: var(--deep); }
-.path-bar button:disabled { opacity: .4; cursor: default; }
+.path-bar :is(button, a) { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: .5px solid var(--deep); border-radius: 50%; background: color-mix(in srgb, var(--deep) 50%, transparent); color: #fff; }
+.path-bar :is(button, a):hover:enabled { background: var(--deep); }
+.path-bar :is(button, a):disabled { opacity: .4; cursor: default; }
 .path { flex: 1; min-width: 0; margin-left: 4px; padding: 0 20px; overflow: hidden; border: .5px solid var(--deep); border-radius: 6px; background: var(--paper); font-size: 14px; line-height: 39px; text-overflow: ellipsis; white-space: nowrap; }
+.is-address { display: flex; align-items: center; justify-content: space-between; padding-right: 10px; }
+.is-address span { overflow: hidden; text-overflow: ellipsis; }
+.is-address .icon { width: 40px; height: 40px; stroke-width: 1; }
 #notes-window .pane { container: notes / inline-size; }
 .folder { flex: 1; min-height: 0; display: flex; }
 .files { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 18px; overflow-y: auto; }
@@ -259,20 +252,23 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .reader .note-title { font-size: 22px; }
 }
 
-/* ---------- Projects: filters, feed, picked comments ---------- */
+/* ---------- Projects: filters, feed, picked comments. The middle and the address bar are from the Figma frame 260:19991 ---------- */
 #projects-window { width: min(1414px, 100vw - 32px); height: min(928px, 100dvh - var(--bar-h) - 32px); }
+#projects-window, .case .window { padding-bottom: clamp(20px, 5dvh, 51px); }
+:is(#projects-window, .case) .path-bar { margin-bottom: 8px; }
 #projects-window .pane { container: pane / size; }
 .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* An open case study lies over the feed, which keeps its place underneath */
 .viewer { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: var(--paper); opacity: 0; }
 .pane[aria-busy] { cursor: progress; }
-.kinds { display: flex; gap: 6px; height: 100%; padding: 4px; }
-.kinds button { height: 32px; padding: 0 18px; border-radius: 4px; color: var(--muted); font-size: 14px; font-weight: 500; }
-.kinds button:hover { background: var(--pill); }
-.kinds [aria-pressed="true"], .kinds [aria-pressed="true"]:hover { background: var(--c-1a3d2e); box-shadow: var(--raised); color: var(--cream); text-shadow: var(--etched); }
+.kinds { display: flex; gap: 33px; border-bottom: 1px solid var(--c-d1e0c2); }
+.kinds button { position: relative; height: 61px; padding-top: 18px; font-size: 14px; font-weight: 600; }
+.kinds button::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; border-radius: 6px; }
+.kinds button:hover::after { background: var(--c-d1e0c2); }
+.kinds [aria-pressed="true"]::after, .kinds [aria-pressed="true"]:hover::after { background: var(--ink); }
 
 .feed-head { flex: none; display: grid; grid-template-columns: 1fr minmax(0, 578px) 1fr; align-items: center; gap: 0 20px; height: 77px; margin: 0 20px; border-bottom: 1px solid var(--line); }
-.feed-head h2 { display: flex; align-items: center; gap: 9px; padding-left: 12px; font-size: 24px; line-height: 1; font-weight: 600; }
+.feed-head h2 { display: flex; align-items: center; gap: 9px; padding-left: 12px; color: var(--c-a5c179); font-size: 24px; line-height: 1; font-weight: 600; }
 .feed-head input { width: 100%; height: 45px; padding: 0 24px 0 37px; border: 1px solid var(--c-d1e0c2); border-radius: 40px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; letter-spacing: inherit; }
 .feed-head input::placeholder { color: #6b6b6b; opacity: 1; }
 .feed-head button { justify-self: end; display: flex; align-items: center; min-height: 40px; padding-right: 12px; font-size: 14px; }
@@ -297,27 +293,24 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
 .filters :focus-visible, .picked :focus-visible { outline-offset: -2px; }
 
 .feed-main { width: 100%; max-width: 696px; margin-inline: auto; padding-bottom: 32px; }
-.feed-post { position: relative; padding: 24px 0; scroll-margin-top: 0; }
+.feed-post { position: relative; display: grid; grid-template-columns: 183px minmax(0, 1fr); gap: 27px; padding: 18px 0; }
 .feed-post + .feed-post { border-top: 1px solid var(--line); }
+.feed-post.is-lead { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 35px 0 37px; border-top: 0; }
+.post-text { padding-top: 14px; }
+.is-lead .post-text { padding-top: 0; }
 .post-by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: 14px; }
 .post-by strong { font-weight: 600; }
 .post-by .year { color: #6b6b6b; }
-.feed-post h3 { max-width: 630px; margin-top: 4px; font-size: 28px; line-height: 1.2; font-weight: 600; text-wrap: pretty; }
-/* The title is the link, and its hit area covers the whole post. The buttons sit above it. */
+.feed-post h3 { max-width: 630px; margin-top: 4px; font-size: 24px; line-height: 1.2; font-weight: 600; text-wrap: pretty; }
+.feed-post.is-lead h3 { font-size: 28px; }
+/* The title is the link, and its hit area covers the whole post */
 .feed-post h3 a::after { content: ""; position: absolute; inset: 8px -10px; border-radius: 6px; }
 .feed-post h3 a:focus-visible { outline: none; }
 .feed-post h3 a:focus-visible::after { outline: 2px solid var(--ink); }
 .feed-post:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.post-summary { margin-top: 6px; color: var(--c-3f5a38); font-size: 15px; line-height: 1.45; letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.post-media { margin-top: 18px; background: var(--pill); }
+.post-media { align-self: start; background: var(--pill); }
+.feed-post:not(.is-lead) .post-media { order: -1; }
 .post-media > * { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.post-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 500; }
-.vote, .pill { position: relative; z-index: 1; display: inline-flex; align-items: center; height: 38px; border-radius: 5px; background: var(--pill); box-shadow: inset -1px -1px 0 var(--c-b3c09b), inset 1px 1px 0 #fff; }
-.pill { gap: 7px; padding: 0 14px 0 11px; }
-.pill:hover, .vote button:hover { background: var(--c-d3dfbf); }
-.vote button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 5px; }
-.vote .count { min-width: 1.4ch; text-align: center; font-variant-numeric: tabular-nums; }
-.vote [aria-pressed="true"] .icon { fill: currentColor; }
 .feed-empty { padding: 48px 0; text-align: center; }
 .feed-empty button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -348,11 +341,16 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .side-group, .side-group ul, .side-group::details-content { display: contents; }
   .side-group summary, .side-group.jump-list { display: none; }
   .side-group button { width: auto; min-height: 40px; gap: 6px; background: var(--pill); font-size: 14px; }
+  .kinds button { height: 48px; padding-top: 6px; }
+  .feed-post { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; }
+  .feed-post.is-lead { padding: 20px 0 24px; }
+  .post-text { padding-top: 0; }
   .feed-post, .feed-empty { order: 2; }
   .feed-post:nth-child(n + 4) { order: 4; }
   .feed-post:nth-child(4) { border-top: 0; }
   .picked { order: 3; margin-top: 0; }
-  .feed-post h3 { font-size: 22px; }
+  .feed-post h3 { font-size: 17px; }
+  .feed-post.is-lead h3 { font-size: 22px; }
 }
 
 @media (max-width: 1320px) { .orb-large { display: none; } .divider { margin: 0 20px; } }
@@ -366,14 +364,27 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .start { width: auto; height: 44px; padding: 0 16px 2px 12px; gap: 8px; font-size: 20px; }
   .start-dot { width: 20px; height: 20px; }
   .divider { display: none; }
-  /* The ring becomes a grid, with the widgets in a scrolling column below it */
-  .desktop { --u: min(.62px, (100dvh - 330px) / 560); position: absolute; inset: 0 0 var(--bar-h); overflow: clip; }
-  .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 0; padding: 20px 8px 0; --u: .72px; }
+  /* Screens side by side: the player over the icons, the calendar over Bruno's note, then a widget on each. Every swipe lands on the next one */
+  .desktop { position: absolute; inset: 0 0 var(--bar-h); display: grid; --room: calc(100dvh - var(--bar-h)); grid-template-rows: auto minmax(0, 1fr); grid-auto-columns: 100%; grid-auto-flow: column; place-items: center; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .desktop::-webkit-scrollbar { display: none; }
+  .icons, .widget { scroll-snap-align: center; scroll-snap-stop: always; }
+  .icons { --u: min(.95px, var(--room) / 700); grid-area: 2 / 1; align-self: end; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 28) 0; width: 100%; padding: 0 12px 46px; }
   .icons li { position: static; translate: none; display: grid; justify-items: center; }
-  .icons button { font-size: 14px; }
-  .widgets { --k: min(1px, (100vw - 40px) / 360); position: absolute; inset: 232px 0 0; display: flex; flex-direction: column; align-items: center; gap: 18px; overflow-y: auto; padding: 8px 20px 24px; pointer-events: none; }
-  .widgets > * { pointer-events: auto; }
-  .widget { position: relative; flex: none; inset: auto; }
+  .icons button { font-size: 15px; }
+  .widgets { display: contents; }
+  .widget { --k: min(1.35px, (100vw - 48px) / var(--w), (100dvh - var(--bar-h) - 96px) / var(--h)); grid-row: 1 / -1; position: relative; inset: auto; }
+  /* With a video open the player pushes the icons down, or covers the first row if the phone is short */
+  .widget-player { --k: min(1.1px, (100vw - 48px) / 409); grid-area: 1 / 1; margin: 24px 0 20px; z-index: 1; }
+  .widget-player:has(.tv:not([hidden])) { margin-bottom: min(20px, var(--room) - 670px); }
+  /* The calendar and the note share one width, as large as lets both fit */
+  .widgets { --pair: min(358px, 100vw - 48px, (var(--room) - 80px) / 1.904); }
+  .widget-calendar { --k: calc(var(--pair) / 265); grid-column: 2; align-self: start; margin-top: 20px; }
+  .widget-note { --k: calc(var(--pair) / 191.86); grid-column: 2; align-self: start; margin-top: calc(36px + var(--pair) * 1.087); }
+  body:not(:has(.window:not([hidden]))) .dots { position: fixed; inset: auto 0 calc(var(--bar-h) + 6px); display: flex; justify-content: center; pointer-events: none; }
+  .dots button { display: grid; place-items: center; width: 22px; height: 32px; pointer-events: auto; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border: 1px solid var(--deep); border-radius: 4px; background: #ffffffb3; pointer-events: none; }
+  .dots [aria-current="true"] { width: 34px; }
+  .dots [aria-current="true"]::before { width: 22px; background: var(--deep); }
   .tasks { margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
   .task { flex: 0 0 44px; height: 44px; }
   .task-main { justify-content: center; padding: 0; }
@@ -384,8 +395,8 @@ button.orb[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--cream); }
   .clock > :not(time) { display: none; }
   .start-menu { left: 10px; bottom: calc(var(--bar-h) + 10px); }
   /* A window fills the space above the taskbar */
-  .window, #projects-window { inset: 8px !important; width: auto; height: auto; padding: 0 10px 14px; }
-  .window.is-max, #projects-window.is-max { inset: 0 !important; }
+  .window, #projects-window { position: fixed; inset: 8px 8px calc(var(--bar-h) + 8px) !important; width: auto; height: auto; padding: 0 10px 14px; }
+  .window.is-max, #projects-window.is-max { inset: 0 0 var(--bar-h) !important; }
   .titlebar { cursor: default; touch-action: auto; }
   .titlebar { height: 51px; padding: 14px 0; }
   .scroll { padding: 0 10px 24px 16px; }

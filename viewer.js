@@ -5,11 +5,11 @@
 */
 (function () {
   const win = document.querySelector("#projects-window");
-  const pane = win.querySelector(".pane"), kinds = win.querySelector(".kinds"), back = win.querySelector(".bar .back");
+  const pane = win.querySelector(".pane"), back = win.querySelector("[data-nav=back]"), forward = win.querySelector("[data-nav=forward]");
   const behind = [win.querySelector(".feed-head"), win.querySelector(".feed-layout")];
   const homeTitle = document.title;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let frame = null, waiting = null, opener = null;
+  let frame = null, waiting = null, opener = null, last = "";
 
   const fade = (el, from, to) => {
     const ms = calm.matches ? 0 : 180;
@@ -18,7 +18,10 @@
     return new Promise((done) => setTimeout(done, ms));
   };
   const setReading = (page) => {
-    if (page) win.dataset.page = page; else delete win.dataset.page;
+    if (page) win.dataset.page = last = page; else delete win.dataset.page;
+    back.disabled = !page;
+    forward.disabled = !!page || !last;
+    window.showAddress();
   };
 
   // The feed stays on screen until the case study is ready to take its place
@@ -29,8 +32,6 @@
     waiting = null;
     pane.removeAttribute("aria-busy");
     document.title = title || homeTitle;
-    kinds.hidden = true;
-    back.hidden = false;
     behind.forEach((el) => { el.inert = true; });
     frame.contentWindow.focus();
     await fade(next, 0, 1);
@@ -58,8 +59,6 @@
     const old = frame;
     frame = null;
     document.title = homeTitle;
-    kinds.hidden = false;
-    back.hidden = true;
     behind.forEach((el) => { el.inert = false; });
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     fade(old, 1, 0).then(() => old.remove());
@@ -74,16 +73,18 @@
     const a = e.target.closest("#projects-window a[href]");
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const href = a.getAttribute("href");
-    if (a === back) {
-      e.preventDefault();
-      if (history.state && history.state.page) history.back();
-      else { leave(); window.openWindow("projects"); }
-    } else if (/^[\w-]+\.html(#[\w-]+)?$/.test(href)) {
+    if (/^[\w-]+\.html(#[\w-]+)?$/.test(href)) {
       e.preventDefault();
       opener = a;
       go(href);
     }
   });
+
+  back.addEventListener("click", () => {
+    if (history.state && history.state.page) history.back();
+    else { leave(); window.openWindow("projects"); }
+  });
+  forward.addEventListener("click", () => go(last));
 
   addEventListener("popstate", (e) => {
     const page = e.state && e.state.page;
